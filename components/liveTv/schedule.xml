@@ -29,5 +29,6 @@
     <field id="searchTerm" type="string" value="" onChange="onSearchTermSet" />
     <function name="loadChannelList" />
     <function name="updateChannelFavorite" />
+    <function name="updateTime" />
   </interface>
 </component>
