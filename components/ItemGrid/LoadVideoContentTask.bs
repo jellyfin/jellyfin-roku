@@ -43,7 +43,7 @@ sub loadItems()
     if m.top.selectedAudioStreamIndex = 0
         currentItem = m.global.queueManager.callFunc("getCurrentItem")
         if isChainValid(currentItem, "json")
-            m.top.selectedAudioStreamIndex = FindPreferredAudioStream(currentItem.json.MediaStreams)
+            m.top.selectedAudioStreamIndex = FindPreferredAudioStream(currentItem.json.MediaStreams, chainLookupReturn(currentItem, "json.Container", string.EMPTY))
         end if
     end if
 
@@ -487,7 +487,7 @@ sub addAudioStreamsToVideo(video)
     audioStreamCount = 1
     for i = 0 to mediaStreams.Count() - 1
         if LCase(mediaStreams[i].Type) = "audio"
-            mediaStreams[i].addreplace("RokuTrackName", `#uniq:${mediaStreams[i].LookupCI("Title") ?? string.EMPTY}(${audioStreamCount})`)
+            mediaStreams[i].addreplace("RokuTrackName", formatRokuAudioTrackName(mediaStreams[i], audioStreamCount))
             audioStreams.push(mediaStreams[i])
             audioStreamCount++
         end if
@@ -707,7 +707,7 @@ function sortSubtitles(MediaStreams)
     return { "all": tracks["forced"], "text": tracks["text"] }
 end function
 
-function FindPreferredAudioStream(streams as dynamic) as integer
+function FindPreferredAudioStream(streams as dynamic, container = string.EMPTY as string) as integer
     preferredAudioTrackIndex = m.global.queueManager.callFunc("getPreferredAudioTrackIndex")
     preferredLanguage = m.global.session.user.Configuration.AudioLanguagePreference
     playDefault = chainLookupReturn(m.global.session, "user.Configuration.PlayDefaultAudioTrack", false)
@@ -721,6 +721,7 @@ function FindPreferredAudioStream(streams as dynamic) as integer
         if jsonResponse = invalid or jsonResponse.MediaStreams = invalid then return 1
 
         streams = jsonResponse.MediaStreams
+        container = jsonResponse.Container ?? string.EMPTY
     end if
 
     ' User selected something other than the first track?
@@ -730,7 +731,7 @@ function FindPreferredAudioStream(streams as dynamic) as integer
 
     ' No selection, but they have Default as their preference?
     if playDefault
-        return findDefaultTrack(streams)
+        return preferDirectPlayableAudioStream(streams, findDefaultTrack(streams), container)
     end if
 
     firstAudioTrack = -1
@@ -742,12 +743,12 @@ function FindPreferredAudioStream(streams as dynamic) as integer
                 if firstAudioTrack < 0 then firstAudioTrack = i
 
                 if isStringEqual(chainLookupReturn(streams[i], "Language", invalid), preferredLanguage)
-                    return i
+                    return preferDirectPlayableAudioStream(streams, i, container)
                 end if
             end if
         end for
     end if
 
     ' User doesn't care, play the first track :-)
-    return firstAudioTrack
+    return preferDirectPlayableAudioStream(streams, firstAudioTrack, container)
 end function
