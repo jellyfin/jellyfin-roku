@@ -688,6 +688,48 @@ sub onRefreshSeasonDetailsDataEvent()
     stopLoadingSpinner()
 end sub
 
+' Update the watched state and progress of the special features in the active scene
+sub onRefreshSpecialFeaturesDataEvent()
+    activeScene = m.global.sceneManager.callFunc("getActiveScene")
+    if not isValid(activeScene) then return
+
+    if activeScene.isSubType("SpecialFeatures")
+        list = activeScene.findNode("picker")
+        if not isChainValid(list, "content") then return
+
+        parentID = activeScene.parentID
+        specialFeatures = list.content.getChildren(-1, 0)
+    else
+        extrasGrid = activeScene.findNode("extrasGrid")
+        if not isChainValid(extrasGrid, "content") then return
+
+        parentID = extrasGrid.parentId
+        specialFeatures = []
+        for each row in extrasGrid.content.getChildren(-1, 0)
+            for each item in row.getChildren(-1, 0)
+                ' Only special features have a starting point
+                if item.hasField("startingPoint") then specialFeatures.push(item)
+            end for
+        end for
+    end if
+
+    if not isValidAndNotEmpty(parentID) or not isValidAndNotEmpty(specialFeatures) then return
+
+    data = api.items.GetSpecialFeatures(parentID, { userId: m.global.session.user.id })
+    if not isValidAndNotEmpty(data) then return
+
+    for each item in data
+        for each specialFeature in specialFeatures
+            if isStringEqual(specialFeature.id, item.LookupCI("Id"))
+                specialFeatureData = specialFeature.json
+                specialFeatureData.UserData = item.LookupCI("UserData")
+                specialFeature.json = specialFeatureData
+                exit for
+            end if
+        end for
+    end for
+end sub
+
 sub onRefreshMovieDetailsDataEvent()
     startLoadingSpinner()
     canContinue = true
@@ -701,6 +743,10 @@ sub onRefreshMovieDetailsDataEvent()
         lastKnownItemExtraType = m.global.queueManager.callFunc("getLastKnownItemExtraType")
         if isValid(lastKnownItemExtraType)
             canContinue = lastKnownItemExtraType = ""
+        end if
+
+        if not canContinue
+            onRefreshSpecialFeaturesDataEvent()
         end if
 
         currentItem = m.global.queueManager.callFunc("getLastKnownItemID")
@@ -1502,6 +1548,12 @@ sub onButtonSelectedEvent(msg)
         return
     end if
 
+    ' User chose Special Features button from movie detail view
+    if isStringEqual(btn, "special-features-button")
+        MainAction.onSpecialFeaturesButtonClicked(activeScene)
+        return
+    end if
+
     if isStringEqual(btn, "editsubtitlesbutton")
         MainAction.onEditSubtitlesButtonClicked(activeScene)
         return
@@ -1900,7 +1952,7 @@ sub updateAlbumTrackFavoriteState(itemID as string, isFavorite as boolean)
     if not isValid(songList) or not isValid(songList.content) then return
 
     for each song in songList.content.getChildren(-1, 0)
-        songID = chainLookupReturn(song, "id", String.EMPTY)
+        songID = chainLookupReturn(song, "id", string.EMPTY)
         if isStringEqual(songID, itemID)
             song.favorite = isFavorite
             song.favoriteStatus = isFavorite ? FavoriteStatus.FAVORITE : FavoriteStatus.NOT_FAVORITE

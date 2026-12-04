@@ -700,10 +700,12 @@ function CreateMovieDetailsGroup(movie as object) as dynamic
     ' Fetch dynamic button data before showing screen
     trailerData = api.items.GetLocalTrailers(movie.id, { userId: m.global.session.user.id })
     partsData = api.videos.GetAdditionalParts(movie.id)
+    specialFeaturesData = api.items.GetSpecialFeatures(movie.id, { userId: m.global.session.user.id })
     m.global.sceneManager.callFunc("pushScene", group)
     group.itemContent = movieMetaData
     group.observeField("refreshMovieDetailsData", m.port)
     group.trailerAvailable = isValidAndNotEmpty(trailerData)
+    group.specialFeaturesAvailable = isValidAndNotEmpty(specialFeaturesData)
     group.additionalParts = {
         masterID: movie.id,
         parts: partsData
@@ -724,6 +726,23 @@ function CreateMovieDetailsGroup(movie as object) as dynamic
     extras.callFunc("loadParts", movieMetaData.json)
     ' done building MovieDetails view
     stopLoadingSpinner()
+    return group
+end function
+
+' Shows a vertical list of an item's special features
+function CreateSpecialFeaturesGroup(parentID as dynamic, parentTitle as string) as dynamic
+    if not isValidAndNotEmpty(parentID) then return invalid
+
+    group = CreateObject("roSGNode", "SpecialFeatures")
+    group.parentTitle = parentTitle
+    m.global.sceneManager.callFunc("pushScene", group)
+
+    group.observeField("refreshSpecialFeaturesData", m.port)
+    group.observeFieldScoped("selectedItem", m.port)
+    group.observeField("quickPlayNode", m.port)
+
+    ' Start loading the list
+    group.parentID = parentID
     return group
 end function
 

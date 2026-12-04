@@ -197,6 +197,14 @@ sub trailerAvailableChanged()
     end if
 end sub
 
+sub specialFeaturesAvailableChanged()
+    if not m.top.specialFeaturesAvailable
+        m.buttonGrp.content.removeChild(m.top.findNode("special-features-button"))
+        calculateButtonThumbProperties()
+        return
+    end if
+end sub
+
 sub additionalPartsChanged()
     partButton = m.top.findNode("part-button")
     if not isValidAndNotEmpty(m.top.additionalParts)
