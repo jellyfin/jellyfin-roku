@@ -1,5 +1,6 @@
 import "pkg:/source/api/Image.bs"
 import "pkg:/source/utils/config.bs"
+import "pkg:/source/utils/deviceCapabilities.bs"
 import "pkg:/source/utils/misc.bs"
 
 import "pkg:/source/enums/AnimationControl.bs"
@@ -644,7 +645,7 @@ sub SetUpAudioOptions(mediaData)
     subtitleDefaultStream = invalid
     for i = 0 to streams.Count() - 1
         if streams[i].Type = "Audio"
-            rokuTrackName = `#uniq:${streams[i].LookupCI("Title") ?? string.EMPTY}(${audioStreamCount})`
+            rokuTrackName = formatRokuAudioTrackName(streams[i], audioStreamCount)
 
             audioTracks.push({ "Title": streams[i].displayTitle, "Description": streams[i].Title, "Selected": m.top.selectedAudioStreamIndex = i, "StreamIndex": i, "RokuTrackName": rokuTrackName })
             if m.top.selectedAudioStreamIndex = i
@@ -716,6 +717,51 @@ sub SetUpAudioOptions(mediaData)
 end sub
 
 sub SetDefaultAudioTrack(itemData)
+    userSelectedAudioTrack = m.global.queueManager.callFunc("getPreferredAudioTrackIndex") >= 0
+
+    selectAudioTrackFromPreferences(itemData)
+
+    if userSelectedAudioTrack then return
+
+    ' Prefer a track Roku can play without the server transcoding the audio
+    streams = itemData.mediaStreams
+    chosenIndex = m.top.selectedAudioStreamIndex
+    playableIndex = preferDirectPlayableAudioStream(streams, chosenIndex, getSelectedMediaSourceContainer(itemData))
+    if playableIndex = chosenIndex then return
+
+    m.top.selectedAudioStreamIndex = playableIndex
+    m.global.queueManager.callFunc("setPreferredAudioTrackName", getRokuAudioTrackName(streams, playableIndex))
+    setFieldText("audio_codec", tr("Audio") + ": " + streams[playableIndex].displayTitle)
+end sub
+
+' Returns the container of the selected version of the video
+function getSelectedMediaSourceContainer(itemData as object) as string
+    if isValidAndNotEmpty(itemData.mediaSources)
+        for each mediaSource in itemData.mediaSources
+            if isStringEqual(mediaSource.LookupCI("id"), m.top.selectedVideoStreamId)
+                return mediaSource.LookupCI("container") ?? string.EMPTY
+            end if
+        end for
+    end if
+
+    return itemData.LookupCI("container") ?? string.EMPTY
+end function
+
+' Returns the name Roku's player gives the audio track at the given stream index
+function getRokuAudioTrackName(streams as object, streamIndex as integer) as string
+    audioStreamCount = 1
+    for i = 0 to streams.Count() - 1
+        if isStringEqual(streams[i].LookupCI("Type"), "audio")
+            if i = streamIndex then return formatRokuAudioTrackName(streams[i], audioStreamCount)
+            audioStreamCount++
+        end if
+    end for
+
+    return string.EMPTY
+end function
+
+' Selects the audio track from the user's selection or settings
+sub selectAudioTrackFromPreferences(itemData)
     preferredAudioTrackIndex = m.global.queueManager.callFunc("getPreferredAudioTrackIndex")
     preferredAudioTrackName = m.global.queueManager.callFunc("getPreferredAudioTrackName")
     preferredLanguage = m.global.session.user.Configuration.AudioLanguagePreference
@@ -732,7 +778,7 @@ sub SetDefaultAudioTrack(itemData)
     audioStreamCount = 1
     for i = 0 to itemData.mediaStreams.Count() - 1
         if itemData.mediaStreams[i].Type = "Audio"
-            rokuTrackName = `#uniq:${itemData.mediaStreams[i].LookupCI("Title") ?? string.EMPTY}(${audioStreamCount})`
+            rokuTrackName = formatRokuAudioTrackName(itemData.mediaStreams[i], audioStreamCount)
 
             if firstAudioTrack < 0 then firstAudioTrack = i
 
