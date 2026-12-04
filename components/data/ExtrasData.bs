@@ -1,0 +1,12 @@
+import "pkg:/source/utils/misc.bs"
+
+sub setFields()
+    datum = m.top.json
+    if not isValid(datum) then return
+
+    m.top.overview = chainLookupReturn(datum, "overview", "")
+    m.top.watched = chainLookupReturn(datum, "userData.played", false)
+
+    ' Only special features have a starting point. Discard the one left over from previous playback
+    if m.top.hasField("startingPoint") then m.top.startingPoint = 0
+end sub
