@@ -700,7 +700,13 @@ function CreateMovieDetailsGroup(movie as object) as dynamic
     ' Fetch dynamic button data before showing screen
     trailerData = api.items.GetLocalTrailers(movie.id, { userId: m.global.session.user.id })
     partsData = api.videos.GetAdditionalParts(movie.id)
-    specialFeaturesData = api.items.GetSpecialFeatures(movie.id, { userId: m.global.session.user.id })
+
+    ' Skip episodes. The server doesn't support special features for them
+    specialFeaturesData = invalid
+    if not isStringEqual(movieMetaData.json.type, ItemType.EPISODE)
+        specialFeaturesData = api.items.GetSpecialFeatures(movie.id, { userId: m.global.session.user.id })
+    end if
+
     m.global.sceneManager.callFunc("pushScene", group)
     group.itemContent = movieMetaData
     group.observeField("refreshMovieDetailsData", m.port)
