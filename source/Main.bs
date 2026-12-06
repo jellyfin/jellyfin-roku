@@ -128,6 +128,8 @@ sub Main (args as dynamic) as void
             onRefreshPlaylistDataEvent()
         else if isNodeEvent(msg, "refreshMovieDetailsData")
             onRefreshMovieDetailsDataEvent()
+        else if isNodeEvent(msg, "refreshSpecialFeaturesData")
+            onRefreshSpecialFeaturesDataEvent()
         else if isNodeEvent(msg, "selectedItem")
             onSelectedItemEvent(msg)
         else if isNodeEvent(msg, "movieSelected")
