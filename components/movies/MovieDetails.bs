@@ -468,6 +468,16 @@ sub itemContentChanged()
         setFieldText("director", "")
     end if
 
+    lastPlayed = chainLookupReturn(itemData, "UserData.LastPlayedDate", string.EMPTY)
+    if not isStringEqual(lastPlayed, string.EMPTY)
+        lastPlayedDate = CreateObject("roDateTime")
+        lastPlayedDate.FromISO8601String(lastPlayed)
+        if isValid(lastPlayedDate)
+            lastPlayed = `Last Played: ${lastPlayedDate.AsDateString("short-month-no-weekday")}`
+        end if
+    end if
+    setFieldText("lastPlayed", lastPlayed)
+
     aired = m.top.findNode("aired")
 
     'set aired date if type is Episode

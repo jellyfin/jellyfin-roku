@@ -30,10 +30,12 @@ sub init()
     m.spinnerPercentTimer.observeField("fire", "onPercentTick")
 
     m.top.observeField("availableAudioTracks", "onAvailableAudioTracksChanged")
+    m.top.observeField("availableSubtitleTracks", "onAvailableSubtitleTracksChanged")
 
     m.attemptDirectPlaySetting = chainLookupReturn(m.global.session, "user.settings.attemptDirectPlay", false)
 
     m.subtitleOffset = 0
+    m.pendingSubtitle = invalid
 
     m.LoadProgramDetailsTask = createObject("roSGNode", "LoadProgramDetailsTask")
     m.LoadProgramDetailsTask.observeField("programDetails", "onProgramDetailsLoaded")
@@ -298,6 +300,7 @@ sub handleChapterSkipAction(action as string)
 
         newPosition = m.chapters[gotoChapter].StartPositionTicks / 10000000#
         m.top.seek = newPosition
+        m.osd.callFunc("updateChapterTitle", newPosition)
         setVideoEndingTime(newPosition)
         m.positionText.text = secondsToHuman(newPosition, true)
         updateTransportButtonsStatus(newPosition)
@@ -312,6 +315,7 @@ sub handleChapterSkipAction(action as string)
 
         newPosition = m.chapters[gotoChapter].StartPositionTicks / 10000000#
         m.top.seek = newPosition
+        m.osd.callFunc("updateChapterTitle", newPosition)
         setVideoEndingTime(newPosition)
         m.positionText.text = secondsToHuman(newPosition, true)
         updateTransportButtonsStatus(newPosition)
@@ -373,6 +377,7 @@ sub handleHideAction(resume as boolean)
     hideSegmentSkipButton()
     if not m.LoadMetaDataTask.isIntro and m.osd.isSeeking then checkSegmentSkipButton(m.top.position)
     m.previewPos = m.top.position
+    m.osd.callFunc("updateChapterTitle", m.top.position)
 end sub
 
 ' handleChapterListAction: Handles action to show chapter list
@@ -887,6 +892,9 @@ sub onVideoContentLoaded()
     m.top.audioIndex = videoContent[0].audioIndex
     m.top.transcodeParams = videoContent[0].transcodeparams
     m.chapters = videoContent[0].chapters
+    m.osd.live = m.top.content.live
+    m.osd.progressDuration = m.top.duration
+    m.osd.chapters = isValidAndNotEmpty(m.chapters) ? m.chapters : []
     updateTransportButtonsStatus()
     m.overview = videoContent[0].overview
     m.premiere = videoContent[0].premiere
@@ -1000,18 +1008,15 @@ sub onVideoContentLoaded()
         m.top.subtitleTrack = ""
     end if
 
-    if isValid(selectedSubtitle)
-        availableSubtitleTrackIndex = availSubtitleTrackIdx(selectedSubtitle.Track.TrackName)
-        if availableSubtitleTrackIndex <> SubtitleSelection.NONE
-            if not selectedSubtitle.IsEncoded
-                if selectedSubtitle.IsForced
-                    ' If IsForced, make sure to remember the Roku global setting so we can set it back when the video is done playing.
-                    m.originalClosedCaptionState = m.top.globalCaptionMode
-                end if
-                m.top.globalCaptionMode = "On"
-                m.top.subtitleTrack = m.top.availableSubtitleTracks[availableSubtitleTrackIndex].TrackName
-            end if
-        end if
+    ' availableSubtitleTracks is populated asynchronously. If it's not populated yet,
+    ' applyPendingSubtitleTrack will do nothing on this call and we have to wait for the observer to
+    ' be triggered. If it is already populated, then its observer has already fired and the manual
+    ' call here is necessary.
+    if isValid(selectedSubtitle) and not selectedSubtitle.IsEncoded
+        m.pendingSubtitle = selectedSubtitle
+        applyPendingSubtitleTrack()
+    else
+        m.pendingSubtitle = invalid
     end if
 
     ' Check if video content selected a subtitle
@@ -1194,6 +1199,7 @@ end sub
 ' Event handler for when video content field changes
 sub onContentChange()
     if not isValid(m.top.content) then return
+    m.osd.chapters = []
     m.top.observeField("position", "onPositionChanged")
 end sub
 
@@ -1405,7 +1411,10 @@ sub onPositionChanged()
         end if
     end if
 
-    ' Pass video position data into OSD
+    ' Pass video position data into OSD before triggering its progress update.
+    m.osd.positionTime = m.top.position
+    m.osd.live = m.top.content.live
+    m.osd.progressDuration = m.top.duration
     if m.osd.progressDuration = 0
         m.osd.progressPercentage = 0
     else
@@ -1415,10 +1424,7 @@ sub onPositionChanged()
     ' Ensure position text is accurate
     m.positionText.text = secondsToHuman(m.top.position, true)
 
-    m.osd.positionTime = m.top.position
     m.osd.remainingPositionTime = m.osd.progressDuration - m.top.position
-    m.osd.live = m.top.content.live
-    m.osd.progressDuration = m.top.duration
 
     ' Update the caption task playback position.
     ' The position is calculated in milliseconds based on the current
@@ -1485,6 +1491,10 @@ end sub
 '
 ' When Video Player state changes
 sub onState(msg)
+    ' Roku only holds off the screensaver for video it is showing, so a stream without
+    ' video (e.g. a radio station on a Live TV channel) would get the screensaver
+    m.top.disableScreenSaver = isStringEqual(m.top.state, MediaPlaybackState.PLAYING)
+
     if isValid(m.captionTask)
         m.captionTask.playerState = m.top.state + m.top.globalCaptionMode
     end if
@@ -1844,6 +1854,9 @@ end function
 ' @param {string} tracknameToFind - TrackName for subtitle we're looking to match
 ' @return {integer} indicating Roku's index for requested subtitle track. Returns SubtitleSelection.NONE if not found
 function availSubtitleTrackIdx(tracknameToFind as string) as integer
+    ' Giving an empty substring to Instr will always return position 1
+    if not isValidAndNotEmpty(tracknameToFind) then return SubtitleSelection.NONE
+
     idx = 0
     for each availTrack in m.top.availableSubtitleTracks
         ' The TrackName must contain the URL we supplied originally, though
@@ -1856,6 +1869,29 @@ function availSubtitleTrackIdx(tracknameToFind as string) as integer
     end for
     return SubtitleSelection.NONE
 end function
+
+sub onAvailableSubtitleTracksChanged()
+    applyPendingSubtitleTrack()
+end sub
+
+' Tries to apply m.pendingSubtitle to the Video node if the target subtitle can be located in the
+' availableSubtitleTracks list. If it can't, no-op.
+sub applyPendingSubtitleTrack()
+    if not isValid(m.pendingSubtitle) then return
+    if not isValidAndNotEmpty(m.top.availableSubtitleTracks) then return
+
+    availableSubtitleTrackIndex = availSubtitleTrackIdx(m.pendingSubtitle.Track.TrackName)
+    if availableSubtitleTrackIndex = SubtitleSelection.NONE then return
+
+    if m.pendingSubtitle.IsForced and not isValid(m.originalClosedCaptionState)
+        ' If IsForced, make sure to remember the Roku global setting so we can set it back when the video is done playing.
+        m.originalClosedCaptionState = m.top.globalCaptionMode
+    end if
+
+    m.top.globalCaptionMode = "On"
+    m.top.subtitleTrack = m.top.availableSubtitleTracks[availableSubtitleTrackIndex].TrackName
+    m.pendingSubtitle = invalid
+end sub
 
 sub skipCurrentSegment()
     seekPosition = m.currentSegmentEndTicks / 10000000#
@@ -2242,6 +2278,10 @@ function onKeyEvent(key as string, press as boolean) as boolean
             return true
         end if
 
+        ' The stream may still be loading. Stop it, so it doesn't start playing after the player closes.
+        m.LoadMetaDataTask.unobserveField("content")
+        m.LoadMetaDataTask.control = TaskControl.STOP
+
         m.PreloadTrickplayImagesTask.method = "REMOVE"
         m.PreloadTrickplayImagesTask.control = TaskControl.RUN
 
@@ -2311,6 +2351,7 @@ end sub
 sub startSeek(key as string)
     m.osd.isSeeking = true
     m.previewPos = m.top.position
+    m.osd.previewPos = m.previewPos
 
     if key = KeyCode.LEFT or key = KeyCode.RIGHT or key = KeyCode.FASTFORWRD or key = KeyCode.REWIND
         checkPause()
@@ -2419,6 +2460,7 @@ sub updateDisplayForSeek(key as string)
     ' Define the delta for the seek based on the current seek speed index
     delta = m.seekSpeeds[m.seekSpeedIndex]
     m.previewPos = m.osd.callFunc("clampSeek", m.previewPos + delta)
+    m.osd.previewPos = m.previewPos
     if m.top.content.live then updateLiveTvTrackers()
     m.osd.callFunc("updateProgressBar", m.top.content.live, m.previewPos)
 
@@ -2446,6 +2488,7 @@ end sub
 '
 sub commitSeek()
     if m.osd.isSeeking
+        seekDestination = m.previewPos
         stopFastforwardOrRewind()
         hideTrickplayImages()
         setVideoEndingTime(m.previewPos)
@@ -2454,6 +2497,7 @@ sub commitSeek()
         m.top.control = VideoControl.RESUME
         m.liveTVRewindLimitExceeded.visible = false
         handleHideAction(false)
+        m.osd.callFunc("updateChapterTitle", seekDestination)
     end if
 end sub
 
@@ -2479,6 +2523,7 @@ end sub
 sub onFastforwardOrRewindTick()
     delta = m.seekSpeeds[m.seekSpeedIndex]
     m.previewPos = m.osd.callFunc("clampSeek", m.previewPos + delta)
+    m.osd.previewPos = m.previewPos
     m.osd.callFunc("updateProgressBar", m.top.content.live, m.previewPos)
     setVideoEndingTime(m.previewPos)
     displayTrickplayImage(m.previewPos)
@@ -2536,8 +2581,13 @@ sub startSpinnerWithPercent(percentVal = 0 as integer)
     setSpinnerPercent(percentVal)
     m.spinnerPercentLabel.translation = [m.spinner.translation[0] + m.spinner.poster.bitmapWidth / 2 - m.spinnerPercentLabel.width / 2, m.spinner.translation[1] + m.spinner.poster.bitmapHeight / 2 - m.spinnerPercentLabel.height / 2]
     m.spinnerPercentLabel.visible = true
-    startLoadingSpinner(true)
+    startLoadingSpinner(false)
     m.spinner.visible = true
+
+    ' Keep the remote working while loading or buffering, so the user can press Back to leave the player.
+    ' Playback is started with the remote disabled (startLoadingSpinner), and that lasts until playback starts.
+    scene = m.top.getScene()
+    if isValid(scene) and scene.disableRemote then scene.disableRemote = false
 end sub
 
 ' setSpinnerPercent: Updates the text label that displays the current buffering percentage on the buffering spinner.
