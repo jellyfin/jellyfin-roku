@@ -73,7 +73,9 @@ sub LoadItems_AddVideoContent(video as object, mediaSourceId as dynamic, audio_s
 
     meta = ItemMetaData(video.id)
 
-    if not isValid(meta)
+    ' Item types ItemMetaData doesn't handle come back as raw JSON with no json field. They can't be
+    ' played, such as the user's root folder, which the server returns for the empty ID.
+    if not isChainValid(meta, "json")
         video.errorMsg = "Error loading metadata"
         video.content = invalid
         return
@@ -287,7 +289,9 @@ sub LoadItems_AddVideoContent(video as object, mediaSourceId as dynamic, audio_s
     if not isValid(mediaSourceId) then mediaSourceId = video.id
     if meta.live then mediaSourceId = ""
 
-    if isStringEqual(chainLookupReturn(meta, "json.Type", string.EMPTY), "Video") and isValidAndNotEmpty(meta.json.MediaStreams)
+    ' Roku ignores rotation metadata, even in fMP4 where the server would copy rotated video,
+    ' so make the server re-encode the video upright
+    if not meta.live and isValidAndNotEmpty(meta.json.MediaStreams)
         for each stream in meta.json.MediaStreams
             if isStringEqual(chainLookupReturn(stream, "Type", string.EMPTY), "video")
                 if chainLookupReturn(stream, "rotation", 0) <> 0
