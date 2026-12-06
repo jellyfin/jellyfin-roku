@@ -20,6 +20,8 @@
           <Text id="criticRatingLabel" font="font:SmallestSystemFont" />
         </LayoutGroup>
 
+        <Text id="lastPlayed" font="font:SmallestSystemFont" />
+
         <Text id="ends-at" font="font:SmallestSystemFont" />
       </LayoutGroup>
 
