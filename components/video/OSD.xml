@@ -85,8 +85,10 @@
     </LayoutGroup>
 
     <Text id="liveTvPos" font="font:SmallSystemFont" color="0xffffffFF" translation="[103,825]" horizAlign="left" vertAlign="center" />
-    <Text id="videoPositionTime" font="font:MediumSystemFont" color="0xffffffFF" translation="[103,905]" />
-    <Label id="chapterTitle" font="font:SmallSystemFont" color="0xffffffFF" width="505" height="60" wrap="true" maxLines="2" ellipsisText="..." vertAlign="top" translation="[285,889]" visible="false" />
+    <LayoutGroup translation="[103,905]" layoutDirection="vert" itemSpacings="[10]">
+      <Text id="videoPositionTime" font="font:MediumSystemFont" color="0xffffffFF" />
+      <Text id="chapterTitle" font="font:SmallestSystemFont" color="0xffffffFF" width="480" height="100" wrap="true" maxLines="2" ellipsisText="..." vertAlign="top" visible="false" />
+    </LayoutGroup>
     <Text id="liveTVRewindLimitExceeded" text="Live TV rewind limit" font="font:MediumSystemFont" color="0xffcc66FF" translation="[103,950]" visible="false" />
     <Text id="videoRemainingTime" font="font:MediumSystemFont" color="0xffffffFF" horizAlign="right" width="200" translation="[1617,905]" />
     <Text id="videoEndingTime" font="font:SmallSystemFont" color="0xffffffFF" horizAlign="right" width="200" translation="[1617,825]" />

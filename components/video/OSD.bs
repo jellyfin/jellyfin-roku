@@ -124,11 +124,13 @@ sub onChaptersChanged()
 
     for i = 0 to m.top.chapters.count() - 1
         chapter = m.top.chapters[i]
-        if type(chapter) <> "roAssociativeArray" then continue for
+        if not isStringEqual(type(chapter), "roAssociativeArray") then continue for
         if not isNumber(chapter.StartPositionTicks) then continue for
+
         chapterPosition = chapter.StartPositionTicks / 10000000#
         if not (chapterPosition >= 0 and chapterPosition < duration) then continue for
 
+        ' Skip duplicate chapter entries
         duplicate = false
         for each entry in m.chapterEntries
             if entry.position = chapterPosition
@@ -136,13 +138,21 @@ sub onChaptersChanged()
                 exit for
             end if
         end for
+
         if duplicate then continue for
 
         chapterName = chapter.Name
-        if type(chapterName) <> "roString" and type(chapterName) <> "String" then chapterName = ""
+        if not isString(chapterName) then chapterName = string.EMPTY
+
         chapterName = chapterName.trim()
-        if chapterName = "" then chapterName = "Chapter " + StrI(i + 1).trim()
-        m.chapterEntries.push({ position: chapterPosition, name: chapterName })
+        if chapterName.isEmpty()
+            chapterName = "Chapter " + StrI(i + 1).trim()
+        end if
+
+        m.chapterEntries.push({
+            name: chapterName,
+            position: chapterPosition
+        })
 
         marker = CreateObject("roSGNode", "Rectangle")
         marker.width = 3
@@ -153,12 +163,13 @@ sub onChaptersChanged()
         marker.translation = [markerX, -3]
         m.chapterMarkers.appendChild(marker)
     end for
+
     updateChapterTitle(m.top.isSeeking ? m.top.previewPos : m.top.positionTime)
 end sub
 
 ' Select the chapter at the exact playback or seek position, without the navigation buffer.
 sub updateChapterTitle(position as float)
-    chapterName = ""
+    chapterName = string.EMPTY
     chapterStart = -1
     for each entry in m.chapterEntries
         if entry.position <= position and entry.position > chapterStart
@@ -166,8 +177,11 @@ sub updateChapterTitle(position as float)
             chapterName = entry.name
         end if
     end for
-    m.chapterTitle.visible = chapterName <> ""
-    if m.chapterTitle.text <> chapterName then m.chapterTitle.text = chapterName
+
+    m.chapterTitle.visible = not isStringEqual(chapterName, string.EMPTY)
+    if not isStringEqual(m.chapterTitle.text, chapterName)
+        m.chapterTitle.text = chapterName
+    end if
 end sub
 
 ' onProgressPercentageChanged: Handler for changes to m.top.progressPercentage param
