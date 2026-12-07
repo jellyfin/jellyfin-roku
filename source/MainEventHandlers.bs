@@ -2172,16 +2172,12 @@ sub processLibraryItemPopup(selectedPopupButton as string, itemID as string, par
     end if
 
     if isStringEqual(selectedPopupButton, tr("Shuffle Play Collection"))
+        m.global.queueManager.callFunc("clear")
+        m.global.queueManager.callFunc("resetShuffle")
         quickplay.boxset({
             id: itemID
         })
-
-        if not m.global.queueManager.callFunc("getIsShuffled")
-            m.global.queueManager.callFunc("toggleShuffle")
-        end if
-
-        m.global.queueManager.callFunc("getIsShuffled")
-
+        m.global.queueManager.callFunc("toggleShuffle")
         m.global.queueManager.callFunc("playQueue")
         return
     end if
