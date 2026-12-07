@@ -1507,6 +1507,11 @@ sub onButtonSelectedEvent(msg)
         return
     end if
 
+    if isStringEqual(btn, "goToSoundtrackButton")
+        MainAction.onGoToSoundtrackButtonClicked(activeScene)
+        return
+    end if
+
     if isStringEqual(btn, "goToSeasonButton")
         MainAction.onGoToSeasonButtonClicked(activeScene)
         return
@@ -1900,7 +1905,7 @@ sub updateAlbumTrackFavoriteState(itemID as string, isFavorite as boolean)
     if not isValid(songList) or not isValid(songList.content) then return
 
     for each song in songList.content.getChildren(-1, 0)
-        songID = chainLookupReturn(song, "id", String.EMPTY)
+        songID = chainLookupReturn(song, "id", string.EMPTY)
         if isStringEqual(songID, itemID)
             song.favorite = isFavorite
             song.favoriteStatus = isFavorite ? FavoriteStatus.FAVORITE : FavoriteStatus.NOT_FAVORITE

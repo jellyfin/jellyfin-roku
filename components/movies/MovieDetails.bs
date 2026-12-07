@@ -189,6 +189,14 @@ sub OnScreenShown()
     m.top.refreshMovieDetailsData = not m.top.refreshMovieDetailsData
 end sub
 
+sub soundtrackAvailableChanged()
+    if not m.top.soundtrackAvailable
+        m.buttonGrp.content.removeChild(m.top.findNode("goToSoundtrackButton"))
+        calculateButtonThumbProperties()
+        return
+    end if
+end sub
+
 sub trailerAvailableChanged()
     if not m.top.trailerAvailable
         m.buttonGrp.content.removeChild(m.top.findNode("trailer-button"))
