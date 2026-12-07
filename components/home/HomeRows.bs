@@ -32,7 +32,7 @@ sub init()
 
     ' Load the Libraries from API via task
     m.LoadLibrariesTask = createObject("roSGNode", "LoadItemsTask")
-    m.LoadLibrariesTask.observeField("content", "onLibrariesLoaded")
+    renderThreadQueue.AddMessageHandler("loadLibraries", "onLibrariesLoaded")
 
     ' set up task nodes for other rows
     m.LoadContinueWatchingTask = createObject("roSGNode", "LoadItemsTask")
@@ -147,12 +147,9 @@ end sub
 
 ' onLibrariesLoaded: Handler when LoadLibrariesTask returns data
 '
-sub onLibrariesLoaded()
+sub onLibrariesLoaded(data, _)
     ' save data for other functions
-    m.libraryData = m.LoadLibrariesTask.content
-    m.LoadLibrariesTask.unobserveField("content")
-    m.LoadLibrariesTask.content = []
-
+    m.libraryData = data
     processUserSections()
 end sub
 
@@ -782,16 +779,16 @@ function isFavoriteSectionTitle(sectionTitle as dynamic) as boolean
     if not isValid(sectionTitle) then return false
 
     searchSectionTitle = normalizeSectionTitle(sectionTitle)
-    favoritesTitle = tr("Favorites").Replace(" ", String.EMPTY)
-    favoriteTitlePrefix = tr("Favorite").Replace(" ", String.EMPTY)
+    favoritesTitle = tr("Favorites").Replace(" ", string.EMPTY)
+    favoriteTitlePrefix = tr("Favorite").Replace(" ", string.EMPTY)
 
     return isStringEqual(searchSectionTitle, favoritesTitle) or searchSectionTitle.StartsWith(favoriteTitlePrefix)
 end function
 
 function normalizeSectionTitle(sectionTitle as dynamic) as string
-    if not isValid(sectionTitle) then return String.EMPTY
+    if not isValid(sectionTitle) then return string.EMPTY
 
-    return sectionTitle.Replace(" ", String.EMPTY)
+    return sectionTitle.Replace(" ", string.EMPTY)
 end function
 
 function favoriteSectionExists() as boolean
