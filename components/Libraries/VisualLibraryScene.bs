@@ -20,6 +20,7 @@ const ASPECT_RATIO_PORTRAIT_NO_TITLE = 1.52173
 const ASPECT_RATIO_LANDSCAPE_NO_TITLE = .56307
 const ASPECT_RATIO_PORTRAIT_WITH_TITLE = 1.69565
 const ASPECT_RATIO_LANDSCAPE_WITH_TITLE = .66307
+const ASPECT_RATIO_LIST = 0.07
 
 sub setupNodes()
     m.top.imageDisplayMode = "scaleToZoom"
@@ -246,6 +247,8 @@ sub redrawItems()
             setColumnSizes(ImageLayout.LANDSCAPE)
         else if isStringEqual(m.view, "Episodes")
             setColumnSizes(ImageLayout.LANDSCAPE)
+        else if isStringEqual(m.view, "List")
+            setColumnSizes(ImageLayout.LIST)
         else
             setColumnSizes(ImageLayout.PORTRAIT)
         end if
@@ -323,10 +326,10 @@ sub loadInitialItems()
     m.dropdownOptionGroup@.setSortAscending(m.sortAscending)
 
     ' If view is not valid, use default view
-    if not inArray(["presentation", "grid", "Genres", "Episodes"], m.view) then m.view = "presentation"
+    if not inArray(["presentation", "grid", "List", "Genres", "Episodes"], m.view) then m.view = "presentation"
 
     if isValid(m.top.parentItem.parentFolder)
-        if not inArray(["presentation", "grid"], m.view) then m.view = "presentation"
+        if not inArray(["presentation", "grid", "List"], m.view) then m.view = "presentation"
     end if
 
     m.filterOptions = ParseJson(m.filterOptions)
@@ -356,6 +359,10 @@ sub loadInitialItems()
         m.loadItemsTask.studioIds = string.EMPTY
         m.loadItemsTask.genreIds = string.EMPTY
     else if isStringEqual(m.view, "grid")
+        m.loadItemsTask.itemId = m.top.parentItem.Id
+        m.loadItemsTask.studioIds = string.EMPTY
+        m.loadItemsTask.genreIds = string.EMPTY
+    else if isStringEqual(m.view, "List")
         m.loadItemsTask.itemId = m.top.parentItem.Id
         m.loadItemsTask.studioIds = string.EMPTY
         m.loadItemsTask.genreIds = string.EMPTY
@@ -464,6 +471,30 @@ sub loadInitialItems()
         m.selectedItemName.visible = false
         m.infoGroup.visible = false
 
+    else if isStringEqual(m.view, "List")
+        m.backdropImage@.clearImage()
+        m.itemLogo.visible = false
+        m.emptyText.translation = "[0, 540]"
+        m.emptyText.visible = false
+
+        m.dropdownOptionGroup.translation = "[100, 60]"
+        m.chipsRow.translation = "[100, 200]"
+        m.chipsRowMove.keyValue = "[[100, 200], [100, 60]]"
+        m.dropdownOptionsMove.keyValue = "[[100, 60], [100, 0]]"
+        m.itemGridMove.keyValue = "[[100, 260], [100, 120]]"
+
+        if m.dropdownOptionGroup.opacity < 1
+            m.itemGrid.translation = "[100, 60]"
+        else
+            m.itemGrid.translation = "[100, 260]"
+        end if
+
+        m.selectedItemOverview.visible = false
+        m.selectedItemName.visible = false
+        m.infoGroup.visible = false
+        m.itemGrid.itemSpacing = "[5, 5]"
+        m.top.showItemTitles = "hidealways"
+
     else if isStringEqual(m.view, "Episodes")
         m.top.showItemTitles = m.global.session.user.settings["itemgrid.gridTitles"]
         m.backdropImage@.clearImage()
@@ -555,7 +586,11 @@ sub loadInitialItems()
         m.itemGrid.itemSpacing = "[40, 20]"
         m.itemGrid.numColumns = 4
         m.top.imageDisplayMode = "scaleToZoom"
-
+        if alphaDisplayed
+            m.alpha.callFunc("setDisplay", false)
+        end if
+    else if isStringEqual(m.view, "List")
+        m.itemGrid.itemComponentName = "GridItemList"
         if alphaDisplayed
             m.alpha.callFunc("setDisplay", false)
         end if
@@ -578,6 +613,8 @@ sub loadInitialItems()
             setColumnSizes(ImageLayout.LANDSCAPE)
         else if isStringEqual(m.view, "Episodes")
             setColumnSizes(ImageLayout.LANDSCAPE)
+        else if isStringEqual(m.view, "List")
+            setColumnSizes(ImageLayout.LIST)
         else
             setColumnSizes(ImageLayout.PORTRAIT)
         end if
@@ -600,15 +637,23 @@ sub setColumnSizes(layout = ImageLayout.PORTRAIT as string)
     if isStringEqual(layout, ImageLayout.PORTRAIT)
         numberOfColumns = chainLookupReturn(m.global.session, "user.settings.numberOfColumnsPortrait", "7")
         imageWidthData = val(chainLookupReturn(m.global.session, "user.settings.numberOfColumnsPortraitData", "230"))
+        if isStringEqual(m.top.showItemTitles, "hidealways")
+            aspectRatio = ASPECT_RATIO_PORTRAIT_NO_TITLE
+        else
+            aspectRatio = ASPECT_RATIO_PORTRAIT_WITH_TITLE
+        end if
+    else if isStringEqual(layout, ImageLayout.LIST)
+        numberOfColumns = chainLookupReturn(m.global.session, "user.settings.numberOfColumnsList", "2")
+        imageWidthData = val(chainLookupReturn(m.global.session, "user.settings.numberOfColumnsListData", "850"))
+        aspectRatio = ASPECT_RATIO_LIST
     else
         numberOfColumns = chainLookupReturn(m.global.session, "user.settings.numberOfColumnsLandscape", "4")
         imageWidthData = val(chainLookupReturn(m.global.session, "user.settings.numberOfColumnsLandscapeData", "418"))
-    end if
-
-    if isStringEqual(m.top.showItemTitles, "hidealways")
-        aspectRatio = isStringEqual(layout, ImageLayout.PORTRAIT) ? ASPECT_RATIO_PORTRAIT_NO_TITLE : ASPECT_RATIO_LANDSCAPE_NO_TITLE
-    else
-        aspectRatio = isStringEqual(layout, ImageLayout.PORTRAIT) ? ASPECT_RATIO_PORTRAIT_WITH_TITLE : ASPECT_RATIO_LANDSCAPE_WITH_TITLE
+        if isStringEqual(m.top.showItemTitles, "hidealways")
+            aspectRatio = ASPECT_RATIO_LANDSCAPE_NO_TITLE
+        else
+            aspectRatio = ASPECT_RATIO_LANDSCAPE_WITH_TITLE
+        end if
     end if
 
     defaultSize = [imageWidthData, CInt(imageWidthData * aspectRatio)]
@@ -664,7 +709,8 @@ function setMovieOptions() as object
 
     options.views = [
         { "Title": tr("Presentation"), "Name": "presentation", "Track": { "description": tr("Presentation") } },
-        { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } }
+        { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } },
+        { "Title": tr("List"), "Name": "List", "Track": { "description": tr("List") } }
     ]
 
     if not isStringEqual(m.top.mediaType, ItemType.MYLIST)
@@ -695,7 +741,8 @@ function setMovieOptions() as object
     if inArray([ItemType.BOXSET, CollectionType.BOXSETS], getCollectionType())
         options.views = [
             { "Title": tr("Presentation"), "Name": "presentation", "Track": { "description": tr("Presentation") } },
-            { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } }
+            { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } },
+            { "Title": tr("List"), "Name": "List", "Track": { "description": tr("List") } }
         ]
     end if
 
@@ -712,7 +759,8 @@ function setMovieOptions() as object
     if isValid(m.top.parentItem.parentFolder)
         options.views = [
             { "Title": tr("Presentation"), "Name": "presentation", "Track": { "description": tr("Presentation") } },
-            { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } }
+            { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } },
+            { "Title": tr("List"), "Name": "List", "Track": { "description": tr("List") } }
         ]
     end if
 
@@ -727,6 +775,7 @@ function setMusicVideoOptions() as object
     options.views = [
         { "Title": tr("Presentation"), "Name": "presentation", "Track": { "description": tr("Presentation") } },
         { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } },
+        { "Title": tr("List"), "Name": "List", "Track": { "description": tr("List") } },
         { "Title": tr("Genres"), "Name": "Genres", "Track": { "description": tr("Genres") } }
     ]
 
@@ -761,7 +810,8 @@ function setMusicVideoOptions() as object
     if isValid(m.top.parentItem.parentFolder)
         options.views = [
             { "Title": tr("Presentation"), "Name": "presentation", "Track": { "description": tr("Presentation") } },
-            { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } }
+            { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } },
+            { "Title": tr("List"), "Name": "List", "Track": { "description": tr("List") } }
         ]
     end if
 
@@ -775,7 +825,8 @@ function setPhotoOptions() as object
 
     options.views = [
         { "Title": tr("Presentation"), "Name": "presentation", "Track": { "description": tr("Presentation") } },
-        { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } }
+        { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } },
+        { "Title": tr("List"), "Name": "List", "Track": { "description": tr("List") } }
     ]
 
     options.sort = [
@@ -802,6 +853,7 @@ function setSeriesOptions() as object
     options.views = [
         { "Title": tr("Presentation"), "Name": "presentation", "Track": { "description": tr("Presentation") } },
         { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } },
+        { "Title": tr("List"), "Name": "List", "Track": { "description": tr("List") } },
         { "Title": tr("Genres"), "Name": "Genres", "Track": { "description": tr("Genres") } },
         { "Title": tr("Episodes"), "Name": "Episodes", "Track": { "description": tr("Episodes") } }
     ]
@@ -833,7 +885,8 @@ function setSeriesOptions() as object
     if isValid(m.top.parentItem.parentFolder)
         options.views = [
             { "Title": tr("Presentation"), "Name": "presentation", "Track": { "description": tr("Presentation") } },
-            { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } }
+            { "Title": tr("Grid"), "Name": "grid", "Track": { "description": tr("Grid") } },
+            { "Title": tr("List"), "Name": "List", "Track": { "description": tr("List") } }
         ]
     end if
 
@@ -940,7 +993,7 @@ sub FilterDataLoaded(msg)
     if not isValid(data) then return
 
     ' Add filters from the API data
-    if inArray(["presentation", "grid"], m.view)
+    if inArray(["presentation", "grid", "List"], m.view)
         options.filter.push({ "Title": tr("Features"), "Name": "Features", "Options": ["Subtitles", "Special Features", "Theme Song", "Theme Video"], "Delimiter": "|", "CheckedState": [] })
 
         if isValidAndNotEmpty(data.genres)
@@ -1579,9 +1632,14 @@ sub onViewChange(viewChoice)
         ' The slide up animation will fail if the new itemGrid ID isn't unique /shrug
         m.itemGridCounter++
         createItemGrid(`itemGrid${m.itemGridCounter}`)
+    else if inArray([m.view, viewChoice.LookupCI("name")], "List")
+        m.top.removeChild(m.itemGrid)
+        m.itemGridCounter++
+        createItemGrid(`itemGrid${m.itemGridCounter}`)
     end if
 
     m.view = viewChoice.LookupCI("name")
+
     m.dropdownOptionGroup@.setText("viewButton", tr(viewChoice.LookupCI("title")))
 
     set_user_setting("display." + m.top.parentItem.Id + ".landing", m.view)

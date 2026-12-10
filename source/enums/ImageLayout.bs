@@ -2,4 +2,5 @@ enum ImageLayout
     DEFAULT = "default"
     LANDSCAPE = "landscape"
     PORTRAIT = "portrait"
+    LIST = "list"
 end enum

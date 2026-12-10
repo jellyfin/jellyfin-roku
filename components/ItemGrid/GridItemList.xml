@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="GridItemList" extends="Group">
+    <children>
+        <Poster id="backdrop" translation="[0,23]" width="400" height="260" loadDisplayMode="scaleToZoom" uri="pkg:/images/white.9.png" />
+        <Poster id="itemPoster" translation="[0,23]" width="400" height="260" loadDisplayMode="scaleToZoom" />
+
+        <ScrollingText id="title" horizAlign="left" vertAlign="bottom" font="font:SmallBoldSystemFont" height="34" maxWidth="384" translation="[8,290]" repeatCount="0" />
+        <ScrollingText id="itemTextExtra" horizAlign="left" vertAlign="center" font="font:SmallBoldSystemFont" height="32" maxWidth="384" translation="[8,325]" color="#777777FF" repeatCount="0" />
+
+        <Rectangle id="itemIconBackground" height="60" width="60" translation="[345,225]">
+            <Poster id="itemIcon" width="50" height="50" translation="[5,5]" />
+        </Rectangle>
+        <ScrollingText id="posterText" maxWidth="400" height="300" horizAlign="center" vertAlign="bottom" font="font:SmallBoldSystemFont" translation="[5,5]" repeatCount="0" />
+        <PlayedCheckmark id="playedIndicator" translation="[340, 22]" />
+    </children>
+    <interface>
+        <field id="height" type="float" onChange="onHeightChanged" />
+        <field id="width" type="float" onChange="onWidthChanged" />
+        <field id="itemContent" type="node" onChange="itemContentChanged" />
+        <field id="itemHasFocus" type="boolean" onChange="focusChanged" alwaysNotify="true" />
+    </interface>
+</component>
