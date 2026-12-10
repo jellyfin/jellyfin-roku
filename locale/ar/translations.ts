@@ -2695,5 +2695,9 @@
         <source>Appears On (%1)</source>
         <translation>يظهر على (1%)</translation>
     </message>
+    <message>
+        <source>Go To Soundtrack</source>
+        <translation>توجه لمسار الصوت</translation>
+    </message>
 </context>
 </TS>
