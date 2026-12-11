@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "@rokucommunity/bslint": "0.8.48",
-    "brighterscript": "0.73.8",
+    "brighterscript": "0.73.9",
     "jshint": "2.13.6",
     "rimraf": "6.1.4",
     "roku-deploy": "3.18.4",
