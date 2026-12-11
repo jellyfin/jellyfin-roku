@@ -450,6 +450,7 @@ sub loadInitialItems()
     m.emptyText.visible = false
 
     if isStringEqual(m.view, "grid")
+        m.itemGrid.itemComponentName = "GridItemSmall"
         m.top.showItemTitles = m.global.session.user.settings["itemgrid.gridTitles"]
         m.backdropImage@.clearImage()
         m.itemLogo.visible = false
@@ -472,6 +473,7 @@ sub loadInitialItems()
         m.infoGroup.visible = false
 
     else if isStringEqual(m.view, "List")
+        m.itemGrid.itemComponentName = "GridItemList"
         m.backdropImage@.clearImage()
         m.itemLogo.visible = false
         m.emptyText.translation = "[0, 540]"
@@ -496,6 +498,7 @@ sub loadInitialItems()
         m.top.showItemTitles = "hidealways"
 
     else if isStringEqual(m.view, "Episodes")
+        m.itemGrid.itemComponentName = "GridItemMedium"
         m.top.showItemTitles = m.global.session.user.settings["itemgrid.gridTitles"]
         m.backdropImage@.clearImage()
         m.itemLogo.visible = false
@@ -518,6 +521,7 @@ sub loadInitialItems()
         m.infoGroup.visible = false
 
     else if isStringEqual(m.view, "Genres")
+        m.itemGrid.itemComponentName = "GridItemSmall"
         m.top.showItemTitles = m.global.session.user.settings["itemgrid.gridTitles"]
         m.backdropImage@.clearImage()
         m.itemLogo.visible = false
@@ -538,6 +542,8 @@ sub loadInitialItems()
         m.selectedItemOverview.visible = false
         m.selectedItemName.visible = false
         m.infoGroup.visible = false
+    else
+        m.itemGrid.itemComponentName = "GridItemSmall"
     end if
 
     if isStringEqual(m.top.mediaType, ItemType.MYLIST)
@@ -586,11 +592,6 @@ sub loadInitialItems()
         m.itemGrid.itemSpacing = "[40, 20]"
         m.itemGrid.numColumns = 4
         m.top.imageDisplayMode = "scaleToZoom"
-        if alphaDisplayed
-            m.alpha.callFunc("setDisplay", false)
-        end if
-    else if isStringEqual(m.view, "List")
-        m.itemGrid.itemComponentName = "GridItemList"
         if alphaDisplayed
             m.alpha.callFunc("setDisplay", false)
         end if
@@ -1696,6 +1697,8 @@ sub createItemGrid(itemGridID = "itemGrid" as string)
 
     if isStringEqual(m.view, "Episodes")
         m.itemGrid.itemComponentName = "GridItemMedium"
+    else if isStringEqual(m.view, "List")
+        m.itemGrid.itemComponentName = "GridItemList"
     else
         m.itemGrid.itemComponentName = "GridItemSmall"
     end if
