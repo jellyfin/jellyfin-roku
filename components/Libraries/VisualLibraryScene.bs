@@ -20,7 +20,10 @@ const ASPECT_RATIO_PORTRAIT_NO_TITLE = 1.52173
 const ASPECT_RATIO_LANDSCAPE_NO_TITLE = .56307
 const ASPECT_RATIO_PORTRAIT_WITH_TITLE = 1.69565
 const ASPECT_RATIO_LANDSCAPE_WITH_TITLE = .66307
+'Try to hit 60ish (850*.07) for height
 const ASPECT_RATIO_LIST = 0.07
+'Try to hit 60ish (1700*.035) for height
+const ASPECT_RATIO_WIDELIST = 0.035
 
 sub setupNodes()
     m.top.imageDisplayMode = "scaleToZoom"
@@ -253,7 +256,11 @@ sub redrawItems()
             setColumnSizes(ImageLayout.PORTRAIT)
         end if
     else
-        setColumnSizes(posterOrientation)
+        if isStringEqual(m.view, "List")
+            setColumnSizes(ImageLayout.WIDELIST)
+        else
+            setColumnSizes(posterOrientation)
+        end if
     end if
 
     itemGridContent = m.data.getChildren(-1, 0)
@@ -620,7 +627,11 @@ sub loadInitialItems()
             setColumnSizes(ImageLayout.PORTRAIT)
         end if
     else
-        setColumnSizes(posterOrientation)
+        if isStringEqual(m.view, "List")
+            setColumnSizes(ImageLayout.WIDELIST)
+        else
+            setColumnSizes(posterOrientation)
+        end if
     end if
 
     m.loadItemsTask.control = TaskControl.RUN
@@ -647,6 +658,10 @@ sub setColumnSizes(layout = ImageLayout.PORTRAIT as string)
         numberOfColumns = chainLookupReturn(m.global.session, "user.settings.numberOfColumnsList", "2")
         imageWidthData = val(chainLookupReturn(m.global.session, "user.settings.numberOfColumnsListData", "850"))
         aspectRatio = ASPECT_RATIO_LIST
+    else if isStringEqual(layout, ImageLayout.WIDELIST)
+        numberOfColumns = chainLookupReturn(m.global.session, "user.settings.numberOfColumnsWideList", "1")
+        imageWidthData = val(chainLookupReturn(m.global.session, "user.settings.numberOfColumnsWideListData", "1700"))
+        aspectRatio = ASPECT_RATIO_WIDELIST
     else
         numberOfColumns = chainLookupReturn(m.global.session, "user.settings.numberOfColumnsLandscape", "4")
         imageWidthData = val(chainLookupReturn(m.global.session, "user.settings.numberOfColumnsLandscapeData", "418"))

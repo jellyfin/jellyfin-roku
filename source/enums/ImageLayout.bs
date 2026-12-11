@@ -3,4 +3,5 @@ enum ImageLayout
     LANDSCAPE = "landscape"
     PORTRAIT = "portrait"
     LIST = "list"
+    WIDELIST = "widelist"
 end enum
