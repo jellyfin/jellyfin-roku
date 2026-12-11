@@ -12,7 +12,7 @@
     "brighterscript": "0.73.8",
     "jshint": "2.13.6",
     "rimraf": "6.1.4",
-    "roku-deploy": "3.18.4",
+    "roku-deploy": "3.18.5",
     "undent": "1.0.1"
   },
   "scripts": {
