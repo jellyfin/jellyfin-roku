@@ -14,12 +14,15 @@ sub init()
     m.top.functionName = "loadItems"
 end sub
 
-function loadLibraries() as object
+sub loadLibraries()
     results = []
 
     data = api.GetUserViews({ "userId": m.global.session.user.id })
 
-    if not isChainValid(data, "items") then return results
+    if not isChainValid(data, "items")
+        renderThreadQueue.PostMessage("loadLibraries", results)
+        return
+    end if
 
     listData = loadMyList()
 
@@ -46,8 +49,8 @@ function loadLibraries() as object
         results.push(tmp)
     end for
 
-    return results
-end function
+    renderThreadQueue.PostMessage("loadLibraries", results)
+end sub
 
 function loadLatestMedia() as object
     results = []
@@ -804,7 +807,7 @@ sub loadItems()
     end if
 
     if isStringEqual(m.top.itemsToLoad, "libraries")
-        m.top.content = loadLibraries()
+        loadLibraries()
         return
     end if
 

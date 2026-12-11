@@ -172,7 +172,7 @@ sub init()
     m.getFiltersTask = createObject("roSGNode", "GetFiltersTask")
 
     'set inital counts for overhang before content is loaded.
-    m.loadItemsTask.observeField("content", "ItemDataLoaded")
+    renderThreadQueue.AddMessageHandler("loadLibraryItems", "ItemDataLoaded")
     m.loadItemsTask.totalRecordCount = 0
 end sub
 
@@ -971,9 +971,7 @@ end sub
 
 '
 'Handle loaded data, and add to Grid
-sub ItemDataLoaded(msg)
-    itemData = msg.GetData()
-
+sub ItemDataLoaded(itemData, _)
     m.chipsRow@.setTotalCount(`${m.loadItemsTask.totalRecordCount} items`)
 
     if not isValidAndNotEmpty(itemData)

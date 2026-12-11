@@ -2,6 +2,18 @@ import "pkg:/source/enums/MediaPlaybackState.bs"
 import "pkg:/source/utils/config.bs"
 import "pkg:/source/utils/parsedUrl.bs"
 
+namespace renderThreadQueue
+    sub AddMessageHandler(messageID as string, handler as string)
+        threadQueue = CreateObject("roRenderThreadQueue")
+        threadQueue.AddMessageHandler(messageID, handler)
+    end sub
+
+    sub PostMessage(messageID as string, data as object)
+        threadQueue = CreateObject("roRenderThreadQueue")
+        threadQueue.PostMessage(messageID, data)
+    end sub
+end namespace
+
 function isNodeEvent(msg, field as string) as boolean
     return type(msg) = "roSGNodeEvent" and msg.getField() = field
 end function

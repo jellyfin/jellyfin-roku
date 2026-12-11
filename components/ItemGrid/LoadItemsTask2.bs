@@ -538,5 +538,6 @@ sub loadItems()
             end if
         end for
     end if
-    m.top.content = results
+
+    renderThreadQueue.PostMessage("loadLibraryItems", results)
 end sub
