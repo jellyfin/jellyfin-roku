@@ -27,7 +27,7 @@ function ItemPostPlaybackInfo(id as string, mediaSourceId = "" as string, audioT
 
     burnInSubtitles = chainLookupReturn(m.global, "session.user.settings.`playback.subs.burnin`", true)
     body = {
-        "DeviceProfile": getDeviceProfile(transcodeCodec),
+        "DeviceProfile": getDeviceProfile(transcodeCodec, chainLookupReturn(options, "sourceVideoCodec", string.EMPTY)),
         "AlwaysBurnInSubtitleWhenTranscoding": burnInSubtitles
     }
     params = {
