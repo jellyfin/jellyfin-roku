@@ -207,19 +207,9 @@ function getTranscodingProfiles(videoCodec = string.EMPTY as string) as object
     tsVideoCodecs = isStringEqual(videoCodec, "h264") ? string.EMPTY : "h264"
 
     ' does the users setup support surround sound?
-    maxAudioChannels = "2" ' jellyfin expects this as a string
+    maxAudioChannels = getMaxAudioChannels().ToStr() ' jellyfin expects this as a string
     ' in order of preference from left to right
     audioCodecs = ["eac3", "ac3", "dts", "mp3", "vorbis", "opus", "flac", "alac", "ac4", "pcm", "wma", "wmapro"]
-
-    if di.GetAudioOutputChannel() = "5.1 surround"
-        maxAudioChannels = "6"
-        for each codec in audioCodecs
-            if di.CanDecodeAudio({ Codec: codec, ChCnt: 8 }).Result
-                maxAudioChannels = "8"
-                exit for
-            end if
-        end for
-    end if
 
     ' VIDEO CODECS
     '
@@ -1161,4 +1151,113 @@ function setPreferredCodec(codecString as string, preferredCodec as string) as s
 
         return newCodecString
     end if
+end function
+
+' If Roku can't direct play the chosen audio track (e.g. TrueHD) but can direct play another track in the
+' same language (e.g. AC3), returns that track's index. Otherwise returns chosenIndex.
+' Playing an unsupported track makes the server transcode the audio and copy the video into HLS, whose
+' segments can be too big for Roku's player buffer when the video has a high bitrate.
+function preferDirectPlayableAudioStream(streams as dynamic, chosenIndex as integer, container as dynamic) as integer
+    if not isValidAndNotEmpty(streams) then return chosenIndex
+    if chosenIndex < 0 or chosenIndex >= streams.Count() then return chosenIndex
+    if not isValidAndNotEmpty(container) then return chosenIndex
+
+    chosenStream = streams[chosenIndex]
+    if not isStringEqual(chosenStream.LookupCI("Type"), "audio") then return chosenIndex
+
+    ' When the server transcodes the chosen track, it keeps as many channels as the device can output.
+    ' Don't trade that for fewer, e.g. TrueHD 7.1 for a stereo AAC track on a surround setup.
+    minChannels = getAudioChannels(chosenStream)
+    maxAudioChannels = getMaxAudioChannels()
+    if minChannels > maxAudioChannels then minChannels = maxAudioChannels
+
+    ' Checking codec support is slow, so first look for another track in the same language with enough channels
+    chosenLanguage = chosenStream.LookupCI("Language") ?? string.EMPTY
+    candidates = []
+    for i = 0 to streams.Count() - 1
+        stream = streams[i]
+        if i <> chosenIndex and isStringEqual(stream.LookupCI("Type"), "audio") and not isCommentaryTrack(stream)
+            if isStringEqual(stream.LookupCI("Language") ?? string.EMPTY, chosenLanguage) and getAudioChannels(stream) >= minChannels
+                candidates.push(i)
+            end if
+        end if
+    end for
+    if candidates.Count() = 0 then return chosenIndex
+
+    playableCodecs = getDirectPlayAudioCodecs(container)
+    if playableCodecs.Count() = 0 then return chosenIndex
+    if playableCodecs.DoesExist(normalizeAudioCodec(chosenStream.LookupCI("Codec"))) then return chosenIndex
+
+    ' Of the playable tracks, take the one with the most channels (up to what the device can output),
+    ' or the first one on a tie
+    bestIndex = chosenIndex
+    bestChannels = -1
+    for each i in candidates
+        if playableCodecs.DoesExist(normalizeAudioCodec(streams[i].LookupCI("Codec")))
+            channels = getAudioChannels(streams[i])
+            if channels > maxAudioChannels then channels = maxAudioChannels
+            if channels > bestChannels
+                bestIndex = i
+                bestChannels = channels
+            end if
+        end if
+    end for
+
+    return bestIndex
+end function
+
+' Returns the number of channels the device can output: 2, or 6 or 8 with a surround setup
+function getMaxAudioChannels() as integer
+    di = CreateObject("roDeviceInfo")
+    if di.GetAudioOutputChannel() <> "5.1 surround" then return 2
+
+    for each codec in ["eac3", "ac3", "dts", "mp3", "vorbis", "opus", "flac", "alac", "ac4", "pcm", "wma", "wmapro"]
+        if di.CanDecodeAudio({ Codec: codec, ChCnt: 8 }).Result then return 8
+    end for
+
+    return 6
+end function
+
+' Returns an audio stream's channel count, or 0 if the server didn't report it
+function getAudioChannels(stream as object) as integer
+    channels = stream.LookupCI("Channels")
+    if not isValid(channels) then return 0
+    return channels
+end function
+
+' Returns the audio codecs Roku can direct play in the given container, as a set of codec names.
+' Like all associative arrays, the set ignores case.
+' The server can name several containers for one file (e.g. "mov,mp4,m4a,3gp,3g2,mj2").
+function getDirectPlayAudioCodecs(container as string) as object
+    codecs = {}
+    containers = container.Split(",")
+
+    for each profile in GetDirectPlayProfiles()
+        if isStringEqual(profile.LookupCI("Type"), "video") and sharesAnyItem((profile.LookupCI("Container") ?? string.EMPTY).Split(","), containers)
+            for each codec in (profile.LookupCI("AudioCodec") ?? string.EMPTY).Split(",")
+                if codec <> string.EMPTY then codecs.AddReplace(codec, true)
+            end for
+        end if
+    end for
+
+    return codecs
+end function
+
+function sharesAnyItem(list as object, otherList as object) as boolean
+    for each item in otherList
+        if item <> string.EMPTY and inArray(list, item) then return true
+    end for
+    return false
+end function
+
+' The server reports PCM tracks by their sample format (e.g. pcm_s24le)
+function normalizeAudioCodec(codec as dynamic) as string
+    codec = LCase(codec ?? string.EMPTY)
+    if codec.StartsWith("pcm_") then return "pcm"
+    return codec
+end function
+
+function isCommentaryTrack(stream as object) as boolean
+    title = LCase(stream.LookupCI("Title") ?? string.EMPTY)
+    return Instr(1, title, "commentary") > 0
 end function

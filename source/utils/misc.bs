@@ -749,6 +749,12 @@ function getDefaultAudioTrackIndex(streams as dynamic)
     return -1
 end function
 
+' Returns the name Roku's player gives an audio track, e.g. "#uniq:English(2)"
+' audioTrackNumber counts the item's audio tracks, starting at 1
+function formatRokuAudioTrackName(stream as object, audioTrackNumber as integer) as string
+    return `#uniq:${stream.LookupCI("Title") ?? ""}(${audioTrackNumber})`
+end function
+
 function serverVersionMeetsMinimumRequirements(systemVersion as string, targetVersion as roArray) as boolean
     version = systemVersion.split(".")
     if version.Count() < 3
