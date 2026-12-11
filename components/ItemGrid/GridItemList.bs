@@ -131,7 +131,6 @@ sub itemContentChanged()
         if isStringEqual(itemData.LookupCI("type"), ItemType.VIDEO)
             m.itemIcon.uri = "pkg:/images/media_type_icons/movie.png"
         end if
-        'm.itemIcon.uri = ""
     end if
 
     m.itemIconBackground.visible = m.itemIcon.uri <> string.EMPTY
