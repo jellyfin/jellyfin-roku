@@ -2072,7 +2072,7 @@ sub processLibraryItemPopup(selectedPopupButton as string, itemID as string, par
         return
     end if
 
-    ' Mark item as played
+    ' Delete Radio Station
     if isStringEqual(selectedPopupButton, tr("Delete Radio Station"))
         radioStationList = chainLookupReturn(m.global.session, "user.settings.radioStations", "[]")
         radioStationList = ParseJSON(radioStationList)
@@ -2091,6 +2091,26 @@ sub processLibraryItemPopup(selectedPopupButton as string, itemID as string, par
         if isValid(group)
             if isStringEqual(group.subtype(), "home")
                 group.callFunc("refresh")
+                return
+            end if
+        end if
+
+        return
+    end if
+
+    ' Mark item as played
+    if isStringEqual(selectedPopupButton, tr("Mark As Played"))
+        MainAction.setPlayed(itemID, true)
+
+        group = m.global.sceneManager.callFunc("getActiveScene")
+        if isValid(group)
+            if isStringEqual(group.subtype(), "home")
+                group.callFunc("refresh")
+                return
+            end if
+
+            if isStringEqual(group.subtype(), "TVSeasonDetails")
+                group.refreshSeasonDetailsData = not group.refreshSeasonDetailsData
                 return
             end if
         end if
@@ -2120,19 +2140,6 @@ sub processLibraryItemPopup(selectedPopupButton as string, itemID as string, par
 
     ' Add item to playlist
     if isStringEqual(selectedPopupButton, tr("Add To Playlist"))
-        activeScene = m.global.sceneManager.callFunc("getActiveScene")
-        MainAction.onPlaylistButtonClicked({
-            itemContent: {
-                id: itemID
-            }
-        })
-
-        return
-    end if
-
-    ' Add item to playlist
-    if isStringEqual(selectedPopupButton, tr("Add To Playlist"))
-        activeScene = m.global.sceneManager.callFunc("getActiveScene")
         MainAction.onPlaylistButtonClicked({
             itemContent: {
                 id: itemID
