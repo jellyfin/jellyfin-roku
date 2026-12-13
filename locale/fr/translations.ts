@@ -2658,5 +2658,9 @@
         <source>The server is temporarily unavailable. Please try again.</source>
         <translation>Le serveur est temporairement indisponible. Veuillez réessayer.</translation>
     </message>
+    <message>
+        <source>Go To Soundtrack</source>
+        <translation>Aller à la bande originale</translation>
+    </message>
 </context>
 </TS>
