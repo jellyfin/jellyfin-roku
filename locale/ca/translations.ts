@@ -2647,5 +2647,9 @@
         <source>Roku OS Version Warning</source>
         <translation>Avís de la versió del sistema operatiu de Roku</translation>
     </message>
+    <message>
+        <source>Go To Soundtrack</source>
+        <translation>Ves a la banda sonora</translation>
+    </message>
 </context>
 </TS>
