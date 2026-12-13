@@ -78,6 +78,7 @@
             <ButtonData id="editSubtitlesButton" text="Manage Subtitles" AUDIO_GUIDE_SUFFIX="Manage Subtitles" iconSide="left" fontSize="35" padding="35" icon="pkg:/images/icons/36px/cc.png" height="75" width="600" />
             <ButtonData id="goToSeriesButton" text="Go To Series" AUDIO_GUIDE_SUFFIX="Go To Series" iconSide="left" fontSize="35" padding="35" icon="pkg:/images/icons/36px/tv.png" height="75" width="600" />
             <ButtonData id="goToSeasonButton" text="Go To Season" AUDIO_GUIDE_SUFFIX="Go To Season" iconSide="left" fontSize="35" padding="35" icon="pkg:/images/icons/36px/numberList.png" height="75" width="600" />
+            <ButtonData id="goToSoundtrackButton" text="Go To Soundtrack" AUDIO_GUIDE_SUFFIX="Go To Soundtrack" iconSide="left" fontSize="35" padding="35" icon="pkg:/images/icons/35px/musicNote.png" height="75" width="600" />
           </ContentNode>
           <Rectangle
             id="scrollBar"
@@ -107,6 +108,8 @@
     <field id="itemContent" type="node" />
     <field id="logoImageURI" type="string" onChange="onLogoImageURIChange" />
     <field id="trailerAvailable" type="bool" onChange="trailerAvailableChanged" value="true" />
+    <field id="soundtrackAvailable" type="bool" onChange="soundtrackAvailableChanged" value="true" />
+    <field id="soundtrackAlbumId" type="string" />
     <field id="isInMyList" type="bool" onChange="onIsInMyListChanged" />
     <field id="additionalParts" type="assocarray" onChange="additionalPartsChanged" />
     <field id="selectedPart" type="assocarray" onChange="onSelectedPartChanged" />
