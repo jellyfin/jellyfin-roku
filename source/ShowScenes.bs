@@ -831,6 +831,7 @@ function CreateSeriesDetailsGroup(seriesID as string) as dynamic
     end if
 
     ' Divert to season details if user setting goStraightToEpisodeListing is enabled and only one season exists.
+    ' The season details screen only offers the season's trailers, so series trailers are not shown in this case.
     if m.global.session.user.settings["ui.tvshows.goStraightToEpisodeListing"]
         if isChainValid(apiSeasonData, "items")
             if chainLookup(apiSeasonData, "items").count() = 1
@@ -872,6 +873,9 @@ function CreateSeriesDetailsGroup(seriesID as string) as dynamic
     end if
     group.displayResumeButton = displayResumeButton
 
+    group.id = seriesID
+    group.trailerAvailable = hasLocalTrailers(seriesID)
+
     group.optionsAvailable = false
 
     ' push scene asap (to prevent extra button presses when retriving series/movie info)
@@ -882,6 +886,7 @@ function CreateSeriesDetailsGroup(seriesID as string) as dynamic
 
     ' watch for button presses
     group.observeField("playSeriesFromStart", m.port)
+    group.observeField("buttonSelected", m.port)
     group.observeField("seasonSelected", m.port)
     group.observeField("quickPlayNode", m.port)
     seasonGrid = group.findNode("seasons")
