@@ -707,12 +707,12 @@ function CreateMovieDetailsGroup(movie as object) as dynamic
         searchTerm: movie.title
     })
 
-    trailerData = api.items.GetLocalTrailers(movie.id, { userId: m.global.session.user.id })
+    trailerAvailable = hasLocalTrailers(movie.id)
     partsData = api.videos.GetAdditionalParts(movie.id)
     m.global.sceneManager.callFunc("pushScene", group)
     group.itemContent = movieMetaData
     group.observeField("refreshMovieDetailsData", m.port)
-    group.trailerAvailable = isValidAndNotEmpty(trailerData)
+    group.trailerAvailable = trailerAvailable
     soundtrackAlbumData = chainLookup(soundtrackData, "Items")
     group.soundtrackAvailable = isValidAndNotEmpty(soundtrackAlbumData)
     if isValidAndNotEmpty(soundtrackAlbumData)
@@ -802,6 +802,13 @@ function hasNextUpEpisode(parentID as string) as boolean
     if isValid(data) and isValidAndNotEmpty(data.Items) then return true
 
     return false
+end function
+
+' Check if the item has at least 1 local trailer
+function hasLocalTrailers(itemID as string) as boolean
+    if not isValidAndNotEmpty(itemID) then return false
+
+    return isValidAndNotEmpty(api.items.GetLocalTrailers(itemID, { userId: m.global.session.user.id }))
 end function
 
 function CreateSeriesDetailsGroup(seriesID as string) as dynamic
