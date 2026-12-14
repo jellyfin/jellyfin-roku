@@ -2751,6 +2751,10 @@
         <source>Roku OS Version Warning</source>
         <translation>Aviso de la versión de Roku OS</translation>
     </message>
+    <message>
+        <source>Go To Soundtrack</source>
+        <translation>Ir a la banda sonora</translation>
+    </message>
 </context>
 <context>
     <name></name>

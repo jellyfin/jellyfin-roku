@@ -2627,6 +2627,70 @@
         <source>Starts With</source>
         <translation>Beginnt mit</translation>
     </message>
+    <message>
+        <source>Appears On</source>
+        <translation>Erscheint an</translation>
+    </message>
+    <message>
+        <source>Albums (%1)</source>
+        <translation>Alben (%1)</translation>
+    </message>
+    <message>
+        <source>Appears On (%1)</source>
+        <translation>Erscheint auf (%1)</translation>
+    </message>
+    <message>
+        <source>%1 Song</source>
+        <translation>%1 Lied</translation>
+    </message>
+    <message>
+        <source>%1 Songs</source>
+        <translation>%1 Lieder</translation>
+    </message>
+    <message>
+        <source>Credited for:</source>
+        <translation>Credits für:</translation>
+    </message>
+    <message>
+        <source>%1 Appears On Album</source>
+        <translation>%1 erscheint auf Album</translation>
+    </message>
+    <message>
+        <source>%1 Appears On Albums</source>
+        <translation>%1 erscheint auf Alben</translation>
+    </message>
+    <message>
+        <source>Your search returned more than 50 tags. Rework your search to reduce the number of matching tags.</source>
+        <translation>Deine Suche gab mehr als 50 Tags zurück. Bearbeite deine Suche, um die Anzahl der passenden Tags zu reduzieren.</translation>
+    </message>
+    <message>
+        <source>Search Tags</source>
+        <translation>Suchtags</translation>
+    </message>
+    <message>
+        <source>Your search returned no tags.</source>
+        <translation>Deine Suche gab keine Tags zurück.</translation>
+    </message>
+    <message>
+        <source>This Roku will stop receiving Jellyfin for Roku updates on October 1, 2026 due to Roku&apos;s new OS 15.1 minimum requirement. You can continue using the installed app, but it will never update unless you update your Roku OS.</source>
+        <translation>Dieser Roku wird ab 1. Oktober 2026 wegen Rokus neuer OS 15.1 Minimalvorraussetzung keine Jellyfin für Roku Updates mehr erhalten. Du kannst die installierte App weiterhin verwenden , aber sie wird nie geupdated, es sei denn, du updatest dein Roku OS.</translation>
+    </message>
+    <message>
+        <source>All releases will be blocked unless we make this change. We&apos;re forced to do this, so if you&apos;re affected, contact Roku. Don&apos;t yell at us.</source>
+        <translation>Alle Veröffentlichungen werden blockiert, wenn wir diese Änderung nicht machen. Wir sind gezwungen das zu tun. Wenn Du betroffen bist, kontaktiere Roku und schrei uns nicht an.</translation>
+    </message>
+    <message>
+        <source>You can hide this popup by disabling the &apos;User Interface / General / Show Roku OS Version Popup&apos; setting.</source>
+        <translation>Du kannst dieses Popup verstecken, indem du die &quot;Benutzeroberfläche / Allgemein / Zeige Roku OS Versionspopup&quot; Einstellung deaktivierst.</translation>
+    </message>
+    <message>
+        <source>Roku OS Version Warning</source>
+        <translation>Roku OS Versionswarnung</translation>
+    </message>
+    <message>
+        <source>Go To Soundtrack</source>
+        <translation>Gehe zu Soundtrack</translation>
+    </message>
 </context>
 <context>
     <name></name>
