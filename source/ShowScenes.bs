@@ -1079,6 +1079,9 @@ function CreateSeasonDetailsGroup(series as object, season as object) as dynamic
         displayResumeButton = hasUnplayedEpisode(season.id)
     end if
     group.displayResumeButton = displayResumeButton
+
+    group.id = season.id
+    group.trailerAvailable = hasLocalTrailers(season.id)
     group.optionsAvailable = false
     ' push scene asap (to prevent extra button presses when retriving series/movie info)
     m.global.sceneManager.callFunc("pushScene", group)
@@ -1088,6 +1091,7 @@ function CreateSeasonDetailsGroup(series as object, season as object) as dynamic
 
     group.observeField("refreshSeasonDetailsData", m.port)
     group.observeField("playSeasonFromStart", m.port)
+    group.observeField("buttonSelected", m.port)
 
     ' watch for button presses
     group.observeFieldScoped("selectedItem", m.port)
@@ -1118,6 +1122,9 @@ function CreateSeasonDetailsGroupByID(seriesID as string, seasonID as string) as
     end if
     group.displayResumeButton = displayResumeButton
 
+    group.id = seasonID
+    group.trailerAvailable = hasLocalTrailers(seasonID)
+
     group.optionsAvailable = false
     ' push scene asap (to prevent extra button presses when retriving series/movie info)
     group.seasonData = seasonMetaData
@@ -1126,6 +1133,7 @@ function CreateSeasonDetailsGroupByID(seriesID as string, seasonID as string) as
 
     group.observeField("refreshSeasonDetailsData", m.port)
     group.observeField("playSeasonFromStart", m.port)
+    group.observeField("buttonSelected", m.port)
 
     ' watch for button presses
     group.observeFieldScoped("selectedItem", m.port)

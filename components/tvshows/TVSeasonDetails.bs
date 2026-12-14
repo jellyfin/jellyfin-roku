@@ -60,6 +60,9 @@ sub init()
     m.shuffle = m.top.findNode("shuffle")
     m.shuffle.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
 
+    m.trailer = m.top.findNode("trailer")
+    m.trailer.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
+
     m.extras = m.top.findNode("extras")
     m.extras.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
 
@@ -164,6 +167,22 @@ sub setExtraButtonVisibility()
 
     m.buttonGrp.removeChild(m.extras)
     m.extras = invalid
+    m.buttonCount = m.buttonGrp.getChildCount()
+
+    if focusOnButtons
+        onButtonSelectedChange()
+    end if
+end sub
+
+' Remove the trailer button if the season has no local trailers
+sub onTrailerAvailableChanged()
+    if m.top.trailerAvailable then return
+    if not isValid(m.trailer) then return
+
+    focusOnButtons = m.buttonGrp.isInFocusChain()
+
+    m.buttonGrp.removeChild(m.trailer)
+    m.trailer = invalid
     m.buttonCount = m.buttonGrp.getChildCount()
 
     if focusOnButtons
@@ -588,6 +607,13 @@ function onKeyEvent(key as string, press as boolean) as boolean
             if m.dotDotDot.hasFocus()
                 openMorePopup()
                 return true
+            end if
+
+            if isValid(m.trailer)
+                if m.trailer.hasFocus()
+                    m.top.buttonSelected = "trailer-button"
+                    return true
+                end if
             end if
 
             if isValid(m.extras)
