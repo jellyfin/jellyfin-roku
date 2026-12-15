@@ -162,18 +162,105 @@ namespace quickplay
     sub boxset(itemNode as object)
         if not isValid(itemNode) or not isValid(itemNode.id) then return
 
-        data = api.items.Get({
-            "userid": m.global.session.user.id,
-            "parentid": itemNode.id,
-            "limit": 2000,
-            "EnableTotalRecordCount": false
-        })
-        if isValid(data) and isValidAndNotEmpty(data.Items)
-            quickplay.pushToQueue(data.items)
+        items = quickplay.expandCollection(itemNode.id, {})
+
+        if items.count() > 0
+            quickplay.pushToQueue(items)
         else
             stopLoadingSpinner()
         end if
     end sub
+
+    ' Depth-first expand a container into playable leaf items, preserving the
+    ' container's display order. Playable leaf children queue in place; album,
+    ' series and season children expand with their own natural sort order; any
+    ' other container type is explored by fetching its children (artists, genres,
+    ' folders, nested collections). Photos are skipped. The visited map guards
+    ' against cyclic or duplicate containers, mirroring the server's
+    ' BoxSet.FlattenItems expandedFolders behavior.
+    ' @param {string} parentId - id of the container (collection, artist,
+    '                              folder, ...) to expand
+    ' @param {object} visited - ids of containers already expanded
+    ' @return {array} the playable leaf items in container order
+    function expandCollection(parentId as string, visited as object) as object
+        items = []
+
+        if visited[parentId] <> invalid then return items
+        visited[parentId] = true
+
+        leafTypes = [
+            ItemType.AUDIO, ItemType.AUDIOBOOK, ItemType.EPISODE, ItemType.MOVIE,
+            ItemType.MUSICVIDEO, ItemType.RECORDING, ItemType.VIDEO
+        ]
+
+        data = api.items.Get({
+            "userid": m.global.session.user.id,
+            "parentid": parentId,
+            "limit": 2000,
+            "EnableTotalRecordCount": false
+        })
+        if not isValid(data) or not isValidAndNotEmpty(data.items) then return items
+
+        for each child in data.items
+            if items.count() >= 2000
+                exit for
+            end if
+
+            childType = LCase(chainLookupReturn(child, "type", ""))
+
+            if childType = "musicalbum"
+                albumSongs = api.items.Get({
+                    "userid": m.global.session.user.id,
+                    "parentid": child.id,
+                    "imageTypeLimit": 1,
+                    "sortBy": "SortName",
+                    "limit": 2000,
+                    "enableUserData": false,
+                    "EnableTotalRecordCount": false
+                })
+                if isValid(albumSongs) and isValidAndNotEmpty(albumSongs.items)
+                    items.append(albumSongs.items)
+                end if
+            else if childType = "series"
+                episodes = api.shows.GetEpisodes(child.id, {
+                    "userid": m.global.session.user.id,
+                    "limit": 2000,
+                    "EnableTotalRecordCount": false,
+                    "isMissing": false
+                })
+                if isValid(episodes) and isValidAndNotEmpty(episodes.items)
+                    items.append(episodes.items)
+                end if
+            else if childType = "season"
+                seriesId = chainLookupReturn(child, "seriesId", "")
+                if isValidAndNotEmpty(seriesId)
+                    episodes = api.shows.GetEpisodes(seriesId, {
+                        "userid": m.global.session.user.id,
+                        "seasonid": child.id,
+                        "limit": 2000,
+                        "EnableTotalRecordCount": false,
+                        "isMissing": false
+                    })
+                    if isValid(episodes) and isValidAndNotEmpty(episodes.items)
+                        items.append(episodes.items)
+                    end if
+                end if
+            else if inArray(leafTypes, childType)
+                items.push(child)
+            else
+                ' photos are not playable in the queue; other unknown types are
+                ' explored by fetching their children (artists, genres, folders)
+                if childType <> "photo" and childType <> "photoalbum"
+                    nestedItems = quickplay.expandCollection(child.id, visited)
+                    if nestedItems.count() > 0
+                        items.append(nestedItems)
+                    end if
+                end if
+            end if
+        end for
+
+        return items
+    end function
 
     ' A TV Show Series.
     ' Play the first unwatched episode.
