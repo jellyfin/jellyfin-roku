@@ -200,18 +200,23 @@ function getTranscodingProfiles(videoCodec = string.EMPTY as string) as object
     di = CreateObject("roDeviceInfo")
 
     transcodingContainers = ["mp4", "ts"]
+    ' does the users setup support surround sound?
+    isSurround = di.GetAudioOutputChannel() = "5.1 surround"
+
     ' use strings to preserve order
-    mp4AudioCodecs = "AC3"
+    ' AC3 is assumed only for 5.1 surround output, as in GetDirectPlayProfiles:
+    ' CanDecodeAudio reports AC3 false negatives on some surround setups, and
+    ' reports truthfully on a stereo output, where AC3 cannot be played.
+    mp4AudioCodecs = isSurround ? "AC3" : string.EMPTY
     mp4VideoCodecs = isStringEqual(videoCodec, "h264") ? string.EMPTY : "h264"
-    tsAudioCodecs = "AC3"
+    tsAudioCodecs = isSurround ? "AC3" : string.EMPTY
     tsVideoCodecs = isStringEqual(videoCodec, "h264") ? string.EMPTY : "h264"
 
-    ' does the users setup support surround sound?
     maxAudioChannels = "2" ' jellyfin expects this as a string
     ' in order of preference from left to right
     audioCodecs = ["eac3", "ac3", "dts", "mp3", "vorbis", "opus", "flac", "alac", "ac4", "pcm", "wma", "wmapro"]
 
-    if di.GetAudioOutputChannel() = "5.1 surround"
+    if isSurround
         maxAudioChannels = "6"
         for each codec in audioCodecs
             if di.CanDecodeAudio({ Codec: codec, ChCnt: 8 }).Result
@@ -348,9 +353,11 @@ function getTranscodingProfiles(videoCodec = string.EMPTY as string) as object
         for each codec in audioCodecs
             if di.CanDecodeAudio({ Codec: codec, Container: container }).result
                 if container = "mp4"
-                    mp4AudioCodecs = mp4AudioCodecs + "," + codec
+                    if mp4AudioCodecs <> string.EMPTY then mp4AudioCodecs = mp4AudioCodecs + ","
+                    mp4AudioCodecs = mp4AudioCodecs + codec
                 else if container = "ts"
-                    tsAudioCodecs = tsAudioCodecs + "," + codec
+                    if tsAudioCodecs <> string.EMPTY then tsAudioCodecs = tsAudioCodecs + ","
+                    tsAudioCodecs = tsAudioCodecs + codec
                 end if
             end if
         end for
