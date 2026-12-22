@@ -867,14 +867,18 @@ function CreateSeriesDetailsGroup(seriesID as string) as dynamic
 
     group.optionsAvailable = false
 
+    trailerData = api.items.GetLocalTrailers(seriesID, { userId: m.global.session.user.id })
+
     ' push scene asap (to prevent extra button presses when retriving series/movie info)
     m.global.sceneManager.callFunc("pushScene", group)
 
     group.itemContent = seriesData
     group.seasonData = seasonData
+    group.trailerAvailable = isValidAndNotEmpty(trailerData)
 
     ' watch for button presses
     group.observeField("playSeriesFromStart", m.port)
+    group.observeField("playTrailer", m.port)
     group.observeField("seasonSelected", m.port)
     group.observeField("quickPlayNode", m.port)
     seasonGrid = group.findNode("seasons")

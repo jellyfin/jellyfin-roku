@@ -57,6 +57,23 @@ namespace MainAction
         m.global.sceneManager.observeField("returnData", m.port)
     end sub
 
+    ' Play the first local trailer of an item (used by the series detail view)
+    sub playLocalTrailer(itemID as string, activeScene as object)
+        startLoadingSpinner()
+
+        trailerData = api.items.GetLocalTrailers(itemID, { userId: m.global.session.user.id })
+
+        if isValid(trailerData) and isValid(trailerData[0]) and isValid(trailerData[0].id)
+            playItem(trailerData, { method: "set", bypassNextPreferredAudioTrackIndexReset: true })
+        else
+            stopLoadingSpinner()
+        end if
+
+        if isChainValid(activeScene, "lastFocus")
+            activeScene.lastFocus.setFocus(true)
+        end if
+    end sub
+
     sub onTrailerButtonClicked(activeScene as object)
         startLoadingSpinner()
 

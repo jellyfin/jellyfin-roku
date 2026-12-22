@@ -973,6 +973,14 @@ sub onSeasonSelectedEvent(msg)
     CreateSeasonDetailsGroup(series.itemContent, node)
 end sub
 
+' User chose to play the trailer from the series detail view
+sub onPlaySeriesTrailerEvent(msg)
+    series = msg.getRoSGNode()
+    if not isChainValid(series, "itemContent.id") then return
+
+    MainAction.playLocalTrailer(series.itemContent.id, series)
+end sub
+
 ' Find the 1st episode in the series and start playback
 sub onPlaySeriesFromStartEvent(msg)
     series = msg.getRoSGNode()

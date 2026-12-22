@@ -55,6 +55,9 @@ sub init()
     m.shuffle = m.top.findNode("shuffle")
     m.shuffle.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
 
+    m.trailer = m.top.findNode("trailer")
+    m.trailer.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
+
     m.previouslySelectedButtonIndex = -1
     m.top.observeField("selectedButtonIndex", "onButtonSelectedChange")
     m.top.selectedButtonIndex = 0
@@ -94,6 +97,30 @@ sub onDisplayResumeButtonChange()
         if m.buttonGrp.isInFocusChain()
             onButtonSelectedChange()
         end if
+    end if
+end sub
+
+' Remove the trailer button when the series has no local trailer
+sub trailerAvailableChanged()
+    if m.top.trailerAvailable then return
+    if not isValid(m.trailer) then return
+
+    trailerIndex = -1
+    for i = 0 to m.buttonGrp.getChildCount() - 1
+        if isStringEqual(m.buttonGrp.getChild(i).id, "trailer")
+            trailerIndex = i
+            exit for
+        end if
+    end for
+
+    m.buttonGrp.removeChild(m.trailer)
+    m.trailer = invalid
+    m.buttonCount = m.buttonGrp.getChildCount()
+
+    ' Keep the selection on the same button if it was to the right of the removed one
+    if trailerIndex > -1 and m.top.selectedButtonIndex > trailerIndex
+        m.previouslySelectedButtonIndex = -1
+        m.top.selectedButtonIndex = m.top.selectedButtonIndex - 1
     end if
 end sub
 
@@ -469,6 +496,13 @@ function onKeyEvent(key as string, press as boolean) as boolean
             if m.play.hasFocus()
                 m.top.playSeriesFromStart = not m.top.playSeriesFromStart
                 return true
+            end if
+
+            if isValid(m.trailer)
+                if m.trailer.hasFocus()
+                    m.top.playTrailer = not m.top.playTrailer
+                    return true
+                end if
             end if
 
             return false
