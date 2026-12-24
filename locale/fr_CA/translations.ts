@@ -2615,6 +2615,10 @@
         <source>Go To Soundtrack</source>
         <translation>Aller à la bande originale</translation>
     </message>
+    <message>
+        <source>Search Term</source>
+        <translation>Terme de recherche</translation>
+    </message>
 </context>
 <context>
     <name></name>
