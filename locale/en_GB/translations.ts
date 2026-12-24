@@ -1640,23 +1640,23 @@
     </message>
     <message>
         <source>Display Episodes In Two Columns</source>
-        <translation type="unfinished">Display Episodes In Two Columns</translation>
+        <translation>Display Episodes In Two Columns</translation>
     </message>
     <message>
         <source>Screen Settings</source>
-        <translation type="unfinished">Screen Settings</translation>
+        <translation>Screen Settings</translation>
     </message>
     <message>
         <source>Settings relating to Live TV.</source>
-        <translation type="unfinished">Settings relating to Live TV.</translation>
+        <translation>Settings relating to Live TV.</translation>
     </message>
     <message>
         <source>Channel Title Info</source>
-        <translation type="unfinished">Channel Title Info</translation>
+        <translation>Channel Title Info</translation>
     </message>
     <message>
         <source>Select what information to use as a channel&apos;s title.</source>
-        <translation type="unfinished">Select what information to use as a channel&apos;s title.</translation>
+        <translation>Select what information to use as a channel&apos;s title.</translation>
     </message>
     <message>
         <source>Channel Number and Name</source>
@@ -1722,6 +1722,946 @@
     <message>
         <source>as %1</source>
         <translation>as %1</translation>
+    </message>
+    <message>
+        <source>More with %1 in Your Library</source>
+        <translation>More with %1 in Your Library</translation>
+    </message>
+    <message>
+        <source>No other titles found in your library.</source>
+        <translation>No other titles found in your library.</translation>
+    </message>
+    <message>
+        <source>Unknown Artist</source>
+        <translation>Unknown Artist</translation>
+    </message>
+    <message>
+        <source>Unknown Album</source>
+        <translation>Unknown Album</translation>
+    </message>
+    <message>
+        <source>Resume from</source>
+        <translation>Resume from</translation>
+    </message>
+    <message>
+        <source>Replace Roku&apos;s default subtitle functions with custom functions. If fallback fonts are configured and enabled on the server, those fonts will be used. A CJK fallback font is required for CJK rendering. To support bold and italics, you must have additional font files with the words &quot;bold&quot;, &quot;italic&quot;, and &quot;bolditalic&quot; in the filename.</source>
+        <translation>Replace Roku&apos;s default subtitle functions with custom functions. If fallback fonts are configured and enabled on the server, those fonts will be used. A CJK fallback font is required for CJK rendering. To support bold and italics, you must have additional font files with the words &quot;bold&quot;, &quot;italic&quot;, and &quot;bolditalic&quot; in the filename.</translation>
+    </message>
+    <message>
+        <source>Appears On</source>
+        <translation>Appears On</translation>
+    </message>
+    <message>
+        <source>Albums (%1)</source>
+        <translation>Albums (%1)</translation>
+    </message>
+    <message>
+        <source>Appears On (%1)</source>
+        <translation>Appears On (%1)</translation>
+    </message>
+    <message>
+        <source>%1 Song</source>
+        <translation>%1 Song</translation>
+    </message>
+    <message>
+        <source>%1 Songs</source>
+        <translation>%1 Songs</translation>
+    </message>
+    <message>
+        <source>%1 Album</source>
+        <translation>%1 Album</translation>
+    </message>
+    <message>
+        <source>%1 Albums</source>
+        <translation>%1 Albums</translation>
+    </message>
+    <message>
+        <source>Credited for:</source>
+        <translation>Credited for:</translation>
+    </message>
+    <message>
+        <source>%1 Appears On Album</source>
+        <translation>%1 Appears On Album</translation>
+    </message>
+    <message>
+        <source>%1 Appears On Albums</source>
+        <translation>%1 Appears On Albums</translation>
+    </message>
+    <message>
+        <source>Playback Controls Inactivity Timeout</source>
+        <translation>Playback Controls Inactivity Timeout</translation>
+    </message>
+    <message>
+        <source>Set the length of time in seconds that the playback control overlay will remain visible when no buttons are pressed. Set to 0 to disable.</source>
+        <translation>Set the length of time in seconds that the playback control overlay will remain visible when no buttons are pressed. Set to 0 to disable.</translation>
+    </message>
+    <message>
+        <source>Trickplay Display</source>
+        <translation>Trickplay Display</translation>
+    </message>
+    <message>
+        <source>Select trickplay display format.</source>
+        <translation>Select trickplay display format.</translation>
+    </message>
+    <message>
+        <source>Force media to be transcoded.</source>
+        <translation>Force media to be transcoded.</translation>
+    </message>
+    <message>
+        <source>All Playable Media</source>
+        <translation>All Playable Media</translation>
+    </message>
+    <message>
+        <source>Live TV</source>
+        <translation>Live TV</translation>
+    </message>
+    <message>
+        <source>Force live TV to be transcoded. If All Playable Media is already set to Force Transcode (Remux Disabled), this setting is ignored.</source>
+        <translation>Force live TV to be transcoded. If All Playable Media is already set to Force Transcode (Remux Disabled), this setting is ignored.</translation>
+    </message>
+    <message>
+        <source>Load Items Limit</source>
+        <translation>Load Items Limit</translation>
+    </message>
+    <message>
+        <source>Number of items to load together on library screens.</source>
+        <translation>Number of items to load together on library screens.</translation>
+    </message>
+    <message>
+        <source>What&apos;s New</source>
+        <translation>What&apos;s New</translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation>Sort by</translation>
+    </message>
+    <message>
+        <source>Search is unavailable because the API does not support searching inside boxsets.</source>
+        <translation>Search is unavailable because the API does not support searching inside boxsets.</translation>
+    </message>
+    <message>
+        <source>Search is unavailable because the API does not support searching inside My List.</source>
+        <translation>Search is unavailable because the API does not support searching inside My List.</translation>
+    </message>
+    <message>
+        <source>Search this library</source>
+        <translation>Search this library</translation>
+    </message>
+    <message>
+        <source>Mark As Unplayed</source>
+        <translation>Mark As Unplayed</translation>
+    </message>
+    <message>
+        <source>Mark As Played</source>
+        <translation>Mark As Played</translation>
+    </message>
+    <message>
+        <source>Add To Playlist</source>
+        <translation>Add To Playlist</translation>
+    </message>
+    <message>
+        <source>Remove From My List</source>
+        <translation>Remove From My List</translation>
+    </message>
+    <message>
+        <source>Add To My List</source>
+        <translation>Add To My List</translation>
+    </message>
+    <message>
+        <source>Press OK to type</source>
+        <translation>Press OK to type</translation>
+    </message>
+    <message>
+        <source>Library Settings</source>
+        <translation>Library Settings</translation>
+    </message>
+    <message>
+        <source>Display Watched Checkmark</source>
+        <translation>Display Watched Checkmark</translation>
+    </message>
+    <message>
+        <source>Playback Info</source>
+        <translation>Playback Info</translation>
+    </message>
+    <message>
+        <source>Select Audio</source>
+        <translation>Select Audio</translation>
+    </message>
+    <message>
+        <source>Select Subtitles</source>
+        <translation>Select Subtitles</translation>
+    </message>
+    <message>
+        <source>Select Language</source>
+        <translation>Select Language</translation>
+    </message>
+    <message>
+        <source>Tracks</source>
+        <translation>Tracks</translation>
+    </message>
+    <message>
+        <source>Released</source>
+        <translation>Released</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>min</translation>
+    </message>
+    <message>
+        <source>mins</source>
+        <translation>mins</translation>
+    </message>
+    <message>
+        <source>Continue Listening</source>
+        <translation>Continue Listening</translation>
+    </message>
+    <message>
+        <source>In My List</source>
+        <translation>In My List</translation>
+    </message>
+    <message>
+        <source>AppearsOn</source>
+        <translation>AppearsOn</translation>
+    </message>
+    <message>
+        <source>Public Profile</source>
+        <translation>Public Profile</translation>
+    </message>
+    <message>
+        <source>Saved Profile</source>
+        <translation>Saved Profile</translation>
+    </message>
+    <message>
+        <source>Manage Hidden Users</source>
+        <translation>Manage Hidden Users</translation>
+    </message>
+    <message>
+        <source>Select User</source>
+        <translation>Select User</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to forget this user?</source>
+        <translation>Are you sure you want to forget this user?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to delete this subtitle?</source>
+        <translation>Are you sure you want to delete this subtitle?</translation>
+    </message>
+    <message>
+        <source>Confirm Exit</source>
+        <translation>Confirm Exit</translation>
+    </message>
+    <message>
+        <source>Show a confirmation prompt before exiting Jellyfin from the home screen.</source>
+        <translation>Show a confirmation prompt before exiting Jellyfin from the home screen.</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to exit Jellyfin?</source>
+        <translation>Are you sure you want to exit Jellyfin?</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Yes</translation>
+    </message>
+    <message>
+        <source>No, Cancel</source>
+        <translation>No, Cancel</translation>
+    </message>
+    <message>
+        <source>Manual Login</source>
+        <translation>Manual Login</translation>
+    </message>
+    <message>
+        <source>Unhide Users</source>
+        <translation>Unhide Users</translation>
+    </message>
+    <message>
+        <source>Play Normally - disabled because of selected force transcoding setting</source>
+        <translation>Play Normally - disabled because of selected force transcoding setting</translation>
+    </message>
+    <message>
+        <source>as</source>
+        <translation>as</translation>
+    </message>
+    <message>
+        <source>Seasons</source>
+        <translation>Seasons</translation>
+    </message>
+    <message>
+        <source>Season</source>
+        <translation>Season</translation>
+    </message>
+    <message>
+        <source>Episode</source>
+        <translation>Episode</translation>
+    </message>
+    <message>
+        <source>Section 1</source>
+        <translation>Section 1</translation>
+    </message>
+    <message>
+        <source>Section 2</source>
+        <translation>Section 2</translation>
+    </message>
+    <message>
+        <source>Section 3</source>
+        <translation>Section 3</translation>
+    </message>
+    <message>
+        <source>Section 4</source>
+        <translation>Section 4</translation>
+    </message>
+    <message>
+        <source>Section 5</source>
+        <translation>Section 5</translation>
+    </message>
+    <message>
+        <source>Section 6</source>
+        <translation>Section 6</translation>
+    </message>
+    <message>
+        <source>Section 7</source>
+        <translation>Section 7</translation>
+    </message>
+    <message>
+        <source>Section 8</source>
+        <translation>Section 8</translation>
+    </message>
+    <message>
+        <source>Select what to show in section 1. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</source>
+        <translation>Select what to show in section 1. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</translation>
+    </message>
+    <message>
+        <source>Select what to show in section 2. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</source>
+        <translation>Select what to show in section 2. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</translation>
+    </message>
+    <message>
+        <source>Select what to show in section 3. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</source>
+        <translation>Select what to show in section 3. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</translation>
+    </message>
+    <message>
+        <source>Select what to show in section 4. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</source>
+        <translation>Select what to show in section 4. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</translation>
+    </message>
+    <message>
+        <source>Select what to show in section 5. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</source>
+        <translation>Select what to show in section 5. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</translation>
+    </message>
+    <message>
+        <source>Select what to show in section 6. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</source>
+        <translation>Select what to show in section 6. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</translation>
+    </message>
+    <message>
+        <source>Select what to show in section 7. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</source>
+        <translation>Select what to show in section 7. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</translation>
+    </message>
+    <message>
+        <source>Select what to show in section 8. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</source>
+        <translation>Select what to show in section 8. This setting has no effect if \&quot;Use Web Client&apos;s Home Section Arrangement\&quot; is enabled. Jellyfin will need to be closed and reopened for change to take effect.</translation>
+    </message>
+    <message>
+        <source>My List</source>
+        <translation>My List</translation>
+    </message>
+    <message>
+        <source>Recently Added Media</source>
+        <translation>Recently Added Media</translation>
+    </message>
+    <message>
+        <source>Customize the home screen sections</source>
+        <translation>Customise the home screen sections</translation>
+    </message>
+    <message>
+        <source>Home Rows</source>
+        <translation>Home Rows</translation>
+    </message>
+    <message>
+        <source>Colors</source>
+        <translation>Colours</translation>
+    </message>
+    <message>
+        <source>Change the colors of elements in the app.</source>
+        <translation>Change the colours of elements in the app.</translation>
+    </message>
+    <message>
+        <source>All Screens</source>
+        <translation>All Screens</translation>
+    </message>
+    <message>
+        <source>Colors used across multiple screens.</source>
+        <translation>Colours used across multiple screens.</translation>
+    </message>
+    <message>
+        <source>Background</source>
+        <translation>Background</translation>
+    </message>
+    <message>
+        <source>The base background color. Background images are layered on top of this color.</source>
+        <translation>The base background colour. Background images are layered on top of this colour.</translation>
+    </message>
+    <message>
+        <source>Cursor</source>
+        <translation>Cursor</translation>
+    </message>
+    <message>
+        <source>The color of the remote control&apos;s cursor.</source>
+        <translation>The colour of the remote control&apos;s cursor.</translation>
+    </message>
+    <message>
+        <source>Primary Text</source>
+        <translation>Primary Text</translation>
+    </message>
+    <message>
+        <source>The primary text color.</source>
+        <translation>The primary text colour.</translation>
+    </message>
+    <message>
+        <source>Secondary Text</source>
+        <translation>Secondary Text</translation>
+    </message>
+    <message>
+        <source>The secondary text color.</source>
+        <translation>The secondary text colour.</translation>
+    </message>
+    <message>
+        <source>Watched Check Mark &amp; Unplayed Count</source>
+        <translation>Watched Check Mark &amp; Unplayed Count</translation>
+    </message>
+    <message>
+        <source>Colors specific to the watched check mark &amp; unplayed count box.</source>
+        <translation>Colours specific to the watched check mark &amp; unplayed count box.</translation>
+    </message>
+    <message>
+        <source>The background color of the check mark &amp; unplayed count shown in the top right corner of items.</source>
+        <translation>The background colour of the check mark &amp; unplayed count shown in the top right corner of items.</translation>
+    </message>
+    <message>
+        <source>Unplayed Count</source>
+        <translation>Unplayed Count</translation>
+    </message>
+    <message>
+        <source>The color of the unplayed count number.</source>
+        <translation>The colour of the unplayed count number.</translation>
+    </message>
+    <message>
+        <source>Watched Check Mark</source>
+        <translation>Watched Check Mark</translation>
+    </message>
+    <message>
+        <source>The color of the watched check mark.</source>
+        <translation>The colour of the watched check mark.</translation>
+    </message>
+    <message>
+        <source>Dialog Popups</source>
+        <translation>Dialog Popups</translation>
+    </message>
+    <message>
+        <source>Colors specific to dialog popups</source>
+        <translation>Colours specific to dialog popups</translation>
+    </message>
+    <message>
+        <source>The background color for all dialog popups.</source>
+        <translation>The background colour for all dialog popups.</translation>
+    </message>
+    <message>
+        <source>Bold Text</source>
+        <translation>Bold Text</translation>
+    </message>
+    <message>
+        <source>The text color for bold text.</source>
+        <translation>The text colour for bold text.</translation>
+    </message>
+    <message>
+        <source>Horizontal Border line</source>
+        <translation>Horizontal Border line</translation>
+    </message>
+    <message>
+        <source>The color of the thin border line under the header text.</source>
+        <translation>The colour of the thin border line under the header text.</translation>
+    </message>
+    <message>
+        <source>Selected Text</source>
+        <translation>Selected Text</translation>
+    </message>
+    <message>
+        <source>The text color for the item the cursor is over.</source>
+        <translation>The text colour for the item the cursor is over.</translation>
+    </message>
+    <message>
+        <source>Text Color</source>
+        <translation>Text Colour</translation>
+    </message>
+    <message>
+        <source>The text color for title and items the cursor is not over.</source>
+        <translation>The text colour for title and items the cursor is not over.</translation>
+    </message>
+    <message>
+        <source>What&apos;s New Author</source>
+        <translation>What&apos;s New Author</translation>
+    </message>
+    <message>
+        <source>The text color for the author in the What&apos;s New popup.</source>
+        <translation>The text colour for the author in the What&apos;s New popup.</translation>
+    </message>
+    <message>
+        <source>Home Screen</source>
+        <translation>Home Screen</translation>
+    </message>
+    <message>
+        <source>Colors specific to the home screen</source>
+        <translation>Colours specific to the home screen</translation>
+    </message>
+    <message>
+        <source>My List Icon</source>
+        <translation>My List Icon</translation>
+    </message>
+    <message>
+        <source>The color of the star icon in the My List library item.</source>
+        <translation>The colour of the star icon in the My List library item.</translation>
+    </message>
+    <message>
+        <source>Row Headers</source>
+        <translation>Row Headers</translation>
+    </message>
+    <message>
+        <source>The text color of the headers of each row.</source>
+        <translation>The text colour of the headers of each row.</translation>
+    </message>
+    <message>
+        <source>Row Item Background</source>
+        <translation>Row Item Background</translation>
+    </message>
+    <message>
+        <source>The background color of items. Only seen if no image loads on top of it.</source>
+        <translation>The background colour of items. Only seen if no image loads on top of it.</translation>
+    </message>
+    <message>
+        <source>Row Item Progress</source>
+        <translation>Row Item Progress</translation>
+    </message>
+    <message>
+        <source>The color of the watched portion of the progress bar.</source>
+        <translation>The colour of the watched portion of the progress bar.</translation>
+    </message>
+    <message>
+        <source>Row Item Progress Background</source>
+        <translation>Row Item Progress Background</translation>
+    </message>
+    <message>
+        <source>The background color of the progress bar.</source>
+        <translation>The background colour of the progress bar.</translation>
+    </message>
+    <message>
+        <source>Row Item Subtitle</source>
+        <translation>Row Item Subtitle</translation>
+    </message>
+    <message>
+        <source>The text color of the second line displayed under items.</source>
+        <translation>The text colour of the second line displayed under items.</translation>
+    </message>
+    <message>
+        <source>Row Item Title</source>
+        <translation>Row Item Title</translation>
+    </message>
+    <message>
+        <source>The text color of the first line displayed under items.</source>
+        <translation>The text colour of the first line displayed under items.</translation>
+    </message>
+    <message>
+        <source>Username In Header</source>
+        <translation>Username In Header</translation>
+    </message>
+    <message>
+        <source>The text color of the user&apos;s name in the header.</source>
+        <translation>The text colour of the user&apos;s name in the header.</translation>
+    </message>
+    <message>
+        <source>Shuffle Play Collection</source>
+        <translation>Shuffle Play Collection</translation>
+    </message>
+    <message>
+        <source>Note: Force transcode option automatically enabled due to video rotation</source>
+        <translation>Note: Force transcode option automatically enabled due to video rotation</translation>
+    </message>
+    <message>
+        <source>Start Episode List From First Unwatched Episode</source>
+        <translation>Start Episode List From First Unwatched Episode</translation>
+    </message>
+    <message>
+        <source>When opening a season&apos;s list of episodes, automatically scroll down and start the cursor on the first unwatched episode.</source>
+        <translation>When opening a season&apos;s list of episodes, automatically scroll down and start the cursor on the first unwatched episode.</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>Add To Favourites</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Remove From Favourites</translation>
+    </message>
+    <message>
+        <source>Five trickplay images</source>
+        <translation>Five trickplay images</translation>
+    </message>
+    <message>
+        <source>Single trickplay image that moves</source>
+        <translation>Single trickplay image that moves</translation>
+    </message>
+    <message>
+        <source>Play Normally</source>
+        <translation>Play Normally</translation>
+    </message>
+    <message>
+        <source>Playback Mode</source>
+        <translation>Playback Mode</translation>
+    </message>
+    <message>
+        <source>Force Transcode (Allow Remux)</source>
+        <translation>Force Transcode (Allow Remux)</translation>
+    </message>
+    <message>
+        <source>Force Transcode (Allow Remux) - disabled because of selected force transcoding setting</source>
+        <translation>Force Transcode (Allow Remux) - disabled because of selected force transcoding setting</translation>
+    </message>
+    <message>
+        <source>Force Transcode (Remux Disabled)</source>
+        <translation>Force Transcode (Remux Disabled)</translation>
+    </message>
+    <message>
+        <source>Force Transcode (Remux Disabled) - disabled because of selected force transcoding setting</source>
+        <translation>Force Transcode (Remux Disabled) - disabled because of selected force transcoding setting</translation>
+    </message>
+    <message>
+        <source>No channels found matching your search criteria</source>
+        <translation>No channels found matching your search criteria</translation>
+    </message>
+    <message>
+        <source>Are You Still Watching Popup</source>
+        <translation>Are You Still Watching Popup</translation>
+    </message>
+    <message>
+        <source>Attempt Direct Play Anamorphic Video</source>
+        <translation>Attempt Direct Play Anamorphic Video</translation>
+    </message>
+    <message>
+        <source>Newer devices may support direct play of anamorphic video.</source>
+        <translation>Newer devices may support direct play of anamorphic video.</translation>
+    </message>
+    <message>
+        <source>How many minutes of inactivity before playback is stopped between items and a popup is shown to continue? Set to 0 to disable.</source>
+        <translation>How many minutes of inactivity before playback is stopped between items and a popup is shown to continue? Set to 0 to disable.</translation>
+    </message>
+    <message>
+        <source>Are You Still Watching?</source>
+        <translation>Are You Still Watching?</translation>
+    </message>
+    <message>
+        <source>Yes, continue</source>
+        <translation>Yes, continue</translation>
+    </message>
+    <message>
+        <source>No, stop playback</source>
+        <translation>No, stop playback</translation>
+    </message>
+    <message>
+        <source>Playback will automatically stop in 1 minute if no buttons are pressed.</source>
+        <translation>Playback will automatically stop in 1 minute if no buttons are pressed.</translation>
+    </message>
+    <message>
+        <source>Burn in subtitle when transcoding</source>
+        <translation>Burn in subtitle when transcoding</translation>
+    </message>
+    <message>
+        <source>Library Image Orientation</source>
+        <translation>Library Image Orientation</translation>
+    </message>
+    <message>
+        <source>Select the poster image orientation for the library views.</source>
+        <translation>Select the poster image orientation for the library views.</translation>
+    </message>
+    <message>
+        <source>Default (Varies By Media Type)</source>
+        <translation>Default (Varies By Media Type)</translation>
+    </message>
+    <message>
+        <source>Landscape (Wide)</source>
+        <translation>Landscape (Wide)</translation>
+    </message>
+    <message>
+        <source>Portrait (Vertical)</source>
+        <translation>Portrait (Vertical)</translation>
+    </message>
+    <message>
+        <source>Skip Unknown</source>
+        <translation>Skip Unknown</translation>
+    </message>
+    <message>
+        <source>Skip Commercial</source>
+        <translation>Skip Commercial</translation>
+    </message>
+    <message>
+        <source>Skip Preview</source>
+        <translation>Skip Preview</translation>
+    </message>
+    <message>
+        <source>Skip Recap</source>
+        <translation>Skip Recap</translation>
+    </message>
+    <message>
+        <source>Skip Outro</source>
+        <translation>Skip Outro</translation>
+    </message>
+    <message>
+        <source>Skip Intro</source>
+        <translation>Skip Intro</translation>
+    </message>
+    <message>
+        <source>Go To Genre</source>
+        <translation>Go To Genre</translation>
+    </message>
+    <message>
+        <source>Play Instant Mix</source>
+        <translation>Play Instant Mix</translation>
+    </message>
+    <message>
+        <source>Show Next Episode Details After Finish</source>
+        <translation>Show Next Episode Details After Finish</translation>
+    </message>
+    <message>
+        <source>If auto play next episode is disabled, display the next episode&apos;s detail screen after an episode finishes playing. If no next up episode is found, return to the just-played episode&apos;s page.</source>
+        <translation>If auto play next episode is disabled, display the next episode&apos;s detail screen after an episode finishes playing. If no next up episode is found, return to the just-played episode&apos;s page.</translation>
+    </message>
+    <message>
+        <source>Favorites Row</source>
+        <translation>Favourites Row</translation>
+    </message>
+    <message>
+        <source>Settings relating to the favorites row on the home screen.</source>
+        <translation>Settings relating to the favourites row on the home screen.</translation>
+    </message>
+    <message>
+        <source>Sort By Field</source>
+        <translation>Sort By Field</translation>
+    </message>
+    <message>
+        <source>Field to sort the row by.</source>
+        <translation>Field to sort the row by.</translation>
+    </message>
+    <message>
+        <source>Date Created</source>
+        <translation>Date Created</translation>
+    </message>
+    <message>
+        <source>Is Unplayed</source>
+        <translation>Is Unplayed</translation>
+    </message>
+    <message>
+        <source>Sort Order for the row - Ascending,Descending.</source>
+        <translation>Sort Order for the row - Ascending,Descending.</translation>
+    </message>
+    <message>
+        <source>Current Offset</source>
+        <translation>Current Offset</translation>
+    </message>
+    <message>
+        <source>Adjust Subtitle Timing</source>
+        <translation>Adjust Subtitle Timing</translation>
+    </message>
+    <message>
+        <source>Channel Number</source>
+        <translation>Channel Number</translation>
+    </message>
+    <message>
+        <source>Channel Name</source>
+        <translation>Channel Name</translation>
+    </message>
+    <message>
+        <source>TV Guide Channel Display</source>
+        <translation>TV Guide Channel Display</translation>
+    </message>
+    <message>
+        <source>Select how to display a channel in the Live TV guide.</source>
+        <translation>Select how to display a channel in the Live TV guide.</translation>
+    </message>
+    <message>
+        <source>Channel Logo and Title</source>
+        <translation>Channel Logo and Title</translation>
+    </message>
+    <message>
+        <source>Channel Logo</source>
+        <translation>Channel Logo</translation>
+    </message>
+    <message>
+        <source>Channel Title</source>
+        <translation>Channel Title</translation>
+    </message>
+    <message>
+        <source>Playback Speed Controls (Experimental)</source>
+        <translation>Playback Speed Controls (Experimental)</translation>
+    </message>
+    <message>
+        <source>Use at your own risk. We make no guarantees this will work for you. \n 1. This feature may not work on this device, yet work on others \n 2. Some speed options may not work on this device, yet work on others \n 3. Roku may block this feature without warning; even if the Jellyfin client doesn&apos;t update</source>
+        <translation>Use at your own risk. We make no guarantees this will work for you. \n 1. This feature may not work on this device, yet work on others \n 2. Some speed options may not work on this device, yet work on others \n 3. Roku may block this feature without warning; even if the Jellyfin client doesn&apos;t update</translation>
+    </message>
+    <message>
+        <source>Search Unavailable</source>
+        <translation>Search Unavailable</translation>
+    </message>
+    <message>
+        <source>Roku&apos;s video player got stuck buffering video</source>
+        <translation>Roku&apos;s video player got stuck buffering video</translation>
+    </message>
+    <message>
+        <source>Roku&apos;s video player threw the following error</source>
+        <translation>Roku&apos;s video player threw the following error</translation>
+    </message>
+    <message>
+        <source>Roku thought it could direct play this media, but playback never started.</source>
+        <translation>Roku thought it could direct play this media, but playback never started.</translation>
+    </message>
+    <message>
+        <source>Always Attempt Direct Playing Video Media</source>
+        <translation>Always Attempt Direct Playing Video Media</translation>
+    </message>
+    <message>
+        <source>Forces Jellyfin to try direct playing video media, Live TV excluded. Enabling this ignores all other playback support settings and will always first attempt direct playback. It also changes how transcode reason is displayed.</source>
+        <translation>Forces Jellyfin to try direct playing video media, Live TV excluded. Enabling this ignores all other playback support settings and will always first attempt direct playback. It also changes how transcode reason is displayed.</translation>
+    </message>
+    <message>
+        <source>Roku thought it could direct play this media, but the playback duration was incorrect.</source>
+        <translation>Roku thought it could direct play this media, but the playback duration was incorrect.</translation>
+    </message>
+    <message>
+        <source>Radio Stations</source>
+        <translation>Radio Stations</translation>
+    </message>
+    <message>
+        <source>Most Played Tracks</source>
+        <translation>Most Played Tracks</translation>
+    </message>
+    <message>
+        <source>Least Played Tracks</source>
+        <translation>Least Played Tracks</translation>
+    </message>
+    <message>
+        <source>Shuffle play your most played tracks</source>
+        <translation>Shuffle play your most played tracks</translation>
+    </message>
+    <message>
+        <source>Shuffle play your least played tracks</source>
+        <translation>Shuffle play your least played tracks</translation>
+    </message>
+    <message>
+        <source>Press Play/Pause to jump to OK button</source>
+        <translation>Press Play/Pause to jump to OK button</translation>
+    </message>
+    <message>
+        <source>Station Name</source>
+        <translation>Station Name</translation>
+    </message>
+    <message>
+        <source>Name to identify radio station</source>
+        <translation>Name to identify radio station</translation>
+    </message>
+    <message>
+        <source>List of years to include in station content</source>
+        <translation>List of years to include in station content</translation>
+    </message>
+    <message>
+        <source>Field to sort media by before cutting off at limit</source>
+        <translation>Field to sort media by before cutting off at limit</translation>
+    </message>
+    <message>
+        <source>Item Limit</source>
+        <translation>Item Limit</translation>
+    </message>
+    <message>
+        <source>Maximum number of items to load</source>
+        <translation>Maximum number of items to load</translation>
+    </message>
+    <message>
+        <source>Create Station</source>
+        <translation>Create Station</translation>
+    </message>
+    <message>
+        <source>Subtitle</source>
+        <translation>Subtitle</translation>
+    </message>
+    <message>
+        <source>A short description of the radio station</source>
+        <translation>A short description of the radio station</translation>
+    </message>
+    <message>
+        <source>List of genres to include in station content</source>
+        <translation>List of genres to include in station content</translation>
+    </message>
+    <message>
+        <source>Direction to sort media before cutting off at limit</source>
+        <translation>Direction to sort media before cutting off at limit</translation>
+    </message>
+    <message>
+        <source>Background Color</source>
+        <translation>Background Colour</translation>
+    </message>
+    <message>
+        <source>Background color to use on home screen block</source>
+        <translation>Background colour to use on home screen block</translation>
+    </message>
+    <message>
+        <source>The server found no media matching the filter criteria for this radio station.</source>
+        <translation>The server found no media matching the filter criteria for this radio station.</translation>
+    </message>
+    <message>
+        <source>No media matched radio station criteria</source>
+        <translation>No media matched radio station criteria</translation>
+    </message>
+    <message>
+        <source>Your search returned more than 50 tags. Rework your search to reduce the number of matching tags.</source>
+        <translation>Your search returned more than 50 tags. Rework your search to reduce the number of matching tags.</translation>
+    </message>
+    <message>
+        <source>Search Tags</source>
+        <translation>Search Tags</translation>
+    </message>
+    <message>
+        <source>Your search returned no tags.</source>
+        <translation>Your search returned no tags.</translation>
+    </message>
+    <message>
+        <source>The server is still starting up. Please try again.</source>
+        <translation>The server is still starting up. Please try again.</translation>
+    </message>
+    <message>
+        <source>The server is temporarily unavailable. Please try again.</source>
+        <translation>The server is temporarily unavailable. Please try again.</translation>
+    </message>
+    <message>
+        <source>Search Term</source>
+        <translation>Search Term</translation>
+    </message>
+    <message>
+        <source>Starts With</source>
+        <translation>Starts With</translation>
+    </message>
+    <message>
+        <source>This Roku will stop receiving Jellyfin for Roku updates on October 1, 2026 due to Roku&apos;s new OS 15.1 minimum requirement. You can continue using the installed app, but it will never update unless you update your Roku OS.</source>
+        <translation>This Roku will stop receiving Jellyfin for Roku updates on October 1, 2026 due to Roku&apos;s new OS 15.1 minimum requirement. You can continue using the installed app, but it will never update unless you update your Roku OS.</translation>
+    </message>
+    <message>
+        <source>All releases will be blocked unless we make this change. We&apos;re forced to do this, so if you&apos;re affected, contact Roku. Don&apos;t yell at us.</source>
+        <translation>All releases will be blocked unless we make this change. We&apos;re forced to do this, so if you&apos;re affected, contact Roku. Don&apos;t yell at us.</translation>
+    </message>
+    <message>
+        <source>You can hide this popup by disabling the &apos;User Interface / General / Show Roku OS Version Popup&apos; setting.</source>
+        <translation>You can hide this popup by disabling the &apos;User Interface / General / Show Roku OS Version Popup&apos; setting.</translation>
+    </message>
+    <message>
+        <source>Roku OS Version Warning</source>
+        <translation>Roku OS Version Warning</translation>
+    </message>
+    <message>
+        <source>Go To Soundtrack</source>
+        <translation>Go To Soundtrack</translation>
     </message>
 </context>
 <context>
