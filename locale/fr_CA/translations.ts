@@ -2617,7 +2617,7 @@
     </message>
     <message>
         <source>Search Term</source>
-        <translation>Terme de recherche</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
