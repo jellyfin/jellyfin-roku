@@ -2703,5 +2703,9 @@
         <source>The server is temporarily unavailable. Please try again.</source>
         <translation>Servern är tillfälligt otillgänglig. Försök igen.</translation>
     </message>
+    <message>
+        <source>Go To Soundtrack</source>
+        <translation>Gå till ljudspår</translation>
+    </message>
 </context>
 </TS>
