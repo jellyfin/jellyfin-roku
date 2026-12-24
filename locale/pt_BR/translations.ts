@@ -2708,7 +2708,7 @@
     </message>
     <message>
         <source>Go To Soundtrack</source>
-        <translation>Ir para a Trilha Sonora</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
