@@ -2289,423 +2289,423 @@
     </message>
     <message>
         <source>as %1</source>
-        <translation>作为 %1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>More with %1 in Your Library</source>
-        <translation>更多包含 %1 的媒体库内容</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>No other titles found in your library.</source>
-        <translation>媒体库中未找到其他标题。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Unknown Artist</source>
-        <translation>未知艺术家</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Unknown Album</source>
-        <translation>未知专辑</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Resume from</source>
-        <translation>从以下位置继续</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Replace Roku&apos;s default subtitle functions with custom functions. If fallback fonts are configured and enabled on the server, those fonts will be used. A CJK fallback font is required for CJK rendering. To support bold and italics, you must have additional font files with the words &quot;bold&quot;, &quot;italic&quot;, and &quot;bolditalic&quot; in the filename.</source>
-        <translation>用自定义功能替换 Roku 的默认字幕功能。如果服务器上配置并启用了回退字体，将使用这些字体。渲染 CJK 需要 CJK 回退字体。要支持粗体和斜体，您必须拥有文件名中包含 &quot;bold&quot;、&quot;italic&quot; 和 &quot;bolditalic&quot; 的额外字体文件。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Appears On</source>
-        <translation>参与作品</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Albums (%1)</source>
-        <translation>专辑 (%1)</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Appears On (%1)</source>
-        <translation>参与作品 (%1)</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%1 Song</source>
-        <translation>%1 首歌曲</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%1 Songs</source>
-        <translation>%1 首歌曲</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%1 Album</source>
-        <translation>%1 张专辑</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%1 Albums</source>
-        <translation>%1 张专辑</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Credited for:</source>
-        <translation>署名：</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%1 Appears On Album</source>
-        <translation>%1 张参与专辑</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%1 Appears On Albums</source>
-        <translation>%1 张参与专辑</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Playback Controls Inactivity Timeout</source>
-        <translation>播放控制不活动超时</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Set the length of time in seconds that the playback control overlay will remain visible when no buttons are pressed. Set to 0 to disable.</source>
-        <translation>设置未按下任何按钮时播放控制覆盖层保持可见的时长（秒）。设为 0 可禁用。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Force media to be transcoded.</source>
-        <translation>强制转码媒体。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>All Playable Media</source>
-        <translation>所有可播放媒体</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Force live TV to be transcoded. If All Playable Media is already set to Force Transcode (Remux Disabled), this setting is ignored.</source>
-        <translation>强制转码直播电视。如果“所有可播放媒体”已设为“强制转码（禁用重封装）”，则忽略此设置。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Confirm Exit</source>
-        <translation>确认退出</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Show a confirmation prompt before exiting Jellyfin from the home screen.</source>
-        <translation>从主屏幕退出 Jellyfin 前显示确认提示。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Are you sure you want to exit Jellyfin?</source>
-        <translation>您确定要退出 Jellyfin 吗？</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Playback Mode</source>
-        <translation>播放模式</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Library Image Orientation</source>
-        <translation>媒体库图像方向</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Select the poster image orientation for the library views.</source>
-        <translation>选择媒体库视图的海报图像方向。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Default (Varies By Media Type)</source>
-        <translation>默认（因媒体类型而异）</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Landscape (Wide)</source>
-        <translation>横向（宽）</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Portrait (Vertical)</source>
-        <translation>纵向（竖）</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Skip Unknown</source>
-        <translation>跳过未知片段</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Skip Commercial</source>
-        <translation>跳过广告</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Skip Preview</source>
-        <translation>跳过预告片</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Skip Recap</source>
-        <translation>跳过前情提要</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Skip Outro</source>
-        <translation>跳过片尾</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Skip Intro</source>
-        <translation>跳过片头</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Go To Genre</source>
-        <translation>转到类型</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Play Instant Mix</source>
-        <translation>播放即时混音</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Show Next Episode Details After Finish</source>
-        <translation>播放结束后显示下一集详情</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>If auto play next episode is disabled, display the next episode&apos;s detail screen after an episode finishes playing. If no next up episode is found, return to the just-played episode&apos;s page.</source>
-        <translation>如果禁用了自动播放下一集，则在剧集播放结束后显示下一集的详情屏幕。如果未找到下一集，则返回刚播放剧集的页面。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Favorites Row</source>
-        <translation>收藏行</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Settings relating to the favorites row on the home screen.</source>
-        <translation>与主屏幕收藏行相关的设置。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sort By Field</source>
-        <translation>排序字段</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Field to sort the row by.</source>
-        <translation>用于对该行排序的字段。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Date Created</source>
-        <translation>创建日期</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Is Unplayed</source>
-        <translation>未播放</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sort Order for the row - Ascending,Descending.</source>
-        <translation>该行的排序顺序 - 升序、降序。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Current Offset</source>
-        <translation>当前偏移</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Adjust Subtitle Timing</source>
-        <translation>调整字幕时间</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Display Episodes In Two Columns</source>
-        <translation>以两列显示剧集</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Screen Settings</source>
-        <translation>屏幕设置</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Settings relating to Live TV.</source>
-        <translation>与直播电视相关的设置。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Channel Title Info</source>
-        <translation>频道标题信息</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Select what information to use as a channel&apos;s title.</source>
-        <translation>选择用作频道标题的信息。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Channel Number and Name</source>
-        <translation>频道编号和名称</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Channel Number</source>
-        <translation>频道编号</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Channel Name</source>
-        <translation>频道名称</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>TV Guide Channel Display</source>
-        <translation>电视指南频道显示</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Select how to display a channel in the Live TV guide.</source>
-        <translation>选择在直播电视指南中显示频道的方式。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Channel Logo and Title</source>
-        <translation>频道徽标和标题</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Channel Logo</source>
-        <translation>频道徽标</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Channel Title</source>
-        <translation>频道标题</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Playback Speed Controls (Experimental)</source>
-        <translation>播放速度控制（实验性）</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Use at your own risk. We make no guarantees this will work for you. \n 1. This feature may not work on this device, yet work on others \n 2. Some speed options may not work on this device, yet work on others \n 3. Roku may block this feature without warning; even if the Jellyfin client doesn&apos;t update</source>
-        <translation>使用风险自负。我们不保证此功能对您有效。\n 1. 此功能可能在此设备上无效，但在其他设备上有效\n 2. 某些速度选项可能在此设备上无效，但在其他设备上有效\n 3. Roku 可能会在无警告的情况下阻止此功能；即使 Jellyfin 客户端未更新</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Search Unavailable</source>
-        <translation>搜索不可用</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Roku&apos;s video player got stuck buffering video</source>
-        <translation>Roku 的视频播放器在缓冲视频时卡住</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Roku&apos;s video player threw the following error</source>
-        <translation>Roku 的视频播放器抛出以下错误</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Roku thought it could direct play this media, but playback never started.</source>
-        <translation>Roku 认为可以直接播放此媒体，但播放从未开始。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Always Attempt Direct Playing Video Media</source>
-        <translation>始终尝试直接播放视频媒体</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Forces Jellyfin to try direct playing video media, Live TV excluded. Enabling this ignores all other playback support settings and will always first attempt direct playback. It also changes how transcode reason is displayed.</source>
-        <translation>强制 Jellyfin 尝试直接播放视频媒体（直播电视除外）。启用此选项会忽略所有其他播放支持设置，并始终首先尝试直接播放。它还会改变转码原因的显示方式。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Roku thought it could direct play this media, but the playback duration was incorrect.</source>
-        <translation>Roku 认为可以直接播放此媒体，但播放时长不正确。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Radio Stations</source>
-        <translation>广播电台</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Most Played Tracks</source>
-        <translation>播放最多的曲目</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Least Played Tracks</source>
-        <translation>播放最少的曲目</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Shuffle play your most played tracks</source>
-        <translation>随机播放您播放最多的曲目</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Shuffle play your least played tracks</source>
-        <translation>随机播放您播放最少的曲目</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Press Play/Pause to jump to OK button</source>
-        <translation>按播放/暂停键跳转到确认按钮</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Station Name</source>
-        <translation>电台名称</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Name to identify radio station</source>
-        <translation>用于标识广播电台的名称</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>List of years to include in station content</source>
-        <translation>要包含在电台内容中的年份列表</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Field to sort media by before cutting off at limit</source>
-        <translation>在达到限制前用于排序媒体的字段</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Item Limit</source>
-        <translation>项目数量限制</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Maximum number of items to load</source>
-        <translation>要加载的最大项目数</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Create Station</source>
-        <translation>创建电台</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Subtitle</source>
-        <translation>副标题</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>A short description of the radio station</source>
-        <translation>电台的简短描述</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>List of genres to include in station content</source>
-        <translation>要包含在电台内容中的类型列表</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Direction to sort media before cutting off at limit</source>
-        <translation>在达到限制前用于排序媒体的方向</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Background Color</source>
-        <translation>背景颜色</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Background color to use on home screen block</source>
-        <translation>主屏幕区块使用的背景颜色</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>The server found no media matching the filter criteria for this radio station.</source>
-        <translation>服务器未找到符合此电台筛选条件的媒体。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>No media matched radio station criteria</source>
-        <translation>没有媒体符合电台条件</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Your search returned more than 50 tags. Rework your search to reduce the number of matching tags.</source>
-        <translation>您的搜索返回了超过 50 个标签。请调整搜索以减少匹配的标签数量。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Search Tags</source>
-        <translation>搜索标签</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Your search returned no tags.</source>
-        <translation>您的搜索未返回任何标签。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>The server is still starting up. Please try again.</source>
-        <translation>服务器仍在启动中。请重试。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>The server is temporarily unavailable. Please try again.</source>
-        <translation>服务器暂时不可用。请重试。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Search Term</source>
-        <translation>搜索词</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Starts With</source>
-        <translation>开头为</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>This Roku will stop receiving Jellyfin for Roku updates on October 1, 2026 due to Roku&apos;s new OS 15.1 minimum requirement. You can continue using the installed app, but it will never update unless you update your Roku OS.</source>
-        <translation>由于 Roku 新的 OS 15.1 最低要求，此 Roku 将于 2026 年 10 月 1 日起停止接收 Jellyfin for Roku 更新。您可以继续使用已安装的应用，但除非更新 Roku OS，否则它将永远不会更新。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>All releases will be blocked unless we make this change. We&apos;re forced to do this, so if you&apos;re affected, contact Roku. Don&apos;t yell at us.</source>
-        <translation>除非我们做出此更改，否则所有版本都将被阻止。我们被迫这样做，因此如果您受到影响，请联系 Roku。请不要对我们大喊大叫。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>You can hide this popup by disabling the &apos;User Interface / General / Show Roku OS Version Popup&apos; setting.</source>
-        <translation>您可以通过禁用“用户界面 / 常规 / 显示 Roku OS 版本弹窗”设置来隐藏此弹窗。</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Roku OS Version Warning</source>
-        <translation>Roku OS 版本警告</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Go To Soundtrack</source>
-        <translation>前往原声带</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>
