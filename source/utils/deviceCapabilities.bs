@@ -24,8 +24,10 @@ function getDeviceCapabilities(videoCodec = string.EMPTY as string) as object
     return deviceProfile
 end function
 
-function getDeviceProfile(videoCodec = string.EMPTY as string) as object
+' sourceVideoCodec: the codec of the video about to play, if known
+function getDeviceProfile(videoCodec = string.EMPTY as string, sourceVideoCodec = string.EMPTY as string) as object
     globalDevice = m.global.device
+    transcodingProfiles = getTranscodingProfiles(videoCodec)
     return {
         "Name": "Official Roku Client",
         "Id": globalDevice.id,
@@ -47,9 +49,9 @@ function getDeviceProfile(videoCodec = string.EMPTY as string) as object
         "MaxStaticBitrate": 100000000,
         "MusicStreamingTranscodingBitrate": 192000,
         "DirectPlayProfiles": GetDirectPlayProfiles(),
-        "TranscodingProfiles": getTranscodingProfiles(videoCodec),
+        "TranscodingProfiles": transcodingProfiles,
         "ContainerProfiles": getContainerProfiles(),
-        "CodecProfiles": getCodecProfiles(videoCodec),
+        "CodecProfiles": getCodecProfiles(videoCodec, getCopyableVideoCodec(sourceVideoCodec, transcodingProfiles)),
         "SubtitleProfiles": getSubtitleProfiles()
     }
 end function
@@ -441,7 +443,8 @@ function getContainerProfiles() as object
     return containerProfiles
 end function
 
-function getCodecProfiles(videoCodec = string.EMPTY as string) as object
+' copyableVideoCodec: the source video's codec, if the transcoding profiles let the server copy it
+function getCodecProfiles(videoCodec = string.EMPTY as string, copyableVideoCodec = string.EMPTY as string) as object
     globalUserSettings = m.global.session.user.settings
     codecProfiles = []
     profileSupport = {
@@ -704,7 +707,7 @@ function getCodecProfiles(videoCodec = string.EMPTY as string) as object
     end if
 
     ' set bitrate restrictions based on user settings
-    bitRateArray = GetBitRateLimit("h264")
+    bitRateArray = GetBitRateLimit("h264", copyableVideoCodec)
     if bitRateArray.count() > 0
         h264ProfileArray.Conditions.push(bitRateArray)
     end if
@@ -752,7 +755,7 @@ function getCodecProfiles(videoCodec = string.EMPTY as string) as object
         end if
 
         ' set bitrate restrictions based on user settings
-        bitRateArray = GetBitRateLimit("mpeg2")
+        bitRateArray = GetBitRateLimit("mpeg2", copyableVideoCodec)
         if bitRateArray.count() > 0
             mpeg2ProfileArray.Conditions.push(bitRateArray)
         end if
@@ -816,7 +819,7 @@ function getCodecProfiles(videoCodec = string.EMPTY as string) as object
         end if
 
         ' set bitrate restrictions based on user settings
-        bitRateArray = GetBitRateLimit("av1")
+        bitRateArray = GetBitRateLimit("av1", copyableVideoCodec)
         if bitRateArray.count() > 0
             av1ProfileArray.Conditions.push(bitRateArray)
         end if
@@ -890,7 +893,7 @@ function getCodecProfiles(videoCodec = string.EMPTY as string) as object
         end if
 
         ' set bitrate restrictions based on user settings
-        bitRateArray = GetBitRateLimit("h265")
+        bitRateArray = GetBitRateLimit("h265", copyableVideoCodec)
         if bitRateArray.count() > 0
             hevcProfileArray.Conditions.push(bitRateArray)
         end if
@@ -960,7 +963,7 @@ function getCodecProfiles(videoCodec = string.EMPTY as string) as object
         end if
 
         ' set bitrate restrictions based on user settings
-        bitRateArray = GetBitRateLimit("vp9")
+        bitRateArray = GetBitRateLimit("vp9", copyableVideoCodec)
         if bitRateArray.count() > 0
             vp9ProfileArray.Conditions.push(bitRateArray)
         end if
@@ -996,7 +999,9 @@ function getSubtitleProfiles() as object
     return subtitleProfiles
 end function
 
-function GetBitRateLimit(codec as string) as object
+' Returns the video bitrate condition for a codec profile, or {} for none.
+' copyableVideoCodec: the source video's codec, if the transcoding profiles let the server copy it
+function GetBitRateLimit(codec as string, copyableVideoCodec = string.EMPTY as string) as object
     globalUserSettings = m.global.session.user.settings
     if globalUserSettings["playback.bitrate.maxlimited"]
         userSetLimit = globalUserSettings["playback.bitrate.limit"].ToInt()
@@ -1010,6 +1015,13 @@ function GetBitRateLimit(codec as string) as object
             }
         else
             codec = Lcase(codec)
+
+            ' When transcoding, the server applies the VideoBitrate condition of every codec in the transcoding
+            ' profile and takes the lowest. If it can copy the source video, the other codecs' limits don't apply
+            ' to it, and h264's lower limit would make it re-encode e.g. a 30 Mbps HEVC video at 10 Mbps.
+            ' This only drops limits of codecs other than the source's, which direct play doesn't check either.
+            if copyableVideoCodec <> string.EMPTY and not isSameVideoCodec(codec, copyableVideoCodec) then return {}
+
             ' Some repeated values (e.g. same "40mbps" for several codecs)
             ' but this makes it easy to update in the future if the bitrates start to deviate.
             if codec = "h264"
@@ -1161,4 +1173,33 @@ function setPreferredCodec(codecString as string, preferredCodec as string) as s
 
         return newCodecString
     end if
+end function
+
+' Returns the source video codec if a video transcoding profile can carry it (so the server can copy the
+' video stream instead of re-encoding it), or an empty string if not
+function getCopyableVideoCodec(sourceVideoCodec as string, transcodingProfiles as object) as string
+    if sourceVideoCodec = string.EMPTY then return string.EMPTY
+
+    for each profile in transcodingProfiles
+        if isStringEqual(profile.LookupCI("Type"), "video")
+            for each codec in (profile.LookupCI("VideoCodec") ?? string.EMPTY).Split(",")
+                if isSameVideoCodec(codec, sourceVideoCodec) then return LCase(sourceVideoCodec)
+            end for
+        end if
+    end for
+
+    return string.EMPTY
+end function
+
+' Do the two names refer to the same video codec? Handles the aliases used by the server and the device profile.
+function isSameVideoCodec(codec as string, otherCodec as string) as boolean
+    return isStringEqual(normalizeVideoCodec(codec), normalizeVideoCodec(otherCodec))
+end function
+
+function normalizeVideoCodec(codec as string) as string
+    codec = LCase(codec)
+    if codec = "h265" then return "hevc"
+    if codec = "mpeg4 avc" or codec = "avc" then return "h264"
+    if codec = "mpeg2video" then return "mpeg2"
+    return codec
 end function
