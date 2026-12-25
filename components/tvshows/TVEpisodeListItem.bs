@@ -98,6 +98,13 @@ sub itemContentChanged()
     itemData = m.top.itemContent
     if not isValid(itemData) then return
 
+    ' Rows are reused, so clear optional info left over from the previous item
+    m.top.findNode("star").visible = false
+    m.top.findNode("communityRating").text = string.EMPTY
+    m.top.findNode("runtime").text = string.EMPTY
+    m.top.findNode("endtime").text = string.EMPTY
+    m.top.findNode("aired").text = string.EMPTY
+
     m.playedIndicator.data = {
         played: chainLookupReturn(itemData, "watched", false),
         unplayedCount: chainLookupReturn(itemData, "json.UserData.UnplayedItemCount", 0)
@@ -156,8 +163,6 @@ sub itemContentChanged()
         if isValid(itemData.json.LookupCI("communityRating"))
             m.top.findNode("star").visible = true
             m.top.findNode("communityRating").text = str(int(itemData.json.LookupCI("communityRating") * 10) / 10)
-        else
-            m.top.findNode("star").visible = false
         end if
     else
         m.rating.visible = false
