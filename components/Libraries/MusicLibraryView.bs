@@ -151,7 +151,7 @@ sub init()
     m.selectedArtistStatsFilter = string.EMPTY
 
     'set inital counts for overhang before content is loaded.
-    m.loadItemsTask.observeField("content", "ItemDataLoaded")
+    renderThreadQueue.AddMessageHandler("loadLibraryItems", "ItemDataLoaded")
     m.loadArtistStatsTask.observeField("content", "ArtistStatsLoaded")
     m.loadItemsTask.totalRecordCount = 0
 end sub
@@ -648,9 +648,7 @@ end function
 
 '
 'Handle loaded data, and add to Grid
-sub ItemDataLoaded(msg)
-    itemData = msg.GetData()
-
+sub ItemDataLoaded(itemData, _)
     m.chipsRow@.setTotalCount(`${m.loadItemsTask.totalRecordCount} items`)
 
     if not isValidAndNotEmpty(itemData)
@@ -932,15 +930,15 @@ end sub
 
 sub clearMusicArtistPresentation()
     m.artistLogo.visible = false
-    m.artistLogo.uri = String.EMPTY
+    m.artistLogo.uri = string.EMPTY
     m.selectedArtistName.visible = false
-    m.selectedArtistName.text = String.EMPTY
+    m.selectedArtistName.text = string.EMPTY
     m.selectedArtistGenres.visible = false
-    m.selectedArtistGenres.text = String.EMPTY
+    m.selectedArtistGenres.text = string.EMPTY
     m.selectedArtistSongCount.visible = false
-    m.selectedArtistSongCount.text = String.EMPTY
+    m.selectedArtistSongCount.text = string.EMPTY
     m.selectedArtistAlbumCount.visible = false
-    m.selectedArtistAlbumCount.text = String.EMPTY
+    m.selectedArtistAlbumCount.text = string.EMPTY
     m.backdropImage@.clearImage()
 end sub
 
