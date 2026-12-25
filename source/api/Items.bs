@@ -5,6 +5,10 @@ import "pkg:/source/enums/ItemType.bs"
 import "pkg:/source/enums/PlaybackMethod.bs"
 import "pkg:/source/enums/SubtitleSelection.bs"
 
+' Roku's player buffer holds about 31.6 MB, and fails when an HLS segment won't fit next to what it
+' already buffered (about 11 MB). 20 Mbps keeps a 6 second segment to about 15 MB.
+const SEGMENT_SAFE_MAX_STREAMING_BITRATE = 20000000
+
 function ItemGetPlaybackInfo(id as string, startTimeTicks = 0 as longinteger)
     params = {
         "UserId": m.global.session.user.id,
@@ -69,9 +73,31 @@ function ItemPostPlaybackInfo(id as string, mediaSourceId = "" as string, audioT
         params.SubtitleStreamIndex = subtitleTrackIndex
     end if
 
+    playbackInfo = postPlaybackInfo(id, params, body)
+
+    ' The server can only cut HLS segments of a copied video stream at its keyframes, which made them
+    ' bigger than Roku's player buffer for this item. Unless it can be direct played (e.g. with another
+    ' audio track), re-encode the video at a bitrate that keeps segments small. Asking for that up front
+    ' would prevent direct play too, as the server also applies MaxStreamingBitrate to it.
+    if isStringEqual(m.global.queueManager.callFunc("getVideoReencodeItemId"), id) and not supportsDirectPlay(playbackInfo)
+        params.AllowVideoStreamCopy = false
+        params.MaxStreamingBitrate = SEGMENT_SAFE_MAX_STREAMING_BITRATE.ToStr()
+        playbackInfo = postPlaybackInfo(id, params, body)
+    end if
+
+    return playbackInfo
+end function
+
+function postPlaybackInfo(id as string, params as object, body as object) as dynamic
     req = APIRequest(Substitute("Items/{0}/PlaybackInfo", id), params)
     req.SetRequest("POST")
     return postJson(req, FormatJson(body))
+end function
+
+function supportsDirectPlay(playbackInfo as dynamic) as boolean
+    if not isValid(playbackInfo) or not isValidAndNotEmpty(playbackInfo.LookupCI("MediaSources")) then return false
+    supported = playbackInfo.LookupCI("MediaSources")[0].LookupCI("SupportsDirectPlay")
+    return isValid(supported) and supported = true
 end function
 
 function searchMedia(query as string)

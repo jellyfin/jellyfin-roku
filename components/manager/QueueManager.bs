@@ -15,6 +15,7 @@ sub init()
     m.bypassNextPreferredAudioTrackIndexReset = false
     m.forceTranscode = PlaybackMethod.PLAYNORMALLY
     m.transcodeCodec = string.EMPTY
+    m.videoReencodeItemId = string.EMPTY
     m.transcodeReason = string.EMPTY
     m.hold = []
     m.queue = []
@@ -321,6 +322,17 @@ sub setForceTranscode(forceTranscode = PlaybackMethod.PLAYNORMALLY as string, vi
     postTask.arrayData = getDeviceCapabilities(videoCodec)
     postTask.apiUrl = "/Sessions/Capabilities/Full"
     postTask.control = "RUN"
+end sub
+
+' Gets the ID of the item whose video the server must re-encode
+function getVideoReencodeItemId() as string
+    return m.videoReencodeItemId
+end function
+
+' Makes the server re-encode the given item's video at a bitrate whose HLS segments fit in Roku's
+' player buffer, instead of copying the video stream. Other items are unaffected.
+sub setVideoReencodeItemId(itemId as string)
+    m.videoReencodeItemId = itemId
 end sub
 
 ' Gets the transcodeReason property
