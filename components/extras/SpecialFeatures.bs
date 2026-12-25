@@ -1,0 +1,102 @@
+import "pkg:/source/enums/ColorPalette.bs"
+import "pkg:/source/enums/KeyCode.bs"
+import "pkg:/source/enums/TaskControl.bs"
+import "pkg:/source/utils/misc.bs"
+
+sub init()
+    m.top.optionsAvailable = false
+    m.top.overhangVisible = false
+    m.isFirstRun = true
+
+    m.top.findNode("background").color = ColorPalette.BLACKDD
+
+    title = m.top.findNode("title")
+    title.font.size = 45
+    title.text = tr("Special Features")
+
+    m.top.findNode("subtitle").font.size = 30
+
+    m.rows = m.top.findNode("picker")
+    m.rows.focusBitmapBlendColor = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
+    m.top.lastFocus = m.rows
+
+    m.loadItemsTask = createObject("roSGNode", "LoadItemsTask")
+    m.loadItemsTask.itemsToLoad = "specialfeatures"
+    m.loadItemsTask.observeField("state", "onLoadItemsTaskStateChange")
+end sub
+
+sub onParentIDChange()
+    if not isValidAndNotEmpty(m.top.parentID) then return
+
+    ' Leave the remote enabled so the user can back out while the list loads
+    startLoadingSpinner(false)
+    m.loadItemsTask.itemId = m.top.parentID
+    m.loadItemsTask.control = TaskControl.RUN
+end sub
+
+' Watch the task's state instead of its content so the spinner also stops if the request fails
+sub onLoadItemsTaskStateChange()
+    if not isStringEqual(m.loadItemsTask.state, "stop") and not isStringEqual(m.loadItemsTask.state, "done") then return
+
+    m.loadItemsTask.unobserveField("state")
+
+    specialFeatures = m.loadItemsTask.content
+    if isValidAndNotEmpty(specialFeatures)
+        for each item in specialFeatures
+            item.title = item.json.LookupCI("Name")
+        end for
+
+        m.rows.objects = { items: specialFeatures }
+    end if
+
+    stopLoadingSpinner()
+end sub
+
+' OnScreenShown: Callback function when view is presented on screen
+'
+sub OnScreenShown()
+    m.rows.setFocus(true)
+    group = m.global.sceneManager.callFunc("getActiveScene")
+    group.lastFocus = m.rows
+
+    if m.isFirstRun
+        m.isFirstRun = false
+        return
+    end if
+
+    ' Returning from playback. Update watched state and progress
+    m.top.refreshSpecialFeaturesData = not m.top.refreshSpecialFeaturesData
+end sub
+
+' OnScreenHidden: Callback function when view is removed from the screen
+'
+sub OnScreenHidden()
+    ' User left before the list finished loading
+    m.loadItemsTask.unobserveField("state")
+    m.loadItemsTask.control = TaskControl.STOP
+end sub
+
+' get the currently focused item
+function getFocusedItem() as dynamic
+    if not isValid(m.rows.content) then return invalid
+    if m.rows.itemFocused < 0 then return invalid
+
+    return m.rows.content.getChild(m.rows.itemFocused)
+end function
+
+function onKeyEvent(key as string, press as boolean) as boolean
+    if not press then return false
+    if not isStringEqual(key, KeyCode.OK) and not isStringEqual(key, KeyCode.PLAY) then return false
+
+    focusedItem = getFocusedItem()
+    if not isValid(focusedItem) then return true
+
+    if isStringEqual(key, KeyCode.OK)
+        m.top.selectedItem = focusedItem
+        m.top.selectedItem = invalid
+    else
+        m.top.quickPlayNode = focusedItem
+    end if
+
+    return true
+end function

@@ -296,13 +296,24 @@ function loadSpecialFeatures() as object
     for each item in data
         tmp = CreateObject("roSGNode", "ExtrasData")
         results.push(tmp)
+        tmp.id = item.LookupCI("Id")
+        tmp.type = item.LookupCI("Type")
         tmp.posterURL = ItemImageURL(item, ImageType.PRIMARY, imageSizes.DETAIL_ROW)
         tmp.json = {
             Id: item.LookupCI("ID"),
             Name: item.LookupCI("Name"),
             Type: item.LookupCI("Type"),
-            ExtraType: item.LookupCI("ExtraType")
+            ExtraType: item.LookupCI("ExtraType"),
+            Overview: item.LookupCI("Overview"),
+            RunTimeTicks: item.LookupCI("RunTimeTicks"),
+            PremiereDate: item.LookupCI("PremiereDate"),
+            CommunityRating: item.LookupCI("CommunityRating"),
+            UserData: item.LookupCI("UserData")
         }
+
+        ' Added here instead of in ExtrasData because the player trusts this field over the item's saved position.
+        ' Other ExtrasData items have no UserData, so they must not have a default of 0
+        tmp.addField("startingPoint", "longinteger", false)
     end for
 
     return results
