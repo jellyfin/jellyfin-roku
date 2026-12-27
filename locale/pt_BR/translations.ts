@@ -2706,6 +2706,10 @@
         <source>The server is temporarily unavailable. Please try again.</source>
         <translation>O servidor está temporariamente indisponível. Tente novamente.</translation>
     </message>
+    <message>
+        <source>Go To Soundtrack</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name></name>
