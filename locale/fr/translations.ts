@@ -2568,7 +2568,7 @@
     </message>
     <message>
         <source>Item Limit</source>
-        <translation>Limte d&apos;élément</translation>
+        <translation>Limite d&apos;articles</translation>
     </message>
     <message>
         <source>Direction to sort media before cutting off at limit</source>
