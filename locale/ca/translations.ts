@@ -2587,5 +2587,81 @@
         <source>Roku thought it could direct play this media, but the playback duration was incorrect.</source>
         <translation>Roku havia calculat que podia reproduir directament aquest contingut multimèdia, però la durada de la reproducció era incorrecta.</translation>
     </message>
+    <message>
+        <source>Search Term</source>
+        <translation>Terme de cerca</translation>
+    </message>
+    <message>
+        <source>Starts With</source>
+        <translation>Comença per</translation>
+    </message>
+    <message>
+        <source>Appears On</source>
+        <translation>Apareix a</translation>
+    </message>
+    <message>
+        <source>Albums (%1)</source>
+        <translation>Àlbums (%1)</translation>
+    </message>
+    <message>
+        <source>Appears On (%1)</source>
+        <translation>Apareix a (%1)</translation>
+    </message>
+    <message>
+        <source>%1 Song</source>
+        <translation>%1 Cançó</translation>
+    </message>
+    <message>
+        <source>%1 Songs</source>
+        <translation>%1 Cançons</translation>
+    </message>
+    <message>
+        <source>%1 Album</source>
+        <translation>%1 Àlbum</translation>
+    </message>
+    <message>
+        <source>%1 Albums</source>
+        <translation>%1 Àlbums</translation>
+    </message>
+    <message>
+        <source>Credited for:</source>
+        <translation>Acreditat per:</translation>
+    </message>
+    <message>
+        <source>%1 Appears On Album</source>
+        <translation>%1 Apareix a l&apos;àlbum</translation>
+    </message>
+    <message>
+        <source>%1 Appears On Albums</source>
+        <translation>%1 Apareix als àlbums</translation>
+    </message>
+    <message>
+        <source>The server is still starting up. Please try again.</source>
+        <translation>El servidor encara s&apos;està iniciant. Si us plau, torneu-ho a intentar.</translation>
+    </message>
+    <message>
+        <source>The server is temporarily unavailable. Please try again.</source>
+        <translation>El servidor no està disponible temporalment. Si us plau, torneu-ho a intentar.</translation>
+    </message>
+    <message>
+        <source>Roku OS Version Warning</source>
+        <translation>Avís de la versió del sistema operatiu de Roku</translation>
+    </message>
+    <message>
+        <source>Go To Soundtrack</source>
+        <translation>Ves a la banda sonora</translation>
+    </message>
+    <message>
+        <source>This Roku will stop receiving Jellyfin for Roku updates on October 1, 2026 due to Roku&apos;s new OS 15.1 minimum requirement. You can continue using the installed app, but it will never update unless you update your Roku OS.</source>
+        <translation>Aquest Roku deixarà de rebre actualitzacions de Jellyfin per a Roku l&apos;1 d&apos;octubre de 2026 a causa del nou requisit mínim de Roku OS 15.1. Podeu continuar utilitzant l&apos;aplicació instal·lada, però no s&apos;actualitzarà mai tret que actualitzeu Roku OS.</translation>
+    </message>
+    <message>
+        <source>All releases will be blocked unless we make this change. We&apos;re forced to do this, so if you&apos;re affected, contact Roku. Don&apos;t yell at us.</source>
+        <translation>Totes les versions es bloquejaran si no fem aquest canvi. Estem obligats a fer-ho, així que si us afecta, poseu-vos en contacte amb Roku. No ens escridasseu.</translation>
+    </message>
+    <message>
+        <source>You can hide this popup by disabling the &apos;User Interface / General / Show Roku OS Version Popup&apos; setting.</source>
+        <translation>Podeu ocultar aquesta finestra emergent desactivant l&apos;opció &quot;Interfície d&apos;usuari / General / Mostra la finestra emergent de la versió del sistema operatiu Roku&quot;.</translation>
+    </message>
 </context>
 </TS>

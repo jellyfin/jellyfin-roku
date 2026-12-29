@@ -30,10 +30,12 @@ sub init()
     m.spinnerPercentTimer.observeField("fire", "onPercentTick")
 
     m.top.observeField("availableAudioTracks", "onAvailableAudioTracksChanged")
+    m.top.observeField("availableSubtitleTracks", "onAvailableSubtitleTracksChanged")
 
     m.attemptDirectPlaySetting = chainLookupReturn(m.global.session, "user.settings.attemptDirectPlay", false)
 
     m.subtitleOffset = 0
+    m.pendingSubtitle = invalid
 
     m.LoadProgramDetailsTask = createObject("roSGNode", "LoadProgramDetailsTask")
     m.LoadProgramDetailsTask.observeField("programDetails", "onProgramDetailsLoaded")
@@ -95,6 +97,9 @@ sub init()
 
     m.videocontrols = m.osd.findNode("videoControls")
     m.optioncontrols = m.osd.findNode("optionControls")
+    m.favoriteChannelButton = invalid
+    m.favoriteChannelId = string.EMPTY
+    m.channelIsFavorite = false
     m.progressBarBackground = m.osd.findNode("progressBarBackground")
     m.progressBarGroup = m.osd.findNode("progressBarGroup")
 
@@ -276,6 +281,8 @@ sub setSiblingData()
         m.osd.nextItemIcon = string.EMPTY
         m.osd.nextItemTitleText = string.EMPTY
     end if
+
+    updateTransportButtonsStatus()
 end sub
 
 ' handleChapterSkipAction: Handles user command to skip chapters in playing video
@@ -286,26 +293,32 @@ sub handleChapterSkipAction(action as string)
     currentChapter = getCurrentChapterIndex()
 
     if action = "chapternext"
+        if not m.osd.chapterNextEnabled then return
         gotoChapter = currentChapter + 1
         ' If there is no next chapter, exit
         if gotoChapter > m.chapters.count() - 1 then return
 
         newPosition = m.chapters[gotoChapter].StartPositionTicks / 10000000#
         m.top.seek = newPosition
+        m.osd.callFunc("updateChapterTitle", newPosition)
         setVideoEndingTime(newPosition)
         m.positionText.text = secondsToHuman(newPosition, true)
+        updateTransportButtonsStatus(newPosition)
         return
     end if
 
     if action = "chapterback"
+        if not m.osd.chapterBackEnabled then return
         gotoChapter = currentChapter - 1
         ' If there is no previous chapter, restart current chapter
         if gotoChapter < 0 then gotoChapter = 0
 
         newPosition = m.chapters[gotoChapter].StartPositionTicks / 10000000#
         m.top.seek = newPosition
+        m.osd.callFunc("updateChapterTitle", newPosition)
         setVideoEndingTime(newPosition)
         m.positionText.text = secondsToHuman(newPosition, true)
+        updateTransportButtonsStatus(newPosition)
         return
     end if
 end sub
@@ -315,6 +328,7 @@ end sub
 ' @param {string} action - skip action to take
 sub handleItemSkipAction(action as string)
     if action = "itemnext"
+        if not m.osd.itemNextEnabled then return
         ' If there is something next in the queue, play it
         if m.global.queueManager.callFunc("getPosition") < m.global.queueManager.callFunc("getCount") - 1
             m.top.control = VideoControl.STOP
@@ -327,6 +341,7 @@ sub handleItemSkipAction(action as string)
     end if
 
     if action = "itemback"
+        if not m.osd.itemBackEnabled then return
         ' If there is something previous in the queue, play it
         if m.global.queueManager.callFunc("getPosition") > 0
             m.top.control = VideoControl.STOP
@@ -362,6 +377,7 @@ sub handleHideAction(resume as boolean)
     hideSegmentSkipButton()
     if not m.LoadMetaDataTask.isIntro and m.osd.isSeeking then checkSegmentSkipButton(m.top.position)
     m.previewPos = m.top.position
+    m.osd.callFunc("updateChapterTitle", m.top.position)
 end sub
 
 ' handleChapterListAction: Handles action to show chapter list
@@ -380,14 +396,15 @@ end sub
 
 ' getCurrentChapterIndex: Finds current chapter index
 '
+' @param {dynamic} targetPosition - optional video position in seconds
 ' @return {integer} indicating index of current chapter within chapter data or 0 if chapter lookup fails
 '
-function getCurrentChapterIndex() as integer
+function getCurrentChapterIndex(targetPosition = invalid as dynamic) as integer
     if not isValidAndNotEmpty(m.chapters) then return 0
 
     ' Give a 15 second buffer to compensate for user expectation and roku video position inaccuracy
     ' Web client uses 10 seconds, but this wasn't enough for Roku in testing
-    currentPosition = m.top.position + 15
+    currentPosition = (isValid(targetPosition) ? targetPosition : m.top.position) + 15
     currentChapter = 0
 
     for i = m.chapters.count() - 1 to 0 step -1
@@ -399,6 +416,33 @@ function getCurrentChapterIndex() as integer
 
     return currentChapter
 end function
+
+' updateTransportButtonsStatus: Updates the enabled/disabled state of the OSD transport buttons
+'
+' @param {dynamic} currentPos - optional video position in seconds to use for chapter calculation
+sub updateTransportButtonsStatus(currentPos = invalid as dynamic)
+    if not isValid(m.osd) then return
+
+    ' Queue controls:
+    ' Previous item is enabled only if there is a previous item in the queue
+    m.osd.itemBackEnabled = (m.global.queueManager.callFunc("getPosition") > 0)
+
+    ' Next item is enabled only if there is a next item in the queue
+    m.osd.itemNextEnabled = (m.global.queueManager.callFunc("getPosition") < m.global.queueManager.callFunc("getCount") - 1)
+
+    ' Chapter controls:
+    ' Check if this media has chapter data (at least 2 chapters needed to skip between them)
+    hasChapters = isValidAndNotEmpty(m.chapters) and m.chapters.count() > 1
+
+    if hasChapters
+        m.osd.chapterBackEnabled = true
+        currentChapter = getCurrentChapterIndex(currentPos)
+        m.osd.chapterNextEnabled = (currentChapter < m.chapters.count() - 1)
+    else
+        m.osd.chapterBackEnabled = false
+        m.osd.chapterNextEnabled = false
+    end if
+end sub
 
 ' handleVideoPlayPauseAction: Handles action to either play or pause the video content
 '
@@ -454,7 +498,15 @@ sub handleShowVideoOverviewPopupAction()
         end if
     end if
 
-    m.global.sceneManager.callFunc("standardDialog", overviewPopupTitle, { data: ["<p>" + m.overview + "</p>"] })
+    info = []
+    if isValid(m.premiere)
+        info.push("<header>" + m.premiere + "</header>")
+    end if
+    if isValid(m.overview)
+        info.push("<p>" + m.overview + "</p>")
+    end if
+
+    m.global.sceneManager.callFunc("standardDialog", overviewPopupTitle, { data: info })
 end sub
 
 sub handleShowCastCrewPopupAction()
@@ -471,6 +523,11 @@ end sub
 '
 sub onOSDAction()
     action = LCase(m.osd.action)
+
+    if action = "favoritechannel"
+        toggleFavoriteChannel()
+        return
+    end if
 
     if action = "hide"
         handleHideAction(false)
@@ -556,6 +613,75 @@ sub onOSDAction()
         setSkipSegmentButtonFocus()
         return
     end if
+end sub
+
+' Show a channel favorite action in the OSD only for Live TV channels.
+sub configureFavoriteChannelButton(video as object)
+    m.favoriteChannelId = chainLookupReturn(video, "favoriteChannelId", string.EMPTY)
+    currentItem = m.global.queueManager.callFunc("getCurrentItem")
+    if not isValidAndNotEmpty(m.favoriteChannelId)
+        m.favoriteChannelId = chainLookupReturn(currentItem, "favoriteChannelId", string.EMPTY)
+    end if
+    if not isValidAndNotEmpty(m.favoriteChannelId)
+        currentType = LCase(chainLookupReturn(currentItem, "type", string.EMPTY))
+        if isStringEqual(currentType, ItemType.TVCHANNEL)
+            m.favoriteChannelId = chainLookupReturn(currentItem, "id", string.EMPTY)
+        else if isStringEqual(currentType, ItemType.PROGRAM)
+            m.favoriteChannelId = chainLookupReturn(currentItem, "json.ChannelId", string.EMPTY)
+            if not isValidAndNotEmpty(m.favoriteChannelId)
+                m.favoriteChannelId = chainLookupReturn(currentItem, "id", string.EMPTY)
+            end if
+        end if
+    end if
+
+    if not isValidAndNotEmpty(m.favoriteChannelId)
+        if isValid(m.favoriteChannelButton)
+            m.optioncontrols.removeChild(m.favoriteChannelButton)
+            m.favoriteChannelButton = invalid
+        end if
+        return
+    end if
+
+    if not isValid(m.favoriteChannelButton)
+        m.favoriteChannelButton = createObject("roSGNode", "IconButton")
+        m.favoriteChannelButton.id = "favoriteChannel"
+        m.favoriteChannelButton.padding = 16
+        m.favoriteChannelButton.height = 65
+        m.favoriteChannelButton.width = 100
+        m.favoriteChannelButton.background = ColorPalette.DARKGREY
+        m.favoriteChannelButton.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
+        m.optioncontrols.appendChild(m.favoriteChannelButton)
+    end if
+
+    m.channelIsFavorite = chainLookupReturn(video, "isFavoriteChannel", false)
+    updateFavoriteChannelButton()
+end sub
+
+sub updateFavoriteChannelButton()
+    if not isValid(m.favoriteChannelButton) then return
+
+    m.favoriteChannelButton.icon = m.channelIsFavorite ? "pkg:/images/icons/favorite_selected.png" : "pkg:/images/icons/favorite_outline_white.png"
+end sub
+
+sub toggleFavoriteChannel()
+    if not isValidAndNotEmpty(m.favoriteChannelId) then return
+    if isValid(m.favoriteChannelTask)
+        if m.favoriteChannelTask.state = TaskControl.RUN then return
+    end if
+
+    m.channelIsFavorite = not m.channelIsFavorite
+    updateFavoriteChannelButton()
+    previousScene = m.global.sceneManager.callFunc("getPreviousScene")
+    if isValid(previousScene)
+        if previousScene.isSubType("LiveTVLibraryView")
+            previousScene.callFunc("updateChannelFavorite", { channelId: m.favoriteChannelId, isFavorite: m.channelIsFavorite })
+        end if
+    end if
+
+    m.favoriteChannelTask = createObject("roSGNode", "FavoriteItemsTask")
+    m.favoriteChannelTask.itemId = m.favoriteChannelId
+    m.favoriteChannelTask.favTask = m.channelIsFavorite ? "Favorite" : "Unfavorite"
+    m.favoriteChannelTask.control = TaskControl.RUN
 end sub
 
 sub handleShowsyncmenuAction()
@@ -739,6 +865,7 @@ sub onVideoContentLoaded()
     m.playbackTestComplete = videoContent[0].content.live
 
     m.top.content = videoContent[0].content
+    configureFavoriteChannelButton(videoContent[0])
     ' Build enriched Now Playing metadata for Roku Voice "what's playing" command
     itemData = m.global.queueManager.callFunc("getCurrentItem")
     if isValid(itemData)
@@ -765,7 +892,12 @@ sub onVideoContentLoaded()
     m.top.audioIndex = videoContent[0].audioIndex
     m.top.transcodeParams = videoContent[0].transcodeparams
     m.chapters = videoContent[0].chapters
+    m.osd.live = m.top.content.live
+    m.osd.progressDuration = m.top.duration
+    m.osd.chapters = isValidAndNotEmpty(m.chapters) ? m.chapters : []
+    updateTransportButtonsStatus()
     m.overview = videoContent[0].overview
+    m.premiere = videoContent[0].premiere
     m.castPeople = videoContent[0].people
     m.trickplay = videoContent[0].trickplay
     m.top.showID = videoContent[0].showID
@@ -876,18 +1008,15 @@ sub onVideoContentLoaded()
         m.top.subtitleTrack = ""
     end if
 
-    if isValid(selectedSubtitle)
-        availableSubtitleTrackIndex = availSubtitleTrackIdx(selectedSubtitle.Track.TrackName)
-        if availableSubtitleTrackIndex <> SubtitleSelection.NONE
-            if not selectedSubtitle.IsEncoded
-                if selectedSubtitle.IsForced
-                    ' If IsForced, make sure to remember the Roku global setting so we can set it back when the video is done playing.
-                    m.originalClosedCaptionState = m.top.globalCaptionMode
-                end if
-                m.top.globalCaptionMode = "On"
-                m.top.subtitleTrack = m.top.availableSubtitleTracks[availableSubtitleTrackIndex].TrackName
-            end if
-        end if
+    ' availableSubtitleTracks is populated asynchronously. If it's not populated yet,
+    ' applyPendingSubtitleTrack will do nothing on this call and we have to wait for the observer to
+    ' be triggered. If it is already populated, then its observer has already fired and the manual
+    ' call here is necessary.
+    if isValid(selectedSubtitle) and not selectedSubtitle.IsEncoded
+        m.pendingSubtitle = selectedSubtitle
+        applyPendingSubtitleTrack()
+    else
+        m.pendingSubtitle = invalid
     end if
 
     ' Check if video content selected a subtitle
@@ -1070,6 +1199,7 @@ end sub
 ' Event handler for when video content field changes
 sub onContentChange()
     if not isValid(m.top.content) then return
+    m.osd.chapters = []
     m.top.observeField("position", "onPositionChanged")
 end sub
 
@@ -1160,10 +1290,9 @@ sub displayNextItem()
         return
     end if
 
-    imageTags = nextItem.lookupCI("ImageTags")
     nextItemPoster = m.top.findNode("nextItemPoster")
     if isValid(nextItemPoster)
-        nextItemPoster.uri = ImageURL(nextItem.lookupCI("id"), ImageType.PRIMARY, { "maxHeight": 124, "maxWidth": 150, "Tag": chainLookupReturn(imageTags, ImageType.PRIMARY, `cacheBuster${rnd(99999)}`) })
+        nextItemPoster.uri = ItemImageURL(nextItem, ImageType.PRIMARY, { maxWidth: 150, maxHeight: 124 })
     end if
 
     nextItemSeriesTitle = m.top.findNode("nextItemSeriesTitle")
@@ -1282,7 +1411,10 @@ sub onPositionChanged()
         end if
     end if
 
-    ' Pass video position data into OSD
+    ' Pass video position data into OSD before triggering its progress update.
+    m.osd.positionTime = m.top.position
+    m.osd.live = m.top.content.live
+    m.osd.progressDuration = m.top.duration
     if m.osd.progressDuration = 0
         m.osd.progressPercentage = 0
     else
@@ -1292,10 +1424,7 @@ sub onPositionChanged()
     ' Ensure position text is accurate
     m.positionText.text = secondsToHuman(m.top.position, true)
 
-    m.osd.positionTime = m.top.position
     m.osd.remainingPositionTime = m.osd.progressDuration - m.top.position
-    m.osd.live = m.top.content.live
-    m.osd.progressDuration = m.top.duration
 
     ' Update the caption task playback position.
     ' The position is calculated in milliseconds based on the current
@@ -1362,6 +1491,10 @@ end sub
 '
 ' When Video Player state changes
 sub onState(msg)
+    ' Roku only holds off the screensaver for video it is showing, so a stream without
+    ' video (e.g. a radio station on a Live TV channel) would get the screensaver
+    m.top.disableScreenSaver = isStringEqual(m.top.state, MediaPlaybackState.PLAYING)
+
     if isValid(m.captionTask)
         m.captionTask.playerState = m.top.state + m.top.globalCaptionMode
     end if
@@ -1721,6 +1854,9 @@ end function
 ' @param {string} tracknameToFind - TrackName for subtitle we're looking to match
 ' @return {integer} indicating Roku's index for requested subtitle track. Returns SubtitleSelection.NONE if not found
 function availSubtitleTrackIdx(tracknameToFind as string) as integer
+    ' Giving an empty substring to Instr will always return position 1
+    if not isValidAndNotEmpty(tracknameToFind) then return SubtitleSelection.NONE
+
     idx = 0
     for each availTrack in m.top.availableSubtitleTracks
         ' The TrackName must contain the URL we supplied originally, though
@@ -1733,6 +1869,29 @@ function availSubtitleTrackIdx(tracknameToFind as string) as integer
     end for
     return SubtitleSelection.NONE
 end function
+
+sub onAvailableSubtitleTracksChanged()
+    applyPendingSubtitleTrack()
+end sub
+
+' Tries to apply m.pendingSubtitle to the Video node if the target subtitle can be located in the
+' availableSubtitleTracks list. If it can't, no-op.
+sub applyPendingSubtitleTrack()
+    if not isValid(m.pendingSubtitle) then return
+    if not isValidAndNotEmpty(m.top.availableSubtitleTracks) then return
+
+    availableSubtitleTrackIndex = availSubtitleTrackIdx(m.pendingSubtitle.Track.TrackName)
+    if availableSubtitleTrackIndex = SubtitleSelection.NONE then return
+
+    if m.pendingSubtitle.IsForced and not isValid(m.originalClosedCaptionState)
+        ' If IsForced, make sure to remember the Roku global setting so we can set it back when the video is done playing.
+        m.originalClosedCaptionState = m.top.globalCaptionMode
+    end if
+
+    m.top.globalCaptionMode = "On"
+    m.top.subtitleTrack = m.top.availableSubtitleTracks[availableSubtitleTrackIndex].TrackName
+    m.pendingSubtitle = invalid
+end sub
 
 sub skipCurrentSegment()
     seekPosition = m.currentSegmentEndTicks / 10000000#
@@ -1796,6 +1955,7 @@ end sub
 sub showOSD(whichfocus as string)
     hideNextItem() ' Hide next up info display when OSD is visible
     setVideoEndingTime()
+    updateTransportButtonsStatus()
     m.osd.visible = true
     m.osd.hasFocus = true
     if whichfocus = "videoControls"
@@ -2009,10 +2169,7 @@ function onKeyEvent(key as string, press as boolean) as boolean
             m.skipSegmentButton.focus = false
             m.top.setFocus(false)
             m.osd.setFocus(true)
-            m.videoControls.setFocus(true)
-            focusedButton = m.videoControls.getChild(m.videocontrols.getChildCount() - 1)
-            focusedButton.focus = true
-            m.osd.callFunc("checkDisplaySiblingItem", focusedButton.id)
+            m.osd.callFunc("focusRightmostVideoControl")
             return true
             ' Move to the progress bar of the OSD
         else if key = KeyCode.UP and m.osd.visible
@@ -2121,6 +2278,10 @@ function onKeyEvent(key as string, press as boolean) as boolean
             return true
         end if
 
+        ' The stream may still be loading. Stop it, so it doesn't start playing after the player closes.
+        m.LoadMetaDataTask.unobserveField("content")
+        m.LoadMetaDataTask.control = TaskControl.STOP
+
         m.PreloadTrickplayImagesTask.method = "REMOVE"
         m.PreloadTrickplayImagesTask.control = TaskControl.RUN
 
@@ -2190,6 +2351,7 @@ end sub
 sub startSeek(key as string)
     m.osd.isSeeking = true
     m.previewPos = m.top.position
+    m.osd.previewPos = m.previewPos
 
     if key = KeyCode.LEFT or key = KeyCode.RIGHT or key = KeyCode.FASTFORWRD or key = KeyCode.REWIND
         checkPause()
@@ -2298,6 +2460,7 @@ sub updateDisplayForSeek(key as string)
     ' Define the delta for the seek based on the current seek speed index
     delta = m.seekSpeeds[m.seekSpeedIndex]
     m.previewPos = m.osd.callFunc("clampSeek", m.previewPos + delta)
+    m.osd.previewPos = m.previewPos
     if m.top.content.live then updateLiveTvTrackers()
     m.osd.callFunc("updateProgressBar", m.top.content.live, m.previewPos)
 
@@ -2325,6 +2488,7 @@ end sub
 '
 sub commitSeek()
     if m.osd.isSeeking
+        seekDestination = m.previewPos
         stopFastforwardOrRewind()
         hideTrickplayImages()
         setVideoEndingTime(m.previewPos)
@@ -2333,6 +2497,7 @@ sub commitSeek()
         m.top.control = VideoControl.RESUME
         m.liveTVRewindLimitExceeded.visible = false
         handleHideAction(false)
+        m.osd.callFunc("updateChapterTitle", seekDestination)
     end if
 end sub
 
@@ -2358,6 +2523,7 @@ end sub
 sub onFastforwardOrRewindTick()
     delta = m.seekSpeeds[m.seekSpeedIndex]
     m.previewPos = m.osd.callFunc("clampSeek", m.previewPos + delta)
+    m.osd.previewPos = m.previewPos
     m.osd.callFunc("updateProgressBar", m.top.content.live, m.previewPos)
     setVideoEndingTime(m.previewPos)
     displayTrickplayImage(m.previewPos)
@@ -2415,8 +2581,13 @@ sub startSpinnerWithPercent(percentVal = 0 as integer)
     setSpinnerPercent(percentVal)
     m.spinnerPercentLabel.translation = [m.spinner.translation[0] + m.spinner.poster.bitmapWidth / 2 - m.spinnerPercentLabel.width / 2, m.spinner.translation[1] + m.spinner.poster.bitmapHeight / 2 - m.spinnerPercentLabel.height / 2]
     m.spinnerPercentLabel.visible = true
-    startLoadingSpinner(true)
+    startLoadingSpinner(false)
     m.spinner.visible = true
+
+    ' Keep the remote working while loading or buffering, so the user can press Back to leave the player.
+    ' Playback is started with the remote disabled (startLoadingSpinner), and that lasts until playback starts.
+    scene = m.top.getScene()
+    if isValid(scene) and scene.disableRemote then scene.disableRemote = false
 end sub
 
 ' setSpinnerPercent: Updates the text label that displays the current buffering percentage on the buffering spinner.
@@ -2460,10 +2631,12 @@ end sub
 ' onPauseBufferChangedChange: Updates the OSD trackers for live TV when the pause buffer changes.
 '
 sub onPauseBufferChangedChange()
-    updateLiveTvTrackers()
-    m.previewPos = m.osd.isSeeking ? m.previewPos : m.top.position
-    m.previewPos = m.osd.callFunc("clampSeek", m.previewPos)
-    m.osd.callFunc("updateProgressBar", m.top.content.live, m.previewPos)
+    if m.top.content.live
+        updateLiveTvTrackers()
+        m.previewPos = m.osd.isSeeking ? m.previewPos : m.top.position
+        m.previewPos = m.osd.callFunc("clampSeek", m.previewPos)
+        m.osd.callFunc("updateProgressBar", m.top.content.live, m.previewPos)
+    end if
 end sub
 
 ' updateLiveTvTrackers: Updates the OSD trackers for live TV based on the current pause buffer end and position.

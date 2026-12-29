@@ -195,6 +195,19 @@ namespace MainAction
         CreateSeasonDetailsGroupByID(activeScene.itemContent.LookupCI("showID"), activeScene.itemContent.LookupCI("seasonID"))
     end sub
 
+    sub onGoToSoundtrackButtonClicked(activeScene as object)
+        startLoadingSpinner()
+        data = {
+            selectionType: "album",
+            id: activeScene.SoundtrackAlbumId
+        }
+
+        group = CreateAlbumView(data)
+        if not isValid(group)
+            stopLoadingSpinner()
+        end if
+    end sub
+
     sub playItem(item as dynamic, params = {} as object)
         if not isValid(item) then return
 
@@ -273,7 +286,10 @@ namespace MainAction
                 return
             end if
             if isStringEqual(group.subtype(), "albumView")
-                group.IsFavorite = true
+                pageItemID = chainLookupReturn(group, "pageContent.id", string.EMPTY)
+                if isStringEqual(pageItemID, itemID)
+                    group.IsFavorite = true
+                end if
             end if
         end if
     end sub
@@ -288,7 +304,10 @@ namespace MainAction
                 return
             end if
             if isStringEqual(group.subtype(), "albumView")
-                group.IsFavorite = false
+                pageItemID = chainLookupReturn(group, "pageContent.id", string.EMPTY)
+                if isStringEqual(pageItemID, itemID)
+                    group.IsFavorite = false
+                end if
             end if
         end if
     end sub

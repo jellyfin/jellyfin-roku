@@ -189,6 +189,14 @@ sub OnScreenShown()
     m.top.refreshMovieDetailsData = not m.top.refreshMovieDetailsData
 end sub
 
+sub soundtrackAvailableChanged()
+    if not m.top.soundtrackAvailable
+        m.buttonGrp.content.removeChild(m.top.findNode("goToSoundtrackButton"))
+        calculateButtonThumbProperties()
+        return
+    end if
+end sub
+
 sub trailerAvailableChanged()
     if not m.top.trailerAvailable
         m.buttonGrp.content.removeChild(m.top.findNode("trailer-button"))
@@ -243,14 +251,6 @@ end sub
 '
 ' @param {object} itemData - meta data for current item
 sub setBackdropImage(itemData as object)
-    if isValidAndNotEmpty(itemData.BackdropImageTags)
-        imageVersion = ImageType.BACKDROP
-        imageTag = itemData.BackdropImageTags[0]
-    else
-        imageVersion = ImageType.PRIMARY
-        imageTag = chainLookup(itemData, "ImageTags.Primary")
-    end if
-
     ' Create a blank background so the user's background image doesn't bleed over
     movieBackground = m.top.findNode("movieBackground")
     if not isValid(movieBackground)
@@ -274,12 +274,7 @@ sub setBackdropImage(itemData as object)
     movieBackdrop.width = "1920"
     movieBackdrop.height = "1080"
     movieBackdrop.opacity = .3
-    if isValidAndNotEmpty(imageTag)
-        movieBackdrop.uri = ImageURL(m.top.id, imageVersion, {
-            "maxWidth": 1920,
-            "Tag": imageTag
-        })
-    end if
+    movieBackdrop.uri = FirstItemImageURL(itemData, [ImageType.BACKDROP, ImageType.PRIMARY], { maxWidth: 1920, maxHeight: 1080 }, false)
 
     if not isValid(m.top.findNode("movieBackdrop"))
         m.top.insertChild(movieBackdrop, 1)
@@ -316,8 +311,10 @@ sub setLogoImage(itemData as object)
         return
     end if
 
+    logoURL = ItemImageURL(itemData, ImageType.LOGO, imageSizes.LOGO, false)
+
     ' No logo found
-    if not isChainValid(itemData, "ImageTags.Logo")
+    if not isValidAndNotEmpty(logoURL)
         addTextMovieTitle(itemData)
         return
     end if
@@ -331,12 +328,7 @@ sub setLogoImage(itemData as object)
     movieLogo.translation = [100, 25]
     movieLogo.width = "500"
     movieLogo.height = "250"
-    movieLogo.uri = ImageURL(m.top.id, ImageType.LOGO, {
-        "format": "Png",
-        "maxHeight": 300,
-        "maxWidth": 600,
-        "Tag": itemData.ImageTags.Logo
-    })
+    movieLogo.uri = logoURL
 
     if not isValid(m.top.findNode("movieLogo"))
         m.top.insertChild(movieLogo, 1)
@@ -487,6 +479,16 @@ sub itemContentChanged()
     else
         setFieldText("director", "")
     end if
+
+    lastPlayed = chainLookupReturn(itemData, "UserData.LastPlayedDate", string.EMPTY)
+    if not isStringEqual(lastPlayed, string.EMPTY)
+        lastPlayedDate = CreateObject("roDateTime")
+        lastPlayedDate.FromISO8601String(lastPlayed)
+        if isValid(lastPlayedDate)
+            lastPlayed = `Last Played: ${lastPlayedDate.AsDateString("short-month-no-weekday")}`
+        end if
+    end if
+    setFieldText("lastPlayed", lastPlayed)
 
     aired = m.top.findNode("aired")
 

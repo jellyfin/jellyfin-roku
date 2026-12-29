@@ -136,6 +136,12 @@ function getActiveScene() as object
     return m.groups.peek()
 end function
 
+' Return the scene behind the active one without changing the stack.
+function getPreviousScene() as dynamic
+    if m.groups.count() < 2 then return invalid
+    return m.groups[m.groups.count() - 2]
+end function
+
 '
 ' Clear all content from group stack
 sub clearScenes()
@@ -267,7 +273,8 @@ end sub
 sub userMessage(title as string, message as string)
     dialog = createObject("roSGNode", "StandardMessageDialog")
     dialog.title = title
-    dialog.message = message
+    ' StandardMessageDialog.message is an array of strings: a string is rejected and the text isn't shown
+    dialog.message = [message]
     dialog.buttons = [tr("OK")]
     dialog.observeField("buttonSelected", "dismissDialog")
     m.scene.dialog = dialog
