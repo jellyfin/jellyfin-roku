@@ -197,7 +197,7 @@ sub playNext()
     end if
 
     m.global.queueManager.callFunc("moveForward")
-    m.top.id = m.global.queueManager.callFunc("getCurrentItem").id
+    loadCurrentAudioItem()
 end sub
 
 sub playPrevious()
@@ -208,7 +208,7 @@ sub playPrevious()
 
     if playlistTypeCount > 1
 
-        previousItem = m.global.queueManager.callFunc("getItemByIndex", currentQueuePosition + 1)
+        previousItem = m.global.queueManager.callFunc("getItemByIndex", currentQueuePosition - 1)
         previousItemType = m.global.queueManager.callFunc("getItemType", previousItem)
 
         if previousItemType <> "audio"
@@ -222,5 +222,15 @@ sub playPrevious()
     end if
 
     m.global.queueManager.callFunc("moveBack")
-    m.top.id = m.global.queueManager.callFunc("getCurrentItem").id
+    loadCurrentAudioItem()
+end sub
+
+sub loadCurrentAudioItem()
+    itemId = m.global.queueManager.callFunc("getCurrentItem").id
+    ' Adjacent copies of a recording do not trigger the id observer.
+    if m.top.id = itemId
+        changeAudioStreamContent()
+    else
+        m.top.id = itemId
+    end if
 end sub
