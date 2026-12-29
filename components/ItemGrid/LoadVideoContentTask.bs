@@ -304,11 +304,12 @@ sub LoadItems_AddVideoContent(video as object, mediaSourceId as dynamic, audio_s
     end if
 
     m.playbackInfo = ItemPostPlaybackInfo(video.id, mediaSourceId, audio_stream_idx, m.top.selectedSubtitleIndex, playbackPosition)
-    if not isValid(m.playbackInfo)
+    if not selectPlaybackMediaSource(mediaSourceId)
         video.errorMsg = "Error loading playback info"
         video.content = invalid
         return
     end if
+    if mediaSourceId <> "" then mediaSourceId = m.playbackInfo.MediaSources[0].Id
 
     ' If forceTranscode setting is enabled, but we haven't set the transcode codec yet, set it now and update Playback Info
     if isStringEqual(PlaybackMethod.FORCETRANSCODEDISABLEREMUX, chainLookupReturn(m.global.session, "user.settings.`playback.media.forceTranscode`", PlaybackMethod.PLAYNORMALLY))
@@ -319,6 +320,13 @@ sub LoadItems_AddVideoContent(video as object, mediaSourceId as dynamic, audio_s
         if not isStringEqual(forceTranscode, PlaybackMethod.PLAYNORMALLY)
             setTranscodeCodec(video, forceTranscode, mediaSourceId, audio_stream_idx, m.top.selectedSubtitleIndex, playbackPosition)
         end if
+    end if
+
+    if video.content = invalid then return
+    if not selectPlaybackMediaSource(mediaSourceId)
+        video.errorMsg = "Error loading playback info"
+        video.content = invalid
+        return
     end if
 
     addSubtitlesToVideo(video, meta)
@@ -340,11 +348,7 @@ sub LoadItems_AddVideoContent(video as object, mediaSourceId as dynamic, audio_s
         video.content.live = true
     end if
 
-    video.container = getContainerType(meta)
-
-    if not isValid(m.playbackInfo.MediaSources[0])
-        m.playbackInfo = meta.json
-    end if
+    video.container = getContainerType(m.playbackInfo.MediaSources[0])
 
     addAudioStreamsToVideo(video)
     if meta.live
@@ -382,21 +386,18 @@ sub LoadItems_AddVideoContent(video as object, mediaSourceId as dynamic, audio_s
     if video.directPlaySupported or (attemptDirectPlaySetting and not m.top.mustTranscode and not meta.live)
         video.isTranscoded = false
         addVideoContentURL(video, mediaSourceId, audio_stream_idx)
+        if not isValidAndNotEmpty(video.content.url)
+            video.errorMsg = "Error getting playback information"
+            video.content = invalid
+            return
+        end if
         setCertificateAuthority(video.content)
         video.content = authRequest(video.content)
         return
     end if
 
-    ' Stream media From URL
-    if isHTTPStream()
-        video.isTranscoded = false
-        video.content.url = m.playbackInfo.MediaSources[0].Path
-        setCertificateAuthority(video.content)
-        return
-    end if
-
     ' Transcode media
-    if m.playbackInfo.MediaSources[0].TranscodingUrl = invalid
+    if not isValidAndNotEmpty(m.playbackInfo.MediaSources[0].TranscodingUrl)
         ' If server does not provide a transcode URL, display a message to the user
         m.global.sceneManager.callFunc("userMessage", tr("Error Getting Playback Information"), tr("An error was encountered while playing this item. Server did not provide required transcoding data."))
         video.errorMsg = "Error getting playback information"
@@ -411,6 +412,16 @@ sub LoadItems_AddVideoContent(video as object, mediaSourceId as dynamic, audio_s
         m.playbackInfo = ItemPostPlaybackInfo(video.id, mediaSourceId, audio_stream_idx, m.top.selectedSubtitleIndex, playbackPosition, {
             emptySubtitleProfiles: true
         })
+        if not selectPlaybackMediaSource(mediaSourceId)
+            video.errorMsg = "Error loading playback info"
+            video.content = invalid
+            return
+        end if
+        if not isValidAndNotEmpty(m.playbackInfo.MediaSources[0].TranscodingUrl)
+            video.errorMsg = "Error loading playback info"
+            video.content = invalid
+            return
+        end if
         ' Re-posting playback info will generate a new PlaysessionId
         video.PlaySessionId = m.playbackInfo.PlaySessionId
         video.subtitlesBurnedIn = true
@@ -424,6 +435,37 @@ sub LoadItems_AddVideoContent(video as object, mediaSourceId as dynamic, audio_s
     setCertificateAuthority(video.content)
     video.content = authRequest(video.content)
 end sub
+
+function selectPlaybackMediaSource(mediaSourceId as string) as boolean
+    if not isValid(m.playbackInfo) then return false
+    if not isValidAndNotEmpty(m.playbackInfo.MediaSources) then return false
+
+    mediaSources = m.playbackInfo.MediaSources
+    if mediaSourceId = ""
+        ' Live TV does not request a specific media source.
+        if not isValid(mediaSources[0]) then return false
+        return isValid(mediaSources[0].MediaStreams)
+    end if
+
+    for each mediaSource in mediaSources
+        if isValid(mediaSource)
+            if isStringEqual(mediaSource.LookupCI("Id"), mediaSourceId)
+                if not isValid(mediaSource.MediaStreams) then return false
+                m.playbackInfo.MediaSources = [mediaSource]
+                return true
+            end if
+        end if
+    end for
+
+    ' A single returned source is unambiguous even if its ID differs from the item ID.
+    if mediaSources.Count() = 1 and isValid(mediaSources[0]) and isValidAndNotEmpty(mediaSources[0].LookupCI("Id"))
+        if not isValid(mediaSources[0].MediaStreams) then return false
+        m.playbackInfo.MediaSources = [mediaSources[0]]
+        return true
+    end if
+
+    return false
+end function
 
 sub setTranscodeCodec(video as object, forceTranscode as string, mediaSourceId as dynamic, audio_stream_idx as integer, subtitle_idx as integer, playbackPosition as longinteger)
     if not isStringEqual(m.global.queueManager.callFunc("getTranscodeCodec"), string.EMPTY) then return
@@ -442,16 +484,12 @@ sub setTranscodeCodec(video as object, forceTranscode as string, mediaSourceId a
     end if
 end sub
 
-function isHTTPStream() as boolean
-    if not m.playbackInfo.MediaSources[0].LookupCI("isremote") then return false
-    if not isStringEqual(m.playbackInfo.MediaSources[0].LookupCI("VideoType"), "VideoFile") then return false
-    return true
-end function
-
 sub addVideoContentURL(video, mediaSourceId, audio_stream_idx)
-    protocol = LCase(m.playbackInfo.MediaSources[0].Protocol)
+    protocol = LCase(m.playbackInfo.MediaSources[0].Protocol ?? string.EMPTY)
     if protocol <> "file"
+        if not isValidAndNotEmpty(m.playbackInfo.MediaSources[0].Path) then return
         uri = ParsedUrl(m.playbackInfo.MediaSources[0].Path)
+        if not isValid(uri) then return
         if isLocalhost(uri.host)
             ' if the domain of the URI is local to the server,
             ' create a new URI by appending the received path to the server URL
@@ -564,11 +602,9 @@ function shouldBurnInSelectedSubtitle(playbackInfo as object, selectedSubtitleIn
     return true
 end function
 
-function getContainerType(meta as object) as string
-    ' Determine the file type of the video file source
-    if meta.json.mediaSources = invalid then return ""
-
-    container = meta.json.mediaSources[0].container
+function getContainerType(mediaSource as object) as string
+    ' Determine the file type of the selected video source
+    container = mediaSource.container
     if container = invalid
         container = ""
     else if container = "m4v" or container = "mov"
