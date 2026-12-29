@@ -86,7 +86,7 @@ sub init()
     end if
 
     'set inital counts for overhang before content is loaded.
-    m.loadItemsTask.observeField("content", "ItemDataLoaded")
+    renderThreadQueue.AddMessageHandler("loadLibraryItems", "ItemDataLoaded")
     m.loadItemsTask.totalRecordCount = 0
 
     m.alpha = m.top.findNode("alpha")
@@ -676,9 +676,7 @@ sub SetUpOptions()
 end sub
 
 'Handle loaded data, and add to Grid
-sub ItemDataLoaded(msg)
-    itemData = msg.GetData()
-
+sub ItemDataLoaded(itemData, _)
     if not isValidAndNotEmpty(itemData)
         stopLoadingSpinner()
         return
