@@ -187,6 +187,11 @@ namespace MainAction
         end if
     end sub
 
+    sub onSpecialFeaturesButtonClicked(activeScene as object)
+        parentID = chainLookup(activeScene, "additionalParts.masterID") ?? activeScene.id
+        CreateSpecialFeaturesGroup(parentID, chainLookupReturn(activeScene, "itemContent.json.Name", string.EMPTY))
+    end sub
+
     sub onGoToSeriesButtonClicked(activeScene as object)
         CreateSeriesDetailsGroup(activeScene.itemContent.showID)
     end sub

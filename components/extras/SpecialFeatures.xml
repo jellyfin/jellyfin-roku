@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vertical list of an item's special features -->
+<component name="SpecialFeatures" extends="JFScreen">
+  <children>
+    <Rectangle id="background" width="1920" height="1080" />
+
+    <LayoutGroup layoutDirection="vert" translation="[145, 60]" itemSpacings="[10]">
+      <ScrollingText id="title" horizAlign="left" font="font:MediumBoldSystemFont" maxWidth="1620" height="55" />
+      <ScrollingText id="subtitle" horizAlign="left" font="font:MediumSystemFont" maxWidth="1620" height="40" />
+    </LayoutGroup>
+
+    <TVEpisodeList
+      id="picker"
+      clippingRect="[-10,-10,2020,840]"
+      itemComponentName="TVEpisodeListItem"
+      vertFocusAnimationStyle="fixedFocusWrap"
+      translation="[145, 220]" />
+  </children>
+  <interface>
+    <field id="parentID" type="string" onChange="onParentIDChange" />
+    <field id="parentTitle" type="string" alias="subtitle.text" />
+    <field id="selectedItem" type="node" alwaysNotify="true" />
+    <field id="quickPlayNode" type="node" alwaysNotify="true" />
+    <field id="refreshSpecialFeaturesData" type="bool" alwaysNotify="true" />
+  </interface>
+</component>
