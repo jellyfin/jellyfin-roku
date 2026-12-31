@@ -2564,6 +2564,10 @@
             <translation>Roku's video player got stuck buffering video</translation>
         </message>
         <message>
+            <source>The video's segments are too large for Roku's video player</source>
+            <translation>The video's segments are too large for Roku's video player</translation>
+        </message>
+        <message>
             <source>Roku's video player threw the following error</source>
             <translation>Roku's video player threw the following error</translation>
         </message>

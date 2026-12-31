@@ -1446,6 +1446,15 @@ sub onPositionChanged()
     if m.top.content.live then updateLiveTvTrackers()
 end sub
 
+' Did Roku's player fail because a stream copied into HLS has a segment bigger than its buffer?
+' e.g. "buffer loop exception:Requested reservation (11065599+76009233) is larger than the entire buffer (31616000)."
+function isSegmentTooLargeError() as boolean
+    if not m.isTranscoded then return false
+    if chainLookupReturn(m.top, "content.live", false) then return false
+
+    return Instr(1, m.top.errorStr, "is larger than the entire buffer") > 0
+end function
+
 sub bufferStuckAt100Check()
     if not isStringEqual(m.top.state, MediaPlaybackState.BUFFERING)
         ' If video is not buffering, stop timer
@@ -1548,6 +1557,27 @@ sub onState(msg)
             m.global.queueManager.callFunc("setTranscodeReason", `${tr("Roku's video player threw the following error")}: ${m.top.errorStr}`)
 
             ' Stop playback and exit player
+            m.top.control = VideoControl.STOP
+
+            m.LoadMetaDataTask.mustTranscode = true
+            m.LoadMetaDataTask.observeField("content", "onVideoContentLoaded")
+            m.LoadMetaDataTask.control = TaskControl.RUN
+            return
+
+        else if isSegmentTooLargeError() and not isStringEqual(m.global.queueManager.callFunc("getVideoReencodeItemId"), m.top.id)
+            ' When the server copies the video stream into HLS, it can only cut segments at keyframes.
+            ' A high bitrate video with far apart keyframes then makes segments bigger than Roku's
+            ' player buffer, which fails every time, so retrying as is won't help. Have the server
+            ' re-encode the video instead, so it sets the keyframes and the bitrate.
+            print "HLS segment is larger than the player buffer - retrying with the video re-encoded"
+
+            if m.top.position > 0
+                m.global.queueManager.callFunc("setTopStartingPoint", int(m.top.position) * 10000000&)
+            end if
+
+            m.global.queueManager.callFunc("setVideoReencodeItemId", m.top.id)
+            m.global.queueManager.callFunc("setTranscodeReason", tr("The video's segments are too large for Roku's video player"))
+
             m.top.control = VideoControl.STOP
 
             m.LoadMetaDataTask.mustTranscode = true
