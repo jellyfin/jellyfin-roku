@@ -195,6 +195,19 @@ namespace MainAction
         CreateSeasonDetailsGroupByID(activeScene.itemContent.LookupCI("showID"), activeScene.itemContent.LookupCI("seasonID"))
     end sub
 
+    sub onGoToSoundtrackButtonClicked(activeScene as object)
+        startLoadingSpinner()
+        data = {
+            selectionType: "album",
+            id: activeScene.SoundtrackAlbumId
+        }
+
+        group = CreateAlbumView(data)
+        if not isValid(group)
+            stopLoadingSpinner()
+        end if
+    end sub
+
     sub playItem(item as dynamic, params = {} as object)
         if not isValid(item) then return
 

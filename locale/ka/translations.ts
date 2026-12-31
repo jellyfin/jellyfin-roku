@@ -2436,5 +2436,278 @@
         <source>Search Unavailable</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Play from beginning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Press Stop again to close player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Videos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>More from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <comment>Last played time of media item</comment>
+        <source>RECENTLY_WATCHED</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No cast data available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>as %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>More with %1 in Your Library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No other titles found in your library.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unknown Artist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unknown Album</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Resume from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Appears On</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Albums (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Appears On (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 Song</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 Songs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 Album</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 Albums</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Credited for:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 Appears On Album</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 Appears On Albums</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Playback Controls Inactivity Timeout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set the length of time in seconds that the playback control overlay will remain visible when no buttons are pressed. Set to 0 to disable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Confirm Exit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show a confirmation prompt before exiting Jellyfin from the home screen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Are you sure you want to exit Jellyfin?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Playback Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Roku&apos;s video player got stuck buffering video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Roku&apos;s video player threw the following error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Roku thought it could direct play this media, but playback never started.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Always Attempt Direct Playing Video Media</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Forces Jellyfin to try direct playing video media, Live TV excluded. Enabling this ignores all other playback support settings and will always first attempt direct playback. It also changes how transcode reason is displayed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Roku thought it could direct play this media, but the playback duration was incorrect.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Radio Stations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Most Played Tracks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Least Played Tracks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shuffle play your most played tracks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shuffle play your least played tracks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Press Play/Pause to jump to OK button</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Station Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name to identify radio station</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>List of years to include in station content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Field to sort media by before cutting off at limit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Item Limit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Maximum number of items to load</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Create Station</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subtitle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short description of the radio station</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>List of genres to include in station content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Direction to sort media before cutting off at limit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Background Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Background color to use on home screen block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The server found no media matching the filter criteria for this radio station.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No media matched radio station criteria</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your search returned more than 50 tags. Rework your search to reduce the number of matching tags.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search Tags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your search returned no tags.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The server is still starting up. Please try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The server is temporarily unavailable. Please try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search Term</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Starts With</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This Roku will stop receiving Jellyfin for Roku updates on October 1, 2026 due to Roku&apos;s new OS 15.1 minimum requirement. You can continue using the installed app, but it will never update unless you update your Roku OS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All releases will be blocked unless we make this change. We&apos;re forced to do this, so if you&apos;re affected, contact Roku. Don&apos;t yell at us.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You can hide this popup by disabling the &apos;User Interface / General / Show Roku OS Version Popup&apos; setting.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Roku OS Version Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Go To Soundtrack</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>
