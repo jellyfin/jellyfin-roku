@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="ThemeMusicManager" extends="Group">
+  <children>
+    <Audio id="themeAudio" loop="true" notificationInterval="0" />
+    <Timer id="idleTimer" duration="1" repeat="true" />
+  </children>
+  <interface>
+    <function name="setup" />
+    <function name="setActiveView" />
+    <function name="stopTheme" />
+    <function name="resumeAfterScreensaver" />
+  </interface>
+</component>

@@ -32,6 +32,7 @@ function AboutMe(id = "" as string)
 end function
 
 sub SignOut(deleteSavedEntry = true as boolean)
+    m.global.themeMusicManager.callFunc("setActiveView", invalid)
     m.global.queueManager.callFunc("clear")
     m.global.audioPlayer.control = "stop"
 

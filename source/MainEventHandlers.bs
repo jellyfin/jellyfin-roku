@@ -1585,6 +1585,7 @@ sub onRoDeviceInfoEvent(msg)
     event = msg.GetInfo()
 
     if event.exitedScreensaver = true
+        m.global.themeMusicManager.callFunc("resumeAfterScreensaver")
         group = m.global.sceneManager.callFunc("getActiveScene")
         if isValid(group)
             ' refresh the current view

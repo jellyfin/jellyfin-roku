@@ -436,6 +436,13 @@
         "default": "false"
       },
       {
+        "title": "Theme Music",
+        "description": "Play theme songs on movie and show details pages.",
+        "settingName": "playback.themeMusic",
+        "type": "bool",
+        "default": "false"
+      },
+      {
         "title": "Video Codec Support",
         "description": "Enable or disable Direct Play support for certain codecs.",
         "children": [

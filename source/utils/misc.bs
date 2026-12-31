@@ -697,6 +697,7 @@ function toggleActiveAudioPlayback() as boolean
         if isValidAndNotEmpty(m.global.audioPlayer.id) and isValidAndNotEmpty(currentItem.id)
             if isStringEqual(m.global.audioPlayer.id, currentItem.id)
                 stopLoadingSpinner()
+                m.global.themeMusicManager.callFunc("stopTheme")
                 m.global.audioPlayer.control = "play"
                 return true
             end if

@@ -55,6 +55,7 @@ sub pushScene(newGroup)
             m.content.appendChild(newGroup)
         end if
 
+        m.global.themeMusicManager.callFunc("setActiveView", newGroup)
         if newGroup.isSubType("JFScreen")
             newGroup.callFunc("OnScreenShown")
         end if
@@ -95,6 +96,7 @@ sub popScene()
     end if
 
     group = m.groups.peek()
+    m.global.themeMusicManager.callFunc("setActiveView", group)
 
     if isValid(group)
         registerOverhangData(group)
@@ -145,6 +147,7 @@ end function
 '
 ' Clear all content from group stack
 sub clearScenes()
+    m.global.themeMusicManager.callFunc("setActiveView", invalid)
     if m.content <> invalid then m.content.removeChildrenIndex(m.content.getChildCount(), 0)
     for each group in m.groups
         if type(group) = "roSGNode" and group.isSubtype("JFScreen")

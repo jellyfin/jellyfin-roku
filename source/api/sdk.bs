@@ -631,6 +631,7 @@ namespace api
         ' Get theme songs for an item.
         function GetThemeSongs(id as string, params = {} as object)
             req = APIRequest(Substitute("/items/{0}/themesongs", id), params)
+            if not isValid(req) then return invalid
             return getJson(req)
         end function
 
