@@ -1,0 +1,261 @@
+import "pkg:/source/api/baserequest.bs"
+import "pkg:/source/utils/misc.bs"
+import "pkg:/source/utils/themeMusic.bs"
+
+sub init()
+    m.audio = m.top.findNode("themeAudio")
+    m.idleTimer = m.top.findNode("idleTimer")
+    m.audio.observeFieldScoped("state", "onAudioState")
+    m.idleTimer.observeFieldScoped("fire", "onIdleTick")
+    m.deviceInfo = CreateObject("roDeviceInfo")
+    m.ownerId = ""
+    m.songId = ""
+    m.requestedId = ""
+    m.detailField = ""
+    m.view = invalid
+    m.task = invalid
+    m.pendingContent = invalid
+    m.screensaverTimeout = 0
+    m.isIdle = false
+    m.blocked = false
+end sub
+
+sub setup(seconds as integer)
+    m.screensaverTimeout = seconds
+    m.global.audioPlayer.observeFieldScoped("state", "onOrdinaryAudioState")
+end sub
+
+' The scene stack calls this on navigation. MovieDetails also handles episodes.
+' Some views receive their item after the scene is pushed.
+sub setActiveView(view as dynamic)
+    cancelRequest()
+    if isValid(m.pendingContent) then stopAudio()
+    if isValid(m.view) and m.detailField <> ""
+        m.view.unobserveFieldScoped(m.detailField)
+    end if
+
+    m.view = view
+    m.detailField = ""
+    m.requestedId = ""
+    m.blocked = false
+
+    if isValid(view)
+        if view.isSubType("TVSeasonDetails")
+            m.detailField = "seasonData"
+        else if view.isSubType("MovieDetails") or view.isSubType("TVSeriesDetails")
+            m.detailField = "itemContent"
+        end if
+    end if
+
+    if m.detailField = "" or not themeEnabled() or ordinaryAudioActive()
+        stopTheme()
+        return
+    end if
+
+    view.observeFieldScoped(m.detailField, "onDetailChanged")
+    requestTheme()
+end sub
+
+sub onDetailChanged()
+    requestTheme()
+end sub
+
+function themeEnabled() as boolean
+    return chainLookupReturn(m.global.session, "user.settings.`playback.themeMusic`", false)
+end function
+
+function ordinaryAudioActive() as boolean
+    state = m.global.audioPlayer.state
+    return state = "playing" or state = "buffering" or state = "paused"
+end function
+
+sub onOrdinaryAudioState()
+    if ordinaryAudioActive() then stopTheme()
+end sub
+
+sub requestTheme()
+    if m.blocked or not isValid(m.view) or m.detailField = "" then return
+    if not themeEnabled() or ordinaryAudioActive()
+        stopTheme()
+        return
+    end if
+
+    item = m.view.getField(m.detailField)
+    if not isValid(item) or not isValidAndNotEmpty(item.id) then return
+    itemType = chainLookupReturn(item, "json.Type", "")
+    if not themeMusic.eligibleType(itemType)
+        stopTheme()
+        return
+    end if
+    if m.requestedId = item.id then return
+
+    userId = chainLookupReturn(m.global.session, "user.id", "")
+    if not isValidAndNotEmpty(userId)
+        stopTheme()
+        return
+    end if
+
+    cancelRequest()
+    m.requestedId = item.id
+    m.task = CreateObject("roSGNode", "LoadThemeSongsTask")
+    m.task.itemId = item.id
+    m.task.userId = userId
+    m.task.observeFieldScoped("result", "onThemeSongsLoaded")
+    m.task.control = "RUN"
+end sub
+
+sub cancelRequest()
+    if isValid(m.task)
+        m.task.unobserveFieldScoped("result")
+        m.task.control = "STOP"
+        m.task = invalid
+    end if
+end sub
+
+sub onThemeSongsLoaded(event as object)
+    if not isValid(m.task) then return
+    if not event.getRoSGNode().isSameNode(m.task) then return
+
+    result = event.getData()
+    itemId = m.task.itemId
+    userId = m.task.userId
+    m.task.unobserveFieldScoped("result")
+    m.task = invalid
+
+    if m.blocked or not isValid(m.view) then return
+    active = m.global.sceneManager.callFunc("getActiveScene")
+    if not isValid(active) or not active.isSameNode(m.view) then return
+    if userId <> chainLookupReturn(m.global.session, "user.id", "") then return
+    item = m.view.getField(m.detailField)
+    if not isValid(item) or item.id <> itemId then return
+
+    if not themeEnabled() or ordinaryAudioActive()
+        stopTheme()
+        return
+    end if
+
+    theme = themeMusic.selectTheme(result, itemId)
+    if isValid(theme)
+        showTheme(theme.ownerId, theme.songId, theme.container)
+    else
+        stopAudio()
+    end if
+end sub
+
+sub showTheme(ownerId as string, songId as string, container as string)
+    if themeMusic.sameTheme(ownerId, songId, m.ownerId, m.songId)
+        if (isValid(m.audio.content) or isValid(m.pendingContent)) and m.audio.state <> "error"
+            return
+        end if
+    end if
+
+    sessionId = m.deviceInfo.GetRandomUUID()
+    url = buildURL(Substitute("/Audio/{0}/stream.mp3", songId), themeMusic.streamParams(songId, container, sessionId))
+    if not isValid(url)
+        stopAudio()
+        return
+    end if
+
+    content = CreateObject("roSGNode", "ContentNode")
+    content.url = url
+    content.streamFormat = "mp3"
+    content.HttpHeaders = ["Authorization:" + buildAuthHeader()]
+    content.HttpCertificatesFile = "common:/certs/ca-bundle.crt"
+    m.ownerId = ownerId
+    m.songId = songId
+    m.pendingContent = content
+
+    state = m.audio.state
+    if state = "playing" or state = "buffering" or state = "paused"
+        m.audio.control = "stop"
+    else
+        startPendingTheme()
+    end if
+end sub
+
+sub startPendingTheme()
+    if not isValid(m.pendingContent) then return
+    if m.blocked or ordinaryAudioActive()
+        stopTheme()
+        return
+    end if
+    m.audio.content = m.pendingContent
+    m.pendingContent = invalid
+    m.isIdle = idleDue()
+    if m.screensaverTimeout > 0 then m.idleTimer.control = "start"
+    if not m.isIdle
+        m.audio.loop = true
+        m.audio.control = "play"
+    end if
+end sub
+
+' Invalidate outstanding theme requests before foreground playback or sign-out.
+sub stopTheme()
+    m.blocked = true
+    cancelRequest()
+    stopAudio()
+end sub
+
+sub stopAudio()
+    m.ownerId = ""
+    m.songId = ""
+    m.pendingContent = invalid
+    m.isIdle = false
+    m.idleTimer.control = "stop"
+    if isValid(m.audio.content)
+        m.audio.control = "stop"
+        m.audio.content = invalid
+    end if
+end sub
+
+sub onAudioState()
+    state = m.audio.state
+    if state = "error"
+        print "Theme audio error code: "; m.audio.errorCode
+        m.audio.loop = false
+    end if
+    if state = "stopped" or state = "finished" or state = "error"
+        startPendingTheme()
+    end if
+end sub
+
+function idleDue() as boolean
+    return themeMusic.idleDue(m.screensaverTimeout, m.deviceInfo.TimeSinceLastKeypress())
+end function
+
+sub onIdleTick()
+    if m.ownerId = "" or not isValid(m.audio.content) then return
+    if not themeEnabled() or ordinaryAudioActive()
+        stopTheme()
+        return
+    end if
+
+    if idleDue()
+        if m.isIdle then return
+        m.isIdle = true
+        if m.audio.state = "playing"
+            m.audio.control = "pause"
+        else if m.audio.state = "buffering"
+            m.audio.control = "stop"
+        end if
+    else if m.isIdle
+        resumeAfterScreensaver()
+    end if
+end sub
+
+sub resumeAfterScreensaver()
+    if not m.isIdle or not isValid(m.audio.content) or m.ownerId = "" then return
+    active = m.global.sceneManager.callFunc("getActiveScene")
+    if not isValid(active) or not isValid(m.view) or not active.isSameNode(m.view) or not themeEnabled() or ordinaryAudioActive()
+        stopTheme()
+        return
+    end if
+
+    m.isIdle = false
+    if m.audio.state = "paused"
+        m.audio.control = "resume"
+    else
+        m.audio.loop = true
+        m.audio.control = "play"
+    end if
+end sub
