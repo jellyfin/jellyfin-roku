@@ -1,0 +1,18 @@
+import "pkg:/source/api/sdk.bs"
+import "pkg:/source/utils/misc.bs"
+
+sub init()
+    m.top.functionName = "loadThemeSongs"
+end sub
+
+sub loadThemeSongs()
+    result = api.items.GetThemeSongs(m.top.itemId, {
+        userId: m.top.userId,
+        inheritFromParent: true
+    })
+    if type(result) = "roAssociativeArray"
+        m.top.result = result
+    else
+        m.top.result = {}
+    end if
+end sub

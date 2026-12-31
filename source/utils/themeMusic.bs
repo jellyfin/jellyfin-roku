@@ -1,0 +1,46 @@
+import "pkg:/source/utils/misc.bs"
+
+namespace themeMusic
+    function eligibleType(itemType as string) as boolean
+        types = { Movie: true, Series: true, Season: true, Episode: true, BoxSet: true, MusicVideo: true, Video: true }
+        return types.DoesExist(itemType)
+    end function
+
+    ' The server resolves inheritance. Retain the owner alongside the track ID.
+    function selectTheme(result as dynamic, itemId as string) as dynamic
+        if type(result) <> "roAssociativeArray" then return invalid
+        if type(result.Items) <> "roArray" then return invalid
+        for each song in result.Items
+            if type(song) <> "roAssociativeArray" then continue for
+            if not isValidAndNotEmpty(song.Id) then continue for
+            return { ownerId: result.OwnerId ?? itemId, songId: song.Id, container: song.Container ?? "" }
+        end for
+        return invalid
+    end function
+
+    function sameTheme(ownerId as string, songId as string, currentOwnerId as string, currentSongId as string) as boolean
+        return ownerId <> "" and songId <> "" and ownerId = currentOwnerId and songId = currentSongId
+    end function
+
+    ' Direct MP3 avoids transcoding. Other containers use a fresh session and explicit
+    ' source ID so a switch between themes cannot reuse the previous audio stream.
+    function streamParams(songId as string, container as string, sessionId as string) as object
+        if LCase(container) = "mp3" then return { Static: true, MediaSourceId: songId }
+        return {
+            Static: false,
+            AudioCodec: "mp3",
+            AudioBitRate: 192000,
+            MaxAudioChannels: 2,
+            AllowAudioStreamCopy: false,
+            Context: "Streaming",
+            MediaSourceId: songId,
+            PlaySessionId: sessionId
+        }
+    end function
+
+    ' Pause just before Roku's screensaver; a disabled screensaver has no deadline.
+    function idleDue(timeoutSeconds as integer, elapsedSeconds as integer) as boolean
+        if timeoutSeconds <= 0 then return false
+        return elapsedSeconds >= timeoutSeconds - 2
+    end function
+end namespace
