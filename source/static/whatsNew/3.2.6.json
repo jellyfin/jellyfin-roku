@@ -10,5 +10,9 @@
   {
     "description": "Add link to soundtrack to movie detail screen",
     "author": "1hitsong"
+  },
+  {
+    "description": "Count 'Ends at' from the resume position - #1143",
+    "author": "candrews"
   }
 ]

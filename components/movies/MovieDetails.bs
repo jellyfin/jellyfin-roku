@@ -832,8 +832,7 @@ function getEndTime() as string
     if not isValid(itemData) or not isValid(itemData.RunTimeTicks) then return string.EMPTY
 
     date = CreateObject("roDateTime")
-    duration_s = int(itemData.RunTimeTicks / 10000000.0)
-    date.fromSeconds(date.asSeconds() + duration_s)
+    date.fromSeconds(date.asSeconds() + getRemainingRunTimeSeconds(itemData))
     date.toLocalTime()
 
     return formatTime(date)
