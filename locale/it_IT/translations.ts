@@ -2675,6 +2675,10 @@
         <source>Direction to sort media before cutting off at limit</source>
         <translation>Direzione in cui ordinare i contenuti prima di tagliare al limite</translation>
     </message>
+    <message>
+        <source>Go To Soundtrack</source>
+        <translation>Vai alla colonna sonora</translation>
+    </message>
 </context>
 <context>
     <name></name>

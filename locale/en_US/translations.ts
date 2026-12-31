@@ -2715,5 +2715,9 @@
             <source>Roku OS Version Warning</source>
             <translation>Roku OS Version Warning</translation>
         </message>
+        <message>
+            <source>Go To Soundtrack</source>
+            <translation>Go To Soundtrack</translation>
+        </message>
     </context>
 </TS>
