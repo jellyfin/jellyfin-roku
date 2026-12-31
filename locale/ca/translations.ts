@@ -2647,5 +2647,21 @@
         <source>Roku OS Version Warning</source>
         <translation>Avís de la versió del sistema operatiu de Roku</translation>
     </message>
+    <message>
+        <source>Go To Soundtrack</source>
+        <translation>Ves a la banda sonora</translation>
+    </message>
+    <message>
+        <source>This Roku will stop receiving Jellyfin for Roku updates on October 1, 2026 due to Roku&apos;s new OS 15.1 minimum requirement. You can continue using the installed app, but it will never update unless you update your Roku OS.</source>
+        <translation>Aquest Roku deixarà de rebre actualitzacions de Jellyfin per a Roku l&apos;1 d&apos;octubre de 2026 a causa del nou requisit mínim de Roku OS 15.1. Podeu continuar utilitzant l&apos;aplicació instal·lada, però no s&apos;actualitzarà mai tret que actualitzeu Roku OS.</translation>
+    </message>
+    <message>
+        <source>All releases will be blocked unless we make this change. We&apos;re forced to do this, so if you&apos;re affected, contact Roku. Don&apos;t yell at us.</source>
+        <translation>Totes les versions es bloquejaran si no fem aquest canvi. Estem obligats a fer-ho, així que si us afecta, poseu-vos en contacte amb Roku. No ens escridasseu.</translation>
+    </message>
+    <message>
+        <source>You can hide this popup by disabling the &apos;User Interface / General / Show Roku OS Version Popup&apos; setting.</source>
+        <translation>Podeu ocultar aquesta finestra emergent desactivant l&apos;opció &quot;Interfície d&apos;usuari / General / Mostra la finestra emergent de la versió del sistema operatiu Roku&quot;.</translation>
+    </message>
 </context>
 </TS>
