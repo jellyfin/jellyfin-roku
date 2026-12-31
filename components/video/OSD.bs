@@ -142,7 +142,7 @@ sub onChaptersChanged()
         if duplicate then continue for
 
         chapterName = chapter.Name
-        if not isString(chapterName) then chapterName = string.EMPTY
+        if not isString(chapterName) then chapterName = Strings.EMPTY
 
         chapterName = chapterName.trim()
         if chapterName.isEmpty()
@@ -169,7 +169,7 @@ end sub
 
 ' Select the chapter at the exact playback or seek position, without the navigation buffer.
 sub updateChapterTitle(position as float)
-    chapterName = string.EMPTY
+    chapterName = Strings.EMPTY
     chapterStart = -1
     for each entry in m.chapterEntries
         if entry.position <= position and entry.position > chapterStart
@@ -178,7 +178,7 @@ sub updateChapterTitle(position as float)
         end if
     end for
 
-    m.chapterTitle.visible = not isStringEqual(chapterName, string.EMPTY)
+    m.chapterTitle.visible = not isStringEqual(chapterName, Strings.EMPTY)
     if not isStringEqual(m.chapterTitle.text, chapterName)
         m.chapterTitle.text = chapterName
     end if
@@ -588,7 +588,7 @@ end sub
 '
 ' @param {string} key - the key that was pressed
 ' @param {boolean} press - whether the key was pressed down (true) or released (false)
-' @return {boolen} - returns true if the key event was handled, false if it should be passed through
+' @return {boolean} - returns true if the key event was handled, false if it should be passed through
 function onKeyEvent(key as string, press as boolean) as boolean
     if not press then return false
 
