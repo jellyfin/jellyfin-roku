@@ -2715,5 +2715,13 @@
             <source>Go To Soundtrack</source>
             <translation>Go To Soundtrack</translation>
         </message>
+        <message>
+            <source>Theme Music</source>
+            <translation>Theme Music</translation>
+        </message>
+        <message>
+            <source>Play theme songs on movie and show details pages.</source>
+            <translation>Play theme songs on movie and show details pages.</translation>
+        </message>
     </context>
 </TS>

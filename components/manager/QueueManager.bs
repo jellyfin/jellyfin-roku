@@ -220,6 +220,8 @@ sub playQueue(showAudioPlayerView = false as boolean)
         return
     end if
 
+    m.global.themeMusicManager.callFunc("stopTheme")
+
     if isChainValid(nextItem, "json.ExtraType")
         m.getLastKnownItemExtraType = nextItem.json.ExtraType
     else

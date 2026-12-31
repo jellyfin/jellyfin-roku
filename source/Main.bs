@@ -37,6 +37,10 @@ sub Main (args as dynamic) as void
     m.global.addFields({ app_loaded: false, playstateTask: playstateTask, sceneManager: sceneManager })
     m.global.addFields({ queueManager: CreateObject("roSGNode", "QueueManager") })
     m.global.addFields({ audioPlayer: CreateObject("roSGNode", "AudioPlayer") })
+    themeMusicManager = m.scene.findNode("themeMusicManager")
+    m.global.addFields({ themeMusicManager: themeMusicManager })
+    appInfo = CreateObject("roAppManager")
+    themeMusicManager.callFunc("setup", appInfo.GetScreensaverTimeout() * 60)
     m.global.addFields({ jumpTo: {} })
     m.global.addFields({ fallbackFont: {} })
 
