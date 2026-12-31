@@ -698,17 +698,31 @@ function CreateMovieDetailsGroup(movie as object) as dynamic
     group.overhangTitle = movie.title
     group.optionsAvailable = false
     ' Fetch dynamic button data before showing screen
+    soundtrackData = api.items.Get({
+        userId: m.global.session.user.id,
+        includeItemTypes: ItemType.MUSICALBUM,
+        recursive: true,
+        limit: 1,
+        genres: "Soundtrack",
+        searchTerm: movie.title
+    })
+
     trailerData = api.items.GetLocalTrailers(movie.id, { userId: m.global.session.user.id })
     partsData = api.videos.GetAdditionalParts(movie.id)
     m.global.sceneManager.callFunc("pushScene", group)
     group.itemContent = movieMetaData
     group.observeField("refreshMovieDetailsData", m.port)
     group.trailerAvailable = isValidAndNotEmpty(trailerData)
+    soundtrackAlbumData = chainLookup(soundtrackData, "Items")
+    group.soundtrackAvailable = isValidAndNotEmpty(soundtrackAlbumData)
+    if isValidAndNotEmpty(soundtrackAlbumData)
+        group.soundtrackAlbumId = chainLookup(soundtrackAlbumData[0], "Id")
+    end if
+
     group.additionalParts = {
         masterID: movie.id,
         parts: partsData
     }
-
 
     if LCase(movieMetaData.json.type) = "episode" or LCase(movieMetaData.json.type) = "series"
         ' Episodes without their own logo use the series logo
