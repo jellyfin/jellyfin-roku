@@ -8,8 +8,8 @@
     "brighterscript-formatter": "1.8.6"
   },
   "devDependencies": {
-    "@rokucommunity/bslint": "1.0.0-alpha.58",
-    "brighterscript": "1.0.0-alpha.58",
+    "@rokucommunity/bslint": "1.0.0-alpha.59",
+    "brighterscript": "1.0.0-alpha.59",
     "jshint": "2.13.6",
     "rimraf": "6.1.7",
     "roku-deploy": "3.18.5",
