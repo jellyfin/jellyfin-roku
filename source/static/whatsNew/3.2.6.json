@@ -1,0 +1,18 @@
+[
+  {
+    "description": "Fix infinite loading spinner when changing movie parts",
+    "author": "michaelcresswell"
+  },
+  {
+    "description": "Add chapter markers and titles to playback OSD",
+    "author": "Copas"
+  },
+  {
+    "description": "Add link to soundtrack to movie detail screen",
+    "author": "1hitsong"
+  },
+  {
+    "description": "Support Instant Resume, so returning to the app shows the screen you left",
+    "author": "candrews"
+  }
+]
