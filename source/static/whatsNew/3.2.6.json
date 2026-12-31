@@ -10,5 +10,9 @@
   {
     "description": "Add link to soundtrack to movie detail screen",
     "author": "1hitsong"
+  },
+  {
+    "description": "Fade screens in and only show the loading spinner for slow loads",
+    "author": "candrews"
   }
 ]
