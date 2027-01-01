@@ -707,12 +707,12 @@ function CreateMovieDetailsGroup(movie as object) as dynamic
         searchTerm: movie.title
     })
 
-    trailerData = api.items.GetLocalTrailers(movie.id, { userId: m.global.session.user.id })
+    trailerAvailable = hasLocalTrailers(movie.id)
     partsData = api.videos.GetAdditionalParts(movie.id)
     m.global.sceneManager.callFunc("pushScene", group)
     group.itemContent = movieMetaData
     group.observeField("refreshMovieDetailsData", m.port)
-    group.trailerAvailable = isValidAndNotEmpty(trailerData)
+    group.trailerAvailable = trailerAvailable
     soundtrackAlbumData = chainLookup(soundtrackData, "Items")
     group.soundtrackAvailable = isValidAndNotEmpty(soundtrackAlbumData)
     if isValidAndNotEmpty(soundtrackAlbumData)
@@ -804,6 +804,13 @@ function hasNextUpEpisode(parentID as string) as boolean
     return false
 end function
 
+' Check if the item has at least 1 local trailer
+function hasLocalTrailers(itemID as string) as boolean
+    if not isValidAndNotEmpty(itemID) then return false
+
+    return isValidAndNotEmpty(api.items.GetLocalTrailers(itemID, { userId: m.global.session.user.id }))
+end function
+
 function CreateSeriesDetailsGroup(seriesID as string) as dynamic
     ' validate series node
     if not isValidAndNotEmpty(seriesID) then return invalid
@@ -824,6 +831,7 @@ function CreateSeriesDetailsGroup(seriesID as string) as dynamic
     end if
 
     ' Divert to season details if user setting goStraightToEpisodeListing is enabled and only one season exists.
+    ' The season details screen only offers the season's trailers, so series trailers are not shown in this case.
     if m.global.session.user.settings["ui.tvshows.goStraightToEpisodeListing"]
         if isChainValid(apiSeasonData, "items")
             if chainLookup(apiSeasonData, "items").count() = 1
@@ -865,6 +873,9 @@ function CreateSeriesDetailsGroup(seriesID as string) as dynamic
     end if
     group.displayResumeButton = displayResumeButton
 
+    group.id = seriesID
+    group.trailerAvailable = hasLocalTrailers(seriesID)
+
     group.optionsAvailable = false
 
     ' push scene asap (to prevent extra button presses when retriving series/movie info)
@@ -875,6 +886,7 @@ function CreateSeriesDetailsGroup(seriesID as string) as dynamic
 
     ' watch for button presses
     group.observeField("playSeriesFromStart", m.port)
+    group.observeField("buttonSelected", m.port)
     group.observeField("seasonSelected", m.port)
     group.observeField("quickPlayNode", m.port)
     seasonGrid = group.findNode("seasons")
@@ -1067,6 +1079,9 @@ function CreateSeasonDetailsGroup(series as object, season as object) as dynamic
         displayResumeButton = hasUnplayedEpisode(season.id)
     end if
     group.displayResumeButton = displayResumeButton
+
+    group.id = season.id
+    group.trailerAvailable = hasLocalTrailers(season.id)
     group.optionsAvailable = false
     ' push scene asap (to prevent extra button presses when retriving series/movie info)
     m.global.sceneManager.callFunc("pushScene", group)
@@ -1076,6 +1091,7 @@ function CreateSeasonDetailsGroup(series as object, season as object) as dynamic
 
     group.observeField("refreshSeasonDetailsData", m.port)
     group.observeField("playSeasonFromStart", m.port)
+    group.observeField("buttonSelected", m.port)
 
     ' watch for button presses
     group.observeFieldScoped("selectedItem", m.port)
@@ -1106,6 +1122,9 @@ function CreateSeasonDetailsGroupByID(seriesID as string, seasonID as string) as
     end if
     group.displayResumeButton = displayResumeButton
 
+    group.id = seasonID
+    group.trailerAvailable = hasLocalTrailers(seasonID)
+
     group.optionsAvailable = false
     ' push scene asap (to prevent extra button presses when retriving series/movie info)
     group.seasonData = seasonMetaData
@@ -1114,6 +1133,7 @@ function CreateSeasonDetailsGroupByID(seriesID as string, seasonID as string) as
 
     group.observeField("refreshSeasonDetailsData", m.port)
     group.observeField("playSeasonFromStart", m.port)
+    group.observeField("buttonSelected", m.port)
 
     ' watch for button presses
     group.observeFieldScoped("selectedItem", m.port)
