@@ -606,12 +606,14 @@ function loadIsInMyList() as object
 
     listData = loadMyList()
 
-    for each item in listData
-        if isStringEqual(m.top.itemId, item.LookupCI("id"))
-            results = [true]
-            exit for
-        end if
-    end for
+    if isValidAndNotEmpty(listData)
+        for each item in listData
+            if isStringEqual(m.top.itemId, item.LookupCI("id"))
+                results = [true]
+                exit for
+            end if
+        end for
+    end if
 
     return results
 end function
@@ -782,17 +784,19 @@ end function
 function loadPeople() as object
     results = []
 
-    for each person in m.top.peopleList
-        tmp = CreateObject("roSGNode", "ExtrasData")
-        tmp.Id = person.Id
-        tmp.labelText = person.Name
-        tmp.posterURL = ItemImageURL(person, ImageType.PRIMARY, imageSizes.DETAIL_ROW)
-        tmp.json = {
-            type: person.LookupCI("type"),
-            Role: person.LookupCI("role")
-        }
-        results.push(tmp)
-    end for
+    if isValidAndNotEmpty(m.top.peopleList)
+        for each person in m.top.peopleList
+            tmp = CreateObject("roSGNode", "ExtrasData")
+            tmp.Id = person.Id
+            tmp.labelText = person.Name
+            tmp.posterURL = ItemImageURL(person, ImageType.PRIMARY, imageSizes.DETAIL_ROW)
+            tmp.json = {
+                type: person.LookupCI("type"),
+                Role: person.LookupCI("role")
+            }
+            results.push(tmp)
+        end for
+    end if
 
     return results
 end function

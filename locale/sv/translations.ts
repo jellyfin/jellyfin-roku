@@ -2705,7 +2705,7 @@
     </message>
     <message>
         <source>Go To Soundtrack</source>
-        <translation type="unfinished"></translation>
+        <translation>Gå till filmmusiken</translation>
     </message>
 </context>
 </TS>
